@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "instruction": {
+    "prompt": "Tell a tender 24-second story about a daughter rediscovering a letter from her mother. Watercolor, warm amber and rose, slow push in, quiet piano.",
+    "source": "text"
+  },
+  "storyboard": {
+    "brief": {
+      "title": "In Her Handwriting",
+      "intent": "Find a connection between a daughter and her mother through a letter.",
+      "tone": "tender",
+      "style": "Watercolor",
+      "audience": "Families",
+      "narrative": "Discovery → memory → reply"
+    },
+    "scenes": [
+      {
+        "title": "The blue envelope",
+        "beat": "Opening",
+        "description": "A daughter opens a drawer. Beneath a stack of recipes she recognizes her mother’s handwriting.",
+        "characters": "An adult daughter and her mother in a memory",
+        "environment": "A quiet kitchen at dusk",
+        "animation": "Let the paper edges lift in the draft.",
+        "audio": "quiet piano",
+        "narration": "I knew the shape of her letters before I could read.",
+        "camera": "slow push in",
+        "palette": [
+          "#EEAE52",
+          "#DF8995",
+          "#482F45",
+          "#A45763",
+          "#FFEBD4"
+        ],
+        "durationFrames": 240,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A quiet kitchen at dusk"
+          },
+          {
+            "kind": "object",
+            "description": "The blue envelope"
+          },
+          {
+            "kind": "sound",
+            "description": "quiet piano"
+          }
+        ]
+      },
+      {
+        "title": "A familiar table",
+        "beat": "Development",
+        "description": "A line in the letter becomes the edge of the same kitchen table years ago. Her mother is rolling dough.",
+        "characters": "An adult daughter and her mother in a memory",
+        "environment": "A quiet kitchen at dusk",
+        "animation": "Bleed warm washes of memory into the present.",
+        "audio": "quiet piano",
+        "narration": "She always saved a corner of the dough for me.",
+        "camera": "slow push in",
+        "palette": [
+          "#DF8995",
+          "#EEAE52",
+          "#482F45",
+          "#A45763",
+          "#FFEBD4"
+        ],
+        "durationFrames": 240,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A quiet kitchen at dusk"
+          },
+          {
+            "kind": "object",
+            "description": "A familiar table"
+          },
+          {
+            "kind": "sound",
+            "description": "quiet piano"
+          }
+        ]
+      },
+      {
+        "title": "A new page",
+        "beat": "Resolution",
+        "description": "Back at the table, the daughter lays a blank page beside the letter and starts to write.",
+        "characters": "An adult daughter and her mother in a memory",
+        "environment": "A quiet kitchen at dusk",
+        "animation": "Focus on the pen as a fresh line appears.",
+        "audio": "quiet piano",
+        "narration": "Tonight I wrote back.",
+        "camera": "slow push in",
+        "palette": [
+          "#482F45",
+          "#EEAE52",
+          "#DF8995",
+          "#A45763",
+          "#FFEBD4"
+        ],
+        "durationFrames": 240,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A quiet kitchen at dusk"
+          },
+          {
+            "kind": "object",
+            "description": "A new page"
+          },
+          {
+            "kind": "sound",
+            "description": "quiet piano"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "totalFrames": 720,
+    "clips": [
+      {
+        "position": 0,
+        "startFrame": 0,
+        "frameCount": 240
+      },
+      {
+        "position": 1,
+        "startFrame": 240,
+        "frameCount": 240
+      },
+      {
+        "position": 2,
+        "startFrame": 480,
+        "frameCount": 240
+      }
+    ]
+  },
+  "usage": {
+    "provider": "fixture",
+    "model": "development-fixture-v1",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUSD": 0,
+    "elapsedMs": 1
+  }
+}

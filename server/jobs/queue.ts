@@ -75,6 +75,7 @@ export function finishJob(pool: Pool, storage: LocalStorage, job: Job) {
       fps: snapshot.fps,
       canvas: snapshot.canvas,
       scenes: snapshot.scenes,
+      ...(snapshot.creative ? {creative: snapshot.creative} : {}),
     };
     const bytes = Buffer.from(JSON.stringify(manifest, null, 2) + '\n');
     const metadata = await storage.save(job.project_id, job.id, bytes);

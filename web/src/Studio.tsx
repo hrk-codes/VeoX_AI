@@ -4,6 +4,7 @@ import {palette} from '../../shared/palette.ts';
 import {Assistant} from './Assistant.tsx';
 import type {Draft} from './Assistant.tsx';
 import {Icon} from './Icon.tsx';
+import {Board} from './Creative.tsx';
 import {Storyboard, Timeline} from './Timeline.tsx';
 import {pad, sequence, statusLabel, study, time, useStills} from './studio.ts';
 import type {Shot} from './studio.ts';
@@ -13,6 +14,7 @@ function Inspector({scene, index, fps, project, seek}: {
 }) {
   const [copied, setCopied] = useState('');
   const {art, name, length, start} = scene;
+  const colors = art ? palette[art.style] : scene.direction?.palette;
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(''), 1600);
@@ -32,18 +34,25 @@ function Inspector({scene, index, fps, project, seek}: {
           <div><dt>Motion style</dt><dd>{art.style}</dd></div>
           <div><dt>Transition</dt><dd>{index ? 'Dissolve · ' + study.transitionFrames + 'f' : 'None'}</dd></div>
         </dl>
+      </>}
+      {scene.direction && <div className="directions">
+        <h4>Camera</h4><div>{scene.direction.camera}</div>
+        <h4>Animation</h4><div>{scene.direction.animation}</div>
+        <h4>Sound</h4><div>{scene.direction.audio}</div>
+      </div>}
+      {colors && <>
         <h4>Color palette <small role="status">{copied}</small></h4>
         <div className="swatches">
-          {palette[art.style].map(color => <button key={color} style={{background: color}} title={'Copy ' + color}
+          {colors.map(color => <button key={color} style={{background: color}} title={'Copy ' + color}
             aria-label={'Copy ' + color} onClick={async () => {
               try { await navigator.clipboard.writeText(color); setCopied('Copied ' + color); }
               catch { setCopied(color); }
             }}/>)}
         </div>
-        <h4>Caption</h4>
-        <p>{art.caption}</p>
+        <h4>{art ? 'Caption' : 'Narration'}</h4>
+        <p>{art?.caption ?? scene.direction?.narration}</p>
       </>}
-      {project && <>
+      {project && !scene.direction && <>
         <dl className="details">
           <div><dt>Frames</dt><dd>{start}–{start+length-1}</dd></div>
           <div><dt>Revision</dt><dd>{project.revision}</dd></div>
@@ -57,12 +66,13 @@ function Inspector({scene, index, fps, project, seek}: {
 }
 
 type StudioProps = {
+  plan: (text: string) => void; details: () => void;
   project?: Project; videoUrl: string; dialogOpen: boolean; voice: () => void; showDemo: () => void;
   drafts: Record<string, Draft>; update: (key: string, value: Draft) => void;
   loop: boolean; toggleLoop: () => void; speed: number; changeSpeed: (value: number) => void;
 };
 
-export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, update,
+export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, update, plan, details,
   loop, toggleLoop, speed, changeSpeed}: StudioProps) {
   const cut = useMemo(() => sequence(project), [project]);
   const {fps, frames} = cut;
@@ -165,17 +175,17 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
               <img alt="" src={src}/>{cut.scenes[i].name}<Icon name="download" size={15}/></a>)}
           </>}
         </div> : <div className={panel === 'Properties' ? 'mobile-inspect' : 'panel'}>
-          <Assistant index={active} draft={drafts[key] ?? {text: '', saved: ''}} change={value => update(key, value)} voice={voice}/>
+          <Assistant index={active} draft={drafts[key] ?? {text: '', saved: ''}} change={value => update(key, value)} voice={voice} plan={plan}/>
           {panel === 'Properties' && <Inspector key={key} scene={scene} index={active} fps={fps} project={project} seek={seek}/>}
         </div>}
       </aside>
 
-      <section className="preview" ref={preview} aria-label="Video preview">
-        <div className="row"><h2><Icon name="preview"/>Preview</h2>
+      <section className={project?.creative ? 'preview planning' : 'preview'} ref={preview} aria-label="Video preview">
+        <div className="row"><h2><Icon name="preview"/>{project?.creative ? 'Story direction' : 'Preview'}</h2>
           <span>{cut.width} × {cut.height}<i/>{fps} fps</span>
         </div>
         <div className="screen">
-          {project ? <div className="blank">
+          {project?.creative ? <Board spec={project.creative} active={active} seek={seek} details={details}/> : project ? <div className="blank">
             <Icon name="preview" size={32}/><h3>No video rendered</h3>
             <p>Saved projects currently export a scene manifest.</p>
             <button className="button" onClick={showDemo}>Open sample video</button>

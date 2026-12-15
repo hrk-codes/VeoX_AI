@@ -1,13 +1,15 @@
 import {randomUUID} from 'node:crypto';
 import type {Pool, PoolClient} from 'pg';
 import type {Project, ProjectInput} from '../../shared/projects.ts';
+import type {Specification} from '../../shared/creative.ts';
+import {assertSpecification} from '../creative/schema.ts';
 import {transaction} from '../db/pool.ts';
 
 type ProjectRow = Omit<Project, 'createdAt'> & {createdAt: Date};
 type QuerySource = Pool | PoolClient;
 
 const projectSelect = `
-  SELECT p.id, p.created_at AS "createdAt", r.name, r.revision,
+  SELECT p.id, p.created_at AS "createdAt", r.name, r.revision, r.creative_spec AS creative,
     jsonb_build_object('num', r.fps_num, 'den', r.fps_den) AS fps,
     jsonb_build_object('width', r.width, 'height', r.height) AS canvas,
     COALESCE(
@@ -24,7 +26,10 @@ const projectSelect = `
   LEFT JOIN assets a ON a.id = j.id
 `;
 
-const toProject = (row: ProjectRow): Project => ({...row, createdAt: row.createdAt.toISOString()});
+function toProject(row: ProjectRow): Project {
+  if (row.creative) assertSpecification(row.creative);
+  return {...row, createdAt: row.createdAt.toISOString()};
+}
 
 export async function listProjects(db: Pool, ownerId: string) {
   const {rows} = await db.query<ProjectRow>(projectSelect + `
@@ -41,17 +46,32 @@ export async function findProject(db: QuerySource, ownerId: string, projectId: s
 }
 
 export function createProject(db: Pool, ownerId: string, input: ProjectInput) {
+  return insertProject(db, ownerId, input.name.trim(), null,
+    [{name: input.sceneName.trim(), startFrame: 0, frameCount: input.frames}]);
+}
+
+export function createStoryboard(db: Pool, ownerId: string, creative: Specification) {
+  assertSpecification(creative);
+  const {storyboard, timeline} = creative;
+  return insertProject(db, ownerId, storyboard.brief.title, creative,
+    timeline.clips.map(clip => ({...clip, name: storyboard.scenes[clip.position].title})));
+}
+
+function insertProject(db: Pool, ownerId: string, name: string, creative: Specification | null,
+  scenes: {name: string; startFrame: number; frameCount: number}[]) {
   return transaction(db, async client => {
     const projectId = randomUUID();
     await client.query('INSERT INTO projects(id, owner_id) VALUES ($1, $2)', [projectId, ownerId]);
     await client.query(`
-      INSERT INTO project_revisions(project_id, revision, name, fps_num, fps_den, width, height)
-      VALUES ($1, 1, $2, 30, 1, 1920, 1080)
-    `, [projectId, input.name.trim()]);
-    await client.query(`
-      INSERT INTO scene_revisions(project_id, revision, scene_id, position, name, start_frame, frame_count, spec)
-      VALUES ($1, 1, $2, 0, $3, 0, $4, $5)
-    `, [projectId, randomUUID(), input.sceneName.trim(), input.frames, {schemaVersion: 1, layers: []}]);
+      INSERT INTO project_revisions(project_id, revision, name, fps_num, fps_den, width, height, creative_spec)
+      VALUES ($1, 1, $2, 30, 1, 1920, 1080, $3)
+    `, [projectId, name, creative]);
+    for (const [position, scene] of scenes.entries()) {
+      await client.query(`
+        INSERT INTO scene_revisions(project_id, revision, scene_id, position, name, start_frame, frame_count, spec)
+        VALUES ($1, 1, $2, $3, $4, $5, $6, $7)
+      `, [projectId, randomUUID(), position, scene.name, scene.startFrame, scene.frameCount, {schemaVersion: 1, layers: []}]);
+    }
     await client.query(`
       INSERT INTO jobs(id, project_id, revision, kind) VALUES ($1, $2, 1, 'project_manifest')
     `, [randomUUID(), projectId]);

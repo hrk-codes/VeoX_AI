@@ -1,6 +1,14 @@
 # Progress · 15 December 2026
 
-**Stage 04 delivered for visual review.**
+**Stage 05 delivered for storyboard review.**
+
+## Stage 05 · Creative intelligence
+
+The [walkthrough](docs/STAGE_05.md) shows how text or a corrected transcript creates a new project. Applied migration 002 and verified that a second run was current. The studio reads the saved specification and downloads it through the existing manifest worker. [Flowchart](docs/stage-05-flow.png) · [Review all four storyboards](EVALS.md)
+
+The build, four development examples and 30 automated tests passed with zero skips. The checks include project isolation, persistence, timing, Chrome voice correction and a fresh render of the unchanged sample. Windows Speech recognized synthesized English through a simulated microphone. An initial speech test used a non-seekable stream. Buffering the test audio in memory resolved that failure. No physical microphone or live language model was tested. [Terminal evidence](docs/stage-05-terminal.txt)
+
+The owner requested shutdown of the previous studio. After stopping it, verified a clean start on 5173 and 3000, a duplicate launch, and the storyboard browser check. Stopped the development servers for manual startup. The managed PostgreSQL instance remains available.
 
 ## Stage 04 · Professional creative workspace
 
@@ -61,4 +69,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stop for visual review. Stage 05 creative intelligence requires separate authorization.
+Stop for storyboard review. Stage 06 image previews, editing, versions and approvals require separate authorization.

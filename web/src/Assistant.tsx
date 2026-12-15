@@ -1,6 +1,9 @@
 import {memo, useEffect, useRef, useState} from 'react';
 import {Icon} from './Icon.tsx';
 import {pad} from './studio.ts';
+import {api} from './api.ts';
+import {examples} from '../../shared/creative.ts';
+import type {Instruction} from '../../shared/creative.ts';
 
 const Wave = memo(function Wave() {
   return <svg className="wave" viewBox="0 0 240 72" aria-hidden="true">
@@ -21,8 +24,9 @@ const suggestions = [
 
 export type Draft = {text: string; saved: string};
 
-export function Assistant({index, draft, change, voice}: {
+export function Assistant({index, draft, change, voice, plan}: {
   index: number; draft: Draft; change: (value: Draft) => void; voice: () => void;
+  plan: (text: string) => void;
 }) {
   const prompt = useRef<HTMLTextAreaElement>(null);
   const saved = draft.text === draft.saved && !!draft.saved;
@@ -30,7 +34,8 @@ export function Assistant({index, draft, change, voice}: {
     <div className="suggestions">
       <Wave/>
       <h3>Creative assistant</h3>
-      <p>Draft directions for this scene. AI generation arrives in Stage 05.</p>
+      <p>Turn a prompt into a new storyboard or save a scene note.</p>
+      <button className="new-board" onClick={() => plan(draft.text)}><Icon name="spark" size={16}/>New storyboard<Icon name="arrow" size={14}/></button>
       {suggestions.map(([icon, label, text]) =>
         <button key={icon} onClick={() => {
           change({...draft, text: draft.text ? draft.text.trimEnd() + '\n' + text : text});
@@ -38,7 +43,7 @@ export function Assistant({index, draft, change, voice}: {
         }}><Icon name={icon} size={16}/>{label}<Icon name="arrow" size={14}/></button>)}
     </div>
     <div className="composer">
-      <textarea ref={prompt} aria-label="Scene prompt" placeholder="Describe your changes…" value={draft.text}
+      <textarea ref={prompt} aria-label="Scene prompt" placeholder="Describe a video or scene…" value={draft.text}
         onChange={e => change({...draft, text: e.target.value})}/>
       <div className="row">
         <button title="Record a voice prompt" aria-label="Record a voice prompt" onClick={voice}><Icon name="mic"/></button>
@@ -53,12 +58,24 @@ export function Assistant({index, draft, change, voice}: {
   </div>;
 }
 
-// Keep recordings in the open dialog. Never upload media or request permission on page load.
-export function Voice() {
+// Audio stays in the dialog until the user explicitly requests loopback transcription.
+export function Voice({review}: {review: (input: Instruction) => void}) {
   const recorder = useRef<MediaRecorder | null>(null);
   const alive = useRef(true);
   const [state, setState] = useState<'idle' | 'waiting' | 'recording' | 'error'>('idle');
   const [url, setUrl] = useState('');
+  const [waiting, setWaiting] = useState(false);
+  const [problem, setProblem] = useState('');
+  async function transcribe() {
+    setProblem('');
+    setWaiting(true);
+    try {
+      const result = await api.transcribe(url);
+      if (alive.current) review({prompt: result.text, source: 'voice'});
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : 'Transcription failed. Try again.');
+    } finally { setWaiting(false); }
+  }
   useEffect(() => () => {
     alive.current = false;
     recorder.current?.stream.getTracks().forEach(track => track.stop());
@@ -70,6 +87,7 @@ export function Voice() {
     return () => clearTimeout(timer);
   }, [state]);
   async function record() {
+    setProblem('');
     setState('waiting');
     let stream: MediaStream | undefined;
     try {
@@ -96,14 +114,18 @@ export function Voice() {
     }
   }
   return <>
-    <p>Record up to 60 seconds and listen here. Closing this dialog discards the recording. Transcription is planned for Stage 05.</p>
+    <p>Record up to 60 seconds. Transcribe sends audio to Windows Speech (English US) on this computer. Review the words before saving. Closing discards the audio.</p>
     {state === 'error' && <p role="alert">Recording unavailable. Check your microphone and browser permission.</p>}
     {url && <audio aria-label="Voice draft" controls src={url}/>}
+    {problem && <p role="alert">{problem}</p>}
     <div className="modal-actions">
-      {url && <button className="button" onClick={() => setUrl('')}>Discard</button>}
+      {url && <button className="button" disabled={waiting} onClick={() => { setUrl(''); setProblem(''); }}>Discard</button>}
       {state === 'recording' ? <button className="button danger" onClick={() => recorder.current?.stop()}>Stop recording</button> :
-        <button className="button primary" disabled={state === 'waiting'} onClick={record}><Icon name="mic"/>
+        <button className={url ? 'button' : 'button primary'} disabled={state === 'waiting' || waiting} onClick={record}><Icon name="mic"/>
           {state === 'waiting' ? 'Waiting for permission…' : url ? 'Record again' : 'Start recording'}</button>}
+      {url && <button className="button primary" disabled={waiting} onClick={transcribe}>{waiting ? 'Listening…' : 'Transcribe'}</button>}
     </div>
+    {state !== 'recording' && !waiting && <button className="choice" onClick={() =>
+      review({prompt: examples.Educational, source: 'sample-transcript'})}>Try a sample transcript <small>Development fixture</small></button>}
   </>;
 }

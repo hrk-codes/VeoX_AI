@@ -1,6 +1,6 @@
 # VeoX AI · Studio design
 
-**Stage 04 · 15 December 2026** · [Desktop](docs/stage-04-studio.png) · [Mobile](docs/stage-04-mobile.png) · [Styles](web/src/styles.css)
+**Stage 05 · 15 December 2026** · [Storyboard](docs/stage-05-educational.png) · [Mobile](docs/stage-05-mobile.png) · [Video](docs/stage-04-studio.png) · [Styles](web/src/styles.css)
 
 The picture has the most space. The two side panels answer “What do I want to change?” and “What am I looking at?” The storyboard names each scene. The timeline shows how much time it takes. Both views follow the same playhead.
 
@@ -19,6 +19,8 @@ The picture has the most space. The two side panels answer “What do I want to 
 
 ## Components
 
+- [Creative](web/src/Creative.tsx) identifies the planning provider before submission. Let users review transcripts, then explicitly create a new project. Show timed descriptions with scene palette strips, a shared selection, a creative brief and planned sound. Reserve playback and video export for real media.
+
 - [App](web/src/App.tsx) owns the project picker, activity, cost, settings, exports and native dialogs. A sample has its own identity. The project menu lists only the current browser's saved projects. An explicit second action confirms deletion.
 - [Studio](web/src/Studio.tsx) owns the player clock, panel selection, assets and inspector. Favor decoded media over manually drawn thumbnails. Clicking the video toggles playback. The visible 16∶9 image always fits without cropping.
 - [Assistant](web/src/Assistant.tsx) uses a static line wave to mark the prompt area. Suggestions insert text. Save stores one recoverable draft per scene in memory. No invented replies or completion states. Recording requires a deliberate action and stops after 60 seconds.
@@ -31,4 +33,4 @@ Desktop uses three columns and two full-width strips. At short laptop heights co
 
 Use native buttons, range inputs and modal focus behavior. Keep visible focus outlines. Outside form controls, Space toggles playback and arrow keys step one frame. The focused timeline also supports Home and End. Reduced-motion preferences suppress interface animation. Video playback is always user initiated.
 
-Avoid a success state until the relevant response arrives. Keep the sample usable during project API outages. A failed re-render leaves the previous video available. Without media, display the project's timing, manifest and an explicit empty preview. Display the current cost as external provider charges only.
+Avoid a success state until the relevant response arrives. Keep the sample usable during project API outages. A failed re-render leaves the previous video available. Projects without media show the storyboard if available or an empty preview with timing and manifest access. Display the current cost as external provider charges only.

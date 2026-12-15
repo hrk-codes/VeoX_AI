@@ -19,13 +19,14 @@ export function sequence(project?: Project) {
   if (project) return {
     width: project.canvas.width, height: project.canvas.height, fps: project.fps.num / project.fps.den,
     frames: Math.max(...project.scenes.map(s => s.startFrame + s.frameCount)),
-    scenes: project.scenes.map(s => ({name: s.name, start: s.startFrame, length: s.frameCount, art: null})),
+    scenes: project.scenes.map(s => ({name: s.name, start: s.startFrame, length: s.frameCount, art: null,
+      direction: project.creative?.storyboard.scenes[s.position]})),
   };
   return {
     width: study.width, height: study.height, fps: study.fps, frames: study.frames,
     scenes: study.scenes.map(s => ({
       name: s.title.toLowerCase().replace(/\n/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(' Of ', ' of '),
-      start: s.startFrame, length: s.endFrame - s.startFrame, art: s,
+      start: s.startFrame, length: s.endFrame - s.startFrame, art: s, direction: undefined,
     })),
   };
 }

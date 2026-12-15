@@ -27,8 +27,9 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 - **Stage 02** provides persistent project creation, retrieval and deletion, a local project interface, migrations, job execution, storage and automated tests. The user can restart and verify the stored project before deleting it. [Stage 02 walkthrough](docs/STAGE_02.md)
 - **Stage 03** delivers a playable 10-second, 1920 × 1080, 30 fps MP4 with 300 decoded frames, animated typography, moving objects, timed scenes and background transitions. [Render, isolation checks and playback evidence](docs/STAGE_03.md)
 - **Stage 04** gives the sample a responsive player, scene inspector, storyboard, timeline, asset downloads and a local render control. Keep project management and activity connected to the API. Text and recorded voice drafts stay local. [Visual review](docs/STAGE_04.md)
-- Phase B describes future intelligence, previews, approvals and orchestration. Provider integrations, hosting, billing, public sharing and 3D production remain outside the current authorization.
+- **Stage 05** converts text and reviewed transcripts into a persistent brief, storyboard, scene directions, proposed assets and frame timeline. Show provenance, token counters and external cost. Verify four prompt categories using labeled development fixtures when no model is available. [Examples and limitations](EVALS.md)
+- Future stages cover scene imagery, approvals and production workflows. Live model selection, hosting, billing, public sharing and 3D production remain open.
 
 ## Open product decisions
 
-Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. There is currently no measured cost, throughput, quality score or committed service level.
+Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. Fixture usage does not establish production costs, throughput, quality scores or service levels.

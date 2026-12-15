@@ -58,7 +58,7 @@ before(async () => {
   assert.match(name.rows[0].name, /_test$/);
   await admin.query('CREATE SCHEMA ' + schema);
   schemaCreated = true;
-  assert.deepEqual(await migrate(db), ['001_foundation.sql']);
+  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql']);
   directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
   storage = new LocalStorage(join(directory, 'assets'));
   app = buildApp(config, db, storage);
@@ -306,4 +306,46 @@ test('a changed manifest fails integrity checks', async () => {
   const response = await app.inject({url: '/api/projects/' + project.id + '/manifest', headers: {cookie}});
   assert.equal(response.statusCode, 500);
   assert.deepEqual(response.json(), {error: 'The request could not be completed.'});
+});
+test('creative request persists a new owned plan and verified manifest, then deletes both', async () => {
+  const before = await create();
+  await runNextJob(db,storage);
+  const instruction = {prompt:'Explain the water cycle in 15 seconds for children.', source:'voice'};
+  const created = await app.inject({method:'POST',url:'/api/storyboards',headers:{...mutation,cookie:before.cookie},payload:instruction});
+  assert.equal(created.statusCode,201,created.body);
+  const project = created.json<Project>();
+  const path = '/api/projects/' + project.id;
+  assert.notEqual(project.id,before.project.id);
+  assert.deepEqual(project.creative?.instruction,instruction);
+  assert.equal(project.creative?.usage.inputTokens,0);
+  assert.deepEqual(project.scenes.map(s => [s.startFrame,s.frameCount]), [[0,150],[150,150],[300,150]]);
+  assert.equal(await count('scene_revisions',before.project.id),1);
+  assert.equal((await runNextJob(db,storage))?.outcome,'succeeded');
+  const reopened = buildApp(config,db,storage);
+  try {
+    const headers = {cookie:before.cookie};
+    const read = (await reopened.inject({url:path,headers})).json<Project>();
+    assert.deepEqual(read.creative,project.creative);
+    const manifest = (await reopened.inject({url:path+'/manifest',headers})).json();
+    assert.deepEqual(manifest.creative,project.creative);
+    assert.equal((await reopened.inject({url:path})).statusCode,404);
+    assert.equal((await reopened.inject({url:path+'/manifest'})).statusCode,404);
+    assert.equal((await reopened.inject({method:'DELETE',url:path,headers:{...headers,...mutation}})).statusCode,204);
+    await runNextJob(db,storage);
+    assert.equal(await count('scene_revisions',project.id),0);
+    assert.equal((await reopened.inject({url:path,headers})).statusCode,404);
+  } finally { await reopened.close(); }
+});
+
+test('bad prompts, oversize audio and invalid PCM cause no project writes', async () => {
+  for (const [prompt, status] of [['  ',400], ['A movie in 901 seconds',422], ['x'.repeat(1601),400]] as const) {
+    const res = await app.inject({method:'POST',url:'/api/storyboards',headers:mutation,payload:{prompt,source:'text'}});
+    assert.equal(res.statusCode,status);
+  }
+  for (const [length,status] of [[11,400],[3201,400],[1920002,413]]) {
+    const res = await app.inject({method:'POST',url:'/api/transcribe',headers:{...mutation,
+      'content-type':'application/octet-stream'},payload:Buffer.alloc(length)});
+    assert.equal(res.statusCode,status);
+  }
+  assert.equal(await count('projects'),0);
 });

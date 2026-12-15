@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "instruction": {
+    "prompt": "Visualize an electric motor in a precise 3D cutaway for engineering students. 18 seconds, orbit camera, cyan and orange. No music.",
+    "source": "text"
+  },
+  "storyboard": {
+    "brief": {
+      "title": "Inside an Electric Motor",
+      "intent": "Connect the rotating magnetic field to rotor and shaft motion.",
+      "tone": "precise",
+      "style": "3D cutaway",
+      "audience": "engineering students",
+      "narrative": "Identify components → trace field → follow rotation"
+    },
+    "scenes": [
+      {
+        "title": "Expose the assembly",
+        "beat": "Opening",
+        "description": "Separate the housing of a permanent-magnet motor to reveal the stator windings and rotor.",
+        "characters": "No human characters",
+        "environment": "A dark neutral engineering workbench",
+        "animation": "Slide the shell away along the shaft axis.",
+        "audio": "Low motor hum · No music",
+        "narration": "The stator surrounds a rotor carrying permanent magnets.",
+        "camera": "orbit camera",
+        "palette": [
+          "#41D5E6",
+          "#FF9638",
+          "#101F35",
+          "#15557C",
+          "#D9F7FF"
+        ],
+        "durationFrames": 180,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A dark neutral engineering workbench"
+          },
+          {
+            "kind": "object",
+            "description": "Expose the assembly"
+          },
+          {
+            "kind": "sound",
+            "description": "Low motor hum · No music"
+          }
+        ]
+      },
+      {
+        "title": "Trace the field",
+        "beat": "Development",
+        "description": "Identify successive stator phases with color. Show a field arrow turning around the rotor.",
+        "characters": "No human characters",
+        "environment": "A dark neutral engineering workbench",
+        "animation": "Pulse the windings in sequence and rotate the field arrow.",
+        "audio": "Low motor hum · No music",
+        "narration": "Changing currents create a rotating magnetic field.",
+        "camera": "orbit camera",
+        "palette": [
+          "#FF9638",
+          "#41D5E6",
+          "#101F35",
+          "#15557C",
+          "#D9F7FF"
+        ],
+        "durationFrames": 180,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A dark neutral engineering workbench"
+          },
+          {
+            "kind": "object",
+            "description": "Trace the field"
+          },
+          {
+            "kind": "sound",
+            "description": "Low motor hum · No music"
+          }
+        ]
+      },
+      {
+        "title": "Follow the shaft",
+        "beat": "Resolution",
+        "description": "The rotor follows the field. A stripe on the shaft makes the mechanical output visible.",
+        "characters": "No human characters",
+        "environment": "A dark neutral engineering workbench",
+        "animation": "Synchronize the shaft stripe with rotor rotation.",
+        "audio": "Low motor hum · No music",
+        "narration": "Torque turns the rotor and its attached shaft.",
+        "camera": "orbit camera",
+        "palette": [
+          "#101F35",
+          "#41D5E6",
+          "#FF9638",
+          "#15557C",
+          "#D9F7FF"
+        ],
+        "durationFrames": 180,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A dark neutral engineering workbench"
+          },
+          {
+            "kind": "object",
+            "description": "Follow the shaft"
+          },
+          {
+            "kind": "sound",
+            "description": "Low motor hum · No music"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "totalFrames": 540,
+    "clips": [
+      {
+        "position": 0,
+        "startFrame": 0,
+        "frameCount": 180
+      },
+      {
+        "position": 1,
+        "startFrame": 180,
+        "frameCount": 180
+      },
+      {
+        "position": 2,
+        "startFrame": 360,
+        "frameCount": 180
+      }
+    ]
+  },
+  "usage": {
+    "provider": "fixture",
+    "model": "development-fixture-v1",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUSD": 0,
+    "elapsedMs": 0
+  }
+}

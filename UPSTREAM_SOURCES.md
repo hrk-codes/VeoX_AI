@@ -106,3 +106,9 @@ Follow a transcoded stream. Functions run in scheduler tasks, so arrows describe
 | Delivery and inspection | Integrate FFmpeg and ffprobe as versioned tools | Approved build, compatible intermediate formats and verified playback |
 
 No permanent engine choice or commercial permission follows from this investigation. [Decisions awaiting review](DECISIONS.md) separate the foundation from the rendering experiment.
+
+## Stage 05 · Local planning and voice
+
+- **Ajv 8.20.0** was already installed transitively. It is now a direct dependency pinned in [package.json](package.json) and the [lockfile](package-lock.json). Verified the MIT license in the installed package. [Upstream license](https://github.com/ajv-validator/ajv/blob/v8.20.0/LICENSE) · [Validation code](server/creative/schema.ts)
+- **Windows Speech** uses the installed System.Speech assembly via Windows PowerShell and the local English (US) recognizer `MS-1033-80-DESK`. [Adapter](server/creative/speech.ts) · [Recognition script](scripts/transcribe.ps1) · [End-to-end test](tests/voice.test.ts). These host components are not redistributed.
+- **Optional Ollama contract** uses the documented [chat request and token counts](https://docs.ollama.com/api/chat) and [schema-based structured outputs](https://docs.ollama.com/capabilities/structured-outputs). The [adapter](server/creative/planner.ts) supplies the storyboard schema as `format` and reads `prompt_eval_count` and `eval_count`. Only a mocked transport ran. No Ollama install, model weights or model license were selected. Review the actual version, license and offline configuration before enabling a model.

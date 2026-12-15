@@ -239,3 +239,76 @@ test('sample stays usable on API failure and retries can restore project access'
     await page.getByText('No projects yet').waitFor();
   } finally { await browser.close(); }
 });
+test('storyboards open as saved projects, follow the timeline, export and preserve corrected text',
+  {timeout: 90000}, async () => {
+    const browser = await chromium.launch({executablePath: browserPath(), chromiumSandbox: true});
+    const page = await browser.newPage({viewport:{width:1440,height:960}});
+    const origin = readConfig().origin;
+    const ids: string[] = [];
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const button = (name: string) => page.getByRole('button',{name,exact:true});
+    const capture = async (name: string) => {
+      const path = process.env.VEOX_CREATIVE_SHOTS;
+      if (!path) return;
+      await mkdir(path,{recursive:true});
+      await page.waitForFunction(() => document.getAnimations().length === 0);
+      await page.waitForFunction(() => {
+        const selected = document.querySelector('.card[aria-pressed=true]')!.getBoundingClientRect();
+        return selected.left >= 0 && selected.right <= innerWidth;
+      });
+      await page.screenshot({path:path+'/stage-05-'+name+'.png',fullPage:true});
+    };
+    async function submit() {
+      const posted = page.waitForResponse(res => res.url().endsWith('/api/storyboards'));
+      await button('Create storyboard').click();
+      const res = await posted;
+      assert.equal(res.status(),201);
+      const project = await res.json() as Project;
+      ids.push(project.id);
+      await page.locator('.board h1').filter({hasText:project.name}).waitFor();
+      assert.equal(project.creative?.usage.provider,'fixture');
+      assert.equal(await page.locator('video').count(),0);
+      return project;
+    }
+    try {
+      await page.goto(origin);
+      for (const [category, frames] of [['Educational',450],['Emotional',720],['Commercial',360],['Technical',540]] as const) {
+        await button('New storyboard').click();
+        await button(category).click();
+        const project = await submit();
+        assert.equal(project.creative?.timeline.totalFrames,frames);
+        await page.locator('.beats button').nth(1).click();
+        assert.equal(await page.getByLabel('Seek frame').inputValue(),String(frames/3));
+        await capture(category.toLowerCase());
+        await button('Creative brief').click();
+        await page.getByText('0 in / 0 out tokens',{exact:false}).waitFor();
+        await page.keyboard.press('Escape');
+        await page.reload();
+        await page.locator('.board h1').filter({hasText:project.name}).waitFor();
+        await button('Export').click();
+        const download = page.waitForEvent('download');
+        await page.getByRole('dialog').getByText('Download JSON').click();
+        const exported = JSON.parse(await readFile(await (await download).path(),'utf8'));
+        assert.deepEqual(exported.creative,project.creative);
+        await page.keyboard.press('Escape');
+      }
+      await button('Record a voice prompt').click();
+      await page.getByText('Try a sample transcript').click();
+      await page.getByLabel('Review transcript').fill('A silent 9 second movie about a fox.');
+      const corrected = await submit();
+      assert.equal(corrected.creative?.instruction.source,'sample-transcript');
+      assert.equal(corrected.creative?.timeline.totalFrames,270);
+      await page.setViewportSize({width:390,height:844});
+      await button('Properties').click();
+      await page.locator('.card').last().click();
+      await page.getByText('Silence',{exact:true}).last().waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
+      await capture('mobile');
+      assert.deepEqual(errors,[]);
+    } finally {
+      try {
+        for (const id of ids) await page.request.delete(origin+'/api/projects/'+id,{headers:{'X-VeoX-Request':'1'}});
+      } finally {await browser.close();}
+    }
+  });

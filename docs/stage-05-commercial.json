@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "instruction": {
+    "prompt": "Make a bold 12-second coffee ad for commuters. Show the morning ritual in macro shots. Use espresso brown and cream, with no narration.",
+    "source": "text"
+  },
+  "storyboard": {
+    "brief": {
+      "title": "Before the Rush",
+      "intent": "Introduce a coffee ritual that fits a busy morning.",
+      "tone": "bold",
+      "style": "High-contrast product photography",
+      "audience": "commuters",
+      "narrative": "Anticipation → pour → product reveal"
+    },
+    "scenes": [
+      {
+        "title": "First light",
+        "beat": "Opening",
+        "description": "A blade of morning light crosses fresh coffee beans. One bean rolls toward the grinder.",
+        "characters": "A commuter’s hands",
+        "environment": "A café beside a busy station",
+        "animation": "Cut on the beat of the grinder.",
+        "audio": "Grinder, espresso pour and a crisp cup tap",
+        "narration": "None",
+        "camera": "macro shots",
+        "palette": [
+          "#643A24",
+          "#F9E6C3",
+          "#271811",
+          "#C37844",
+          "#FFFBEE"
+        ],
+        "durationFrames": 120,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A café beside a busy station"
+          },
+          {
+            "kind": "object",
+            "description": "First light"
+          },
+          {
+            "kind": "sound",
+            "description": "Grinder, espresso pour and a crisp cup tap"
+          }
+        ]
+      },
+      {
+        "title": "The pour",
+        "beat": "Development",
+        "description": "A ribbon of espresso folds into a bright ring of crema. The cup fills the frame.",
+        "characters": "A commuter’s hands",
+        "environment": "A café beside a busy station",
+        "animation": "Slow the pour, then cut on the last drop.",
+        "audio": "Grinder, espresso pour and a crisp cup tap",
+        "narration": "None",
+        "camera": "macro shots",
+        "palette": [
+          "#F9E6C3",
+          "#643A24",
+          "#271811",
+          "#C37844",
+          "#FFFBEE"
+        ],
+        "durationFrames": 120,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A café beside a busy station"
+          },
+          {
+            "kind": "object",
+            "description": "The pour"
+          },
+          {
+            "kind": "sound",
+            "description": "Grinder, espresso pour and a crisp cup tap"
+          }
+        ]
+      },
+      {
+        "title": "Out the door",
+        "beat": "Resolution",
+        "description": "A hand lifts the cup beside the pack. Hold the product in focus as the train passes behind.",
+        "characters": "A commuter’s hands",
+        "environment": "A café beside a busy station",
+        "animation": "Slide the pack into light. Hold the end line.",
+        "audio": "Grinder, espresso pour and a crisp cup tap",
+        "narration": "None",
+        "camera": "macro shots",
+        "palette": [
+          "#271811",
+          "#643A24",
+          "#F9E6C3",
+          "#C37844",
+          "#FFFBEE"
+        ],
+        "durationFrames": 120,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A café beside a busy station"
+          },
+          {
+            "kind": "object",
+            "description": "Out the door"
+          },
+          {
+            "kind": "sound",
+            "description": "Grinder, espresso pour and a crisp cup tap"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "totalFrames": 360,
+    "clips": [
+      {
+        "position": 0,
+        "startFrame": 0,
+        "frameCount": 120
+      },
+      {
+        "position": 1,
+        "startFrame": 120,
+        "frameCount": 120
+      },
+      {
+        "position": 2,
+        "startFrame": 240,
+        "frameCount": 120
+      }
+    ]
+  },
+  "usage": {
+    "provider": "fixture",
+    "model": "development-fixture-v1",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUSD": 0,
+    "elapsedMs": 1
+  }
+}

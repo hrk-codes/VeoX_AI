@@ -47,3 +47,11 @@ On 15 December 2026 the owner requested “now start to build phase B” with a 
 - Reuse the existing React, Fastify and HyperFrames stack. The studio starts with the checked-in [Stage 03 video](docs/STAGE_03.md). A separate explicit action renders only its trusted fixture and returns a temporary MP4. A single in-process guard limits local concurrency. Durable production workflows remain deferred.
 - Keep the sample distinct from saved projects. The current project schema has opening-scene metadata and an empty layer list. Substituting the demo for those scenes would misrepresent their content.
 - Keep assistant text and microphone recordings local and temporary. No new package, AI provider, billing, hosted storage, publishing, schema migration or Stage 05 implementation was authorized or added.
+
+## D07 · Stage 05 creative planning
+
+On 15 December 2026 the owner requested “build next stage with proper understanding” after Stage 04. This authorizes Stage 05. The owner also explicitly requested shutdown of the previous local VeoX session for manual startup.
+
+- With no configured model, use the permitted development fixture. Keep transcription and planning replaceable. Windows Speech handles English (US) locally. A loopback model adapter has contract tests only. Choosing a model, paid generation and hosted processing remain open decisions.
+- Create a new project on explicit submission to preserve prior work. Save a versioned specification alongside existing revision data through a nullable JSONB column. Derive timing from scene lengths at 30 fps. Older projects still open.
+- Record provider usage on successful plans. The current local paths have zero external cost. Hardware cost, budget enforcement and a billing ledger remain outside this stage. No change to the renderer or data hosting.

@@ -1,12 +1,22 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 04 connects the professional workspace to the project API and the Stage 03 sample renderer.**
+**Status · Stage 05 adds validated creative plans and voice input to the local studio.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+![Stage 05 creative input, validation, persistence and studio display](docs/stage-05-flow.png)
+
+1. In React, enter text or explicitly send audio to Fastify at `POST /api/transcribe`. A replaceable Windows Speech adapter returns editable English text. The user controls submission.
+2. `GET /api/creative` identifies the active adapters. `POST /api/storyboards` accepts a prompt and source. The [planner](server/creative/planner.ts) uses a development fixture by default. An optional loopback adapter is contract-tested only.
+3. [Ajv schemas](server/creative/schema.ts) constrain the brief, 1–8 scenes, assets and usage. The server computes contiguous offsets at 30 fps and verifies the requested length, up to 18,000 frames. Validation errors prevent a write.
+4. [createStoryboard](server/projects/repository.ts) saves a new project, its revision with `creative_spec`, scene rows and a manifest job together in PostgreSQL. The worker includes that specification in the private JSON. Earlier revisions can omit the field.
+5. The studio shares scene selection and the frame clock across the plan, inspector and timeline. The planned sound and visual assets remain descriptions. [Follow the code](docs/STAGE_05.md) · [See evaluations](EVALS.md)
+
+### Studio and sample rendering
 
 ![Project and rendering paths through the creative studio](docs/stage-04-flow.png)
 
@@ -43,7 +53,7 @@ Read the upper row as the control path. The editor proposes a change. The API ch
 | Persistence | PostgreSQL, explicit SQL migrations and a small data access layer | Transactions protect concurrent edits, approvals and job insertion. JSONB can carry a versioned scene specification while ownership and relationships stay relational. |
 | Orchestration | One background worker sharing the application modules, PostgreSQL job table | Local setup needs no second queue service. Reconsider a broker only after measuring backlog, lock contention and required scheduling features. |
 | Storage | Private directory under a configurable development root, opaque asset IDs and hashes in PostgreSQL | Avoid database video blobs. Keep a small interface for later private object storage. Review location and retention before moving data. |
-| Creative intelligence | Future functions proposing structured changes, provider adapters only when needed | Text and user-confirmed voice transcripts feed the same review path. Credentials stay in a trusted process. Stage 02 needs no AI calls. |
+| Creative intelligence | Replaceable planning and speech adapters with server-side validation | Text and user-confirmed transcripts feed one planning path. Local development fixtures need no API credentials. |
 | Rendering | Candidate HyperFrames producer and Chromium in an isolated job, Web Animations and CSS, optional Three.js later | Use trusted templates to control timing and art direction. Prove the 2D path separately in Stage 03. Do not install competing engines by default. |
 | Delivery | Approved FFmpeg and ffprobe executables | Use the producer's encode when appropriate. Assemble or process additional tracks only when needed. Count decoded frames and inspect playback independently. |
 

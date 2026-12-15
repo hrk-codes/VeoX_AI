@@ -6,11 +6,13 @@ import {api} from './api.ts';
 import {Icon} from './Icon.tsx';
 import {Studio} from './Studio.tsx';
 import {Voice} from './Assistant.tsx';
+import {Brief, PromptForm, UsageLine} from './Creative.tsx';
+import type {Instruction} from '../../shared/creative.ts';
 import type {Draft} from './Assistant.tsx';
 import {original, statusLabel} from './studio.ts';
 import mark from './mark.svg';
 
-type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost';
+type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost' | 'plan' | 'brief';
 const formatDate = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
 function Modal({heading, children, onClose, busy}: {
@@ -44,6 +46,9 @@ export function App() {
   const [modal, setModal] = useState<Dialog>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [instruction, setInstruction] = useState<Instruction>({source: 'text',prompt: ''});
+  const plans = projects.flatMap(p => p.creative ? [p.creative] : []);
+  const cost = plans.reduce((sum, p) => sum + p.usage.costUSD, 0).toFixed(2);
   const selected = projects.find(project => project.id === selection);
   const selectedId = selected?.id;
   const pendingId = projects.find(p => ['queued', 'running'].includes(p.manifest.status))?.id;
@@ -131,6 +136,23 @@ export function App() {
     setModal(kind);
   }
 
+  function review(input: Instruction) {
+    setInstruction(input);
+    openModal('plan');
+  }
+
+  async function generate(input: Instruction) {
+    setBusy(true);
+    setError('');
+    try {
+      const project = await api.storyboard(input);
+      setProjects(rows => [project, ...rows]);
+      select(project.id);
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : 'Planning failed.');
+    } finally { setBusy(false); }
+  }
+
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -176,7 +198,7 @@ export function App() {
       </button>
       {!selected && <small className="badge">Sample</small>}
       <div className="tools">
-        <button className="cost" title="Provider costs" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>$0.00</button>
+        <button className="cost" title="Provider costs" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>${cost}</button>
         <span className="divider"/>
         <button className="activity" title="Production activity" aria-label="Production activity" onClick={() => openModal('activity')}>
           <Icon name="activity"/><i className={rendering ? 'pulse' : online && !loadError && !renderError ? 'online' : ''}/>
@@ -189,11 +211,13 @@ export function App() {
       setLoadError(''); setLoading(true); setRefresh(value => value + 1);
     }}>Try again</button></div>}
     <Studio key={selectedId ?? videoUrl} project={selected} videoUrl={videoUrl} dialogOpen={!!modal}
+      plan={prompt => review({source:'text',prompt})} details={() => openModal('brief')}
       showDemo={() => select()} voice={() => openModal('voice')} drafts={drafts}
       update={(key, value) => setDrafts(old => ({...old, [key]: value}))} loop={loop} toggleLoop={() => setLoop(!loop)}
       speed={speed} changeSpeed={setSpeed}/>
     {modal === 'projects' && <Modal heading="Projects" busy={false} onClose={close}>
       <button className="choice" aria-pressed={!selected} onClick={() => select()}><Icon name="video"/>Motion Study <small>Sample</small></button>
+      <button className="choice" disabled={loading || !!loadError} onClick={() => review({prompt:'',source:'text'})}><Icon name="spark"/>New storyboard</button>
       <h4>Saved projects</h4>
       {loading ? <p>Loading projects…</p> : loadError ? <p>{loadError}</p> :
         projects.length === 0 ? <p>No projects yet</p> : projects.map(p =>
@@ -205,13 +229,21 @@ export function App() {
         <button className="button primary" disabled={loading || !!loadError} onClick={() => openModal('create')}><Icon name="plus"/>New project</button>
       </div>
     </Modal>}
-    {modal === 'voice' && <Modal heading="Voice prompt" busy={false} onClose={close}><Voice/></Modal>}
+    {modal === 'voice' && <Modal heading="Voice prompt" busy={false} onClose={close}><Voice review={review}/></Modal>}
+    {modal === 'plan' && <Modal heading="Plan a video" busy={busy} onClose={close}>
+      <PromptForm initial={instruction} busy={busy || loading} submit={generate} error={error} voice={() => openModal('voice')}/>
+    </Modal>}
+    {modal === 'brief' && selected?.creative && <Modal heading="Creative brief" busy={false} onClose={close}>
+      <Brief spec={selected.creative}/>
+    </Modal>}
     {modal === 'cost' && <Modal heading="Provider costs" busy={false} onClose={close}>
-      <p>$0.00 in external charges. This studio uses your computer for rendering and makes no paid API calls. Local hardware and power costs are excluded.</p>
+      <p>${cost} in external charges across saved storyboards. Local hardware and power costs are excluded.</p>
+      {plans.map((plan,i) => <div key={i}><h4>{plan.storyboard.brief.title}</h4><UsageLine usage={plan.usage}/></div>)}
     </Modal>}
     {modal === 'activity' && <Modal heading="Production activity" busy={false} onClose={close}>
       <p>Database {health?.database ?? 'checking'}</p><p>Worker {health?.worker ?? 'checking'}</p>
       <h4>Motion Study</h4><p role="status">{renderStatus}</p>
+      {selected?.creative && <><h4>Selected storyboard</h4><UsageLine usage={selected.creative.usage}/></>}
       <h4>Project manifests</h4>
       {!projects.length && <p>{loadError || (loading ? 'Loading…' : 'No project jobs yet')}</p>}
       {projects.map(p => <button key={p.id} className="choice" onClick={() => select(p.id)}>
@@ -224,7 +256,7 @@ export function App() {
       </select></label>
       <h4>Shortcuts</h4><p>Space plays or pauses. Use ← and → to step one frame. The clock shows minutes, seconds and frames.</p>
       <h4>Local session</h4><p>Text drafts and playback settings clear on reload. Saved projects stay in this browser profile.</p>
-      <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Provider costs <small>$0.00</small></button>
+      <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Provider costs <small>${cost}</small></button>
     </Modal>}
     {modal === 'export' && <Modal heading={selected ? 'Export project' : 'Export Motion Study'} busy={false} onClose={close}>
       {selected ? <>

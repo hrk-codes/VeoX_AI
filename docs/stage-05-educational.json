@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "instruction": {
+    "prompt": "Explain the water cycle to children in 15 seconds. Use playful paper cutouts, blue and gold, with soft narration.",
+    "source": "text"
+  },
+  "storyboard": {
+    "brief": {
+      "title": "A Drop’s Journey",
+      "intent": "Explain how water moves from the surface into clouds and back.",
+      "tone": "playful",
+      "style": "paper cutouts",
+      "audience": "children",
+      "narrative": "Evaporation → condensation → precipitation"
+    },
+    "scenes": [
+      {
+        "title": "Into the air",
+        "beat": "Opening",
+        "description": "Sunlight warms the lake. Follow a droplet as it becomes invisible water vapor above the surface.",
+        "characters": "One curious water droplet",
+        "environment": "A lake below a sunlit mountain",
+        "animation": "Lift translucent curls past cutout hills.",
+        "audio": "Soft narration, ripples and light plucked strings",
+        "narration": "Sunlight warms the lake. Water turns to vapor.",
+        "camera": "Tilt up from the waterline",
+        "palette": [
+          "#438CC7",
+          "#F8D068",
+          "#102D46",
+          "#A5E7EE",
+          "#FFFAE3"
+        ],
+        "durationFrames": 150,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A lake below a sunlit mountain"
+          },
+          {
+            "kind": "object",
+            "description": "Into the air"
+          },
+          {
+            "kind": "sound",
+            "description": "Soft narration, ripples and light plucked strings"
+          }
+        ]
+      },
+      {
+        "title": "A cloud takes shape",
+        "beat": "Development",
+        "description": "High above the lake, cooling vapor becomes tiny droplets. A cloud forms around them.",
+        "characters": "One curious water droplet",
+        "environment": "A lake below a sunlit mountain",
+        "animation": "Gather tiny beads into soft overlapping shapes.",
+        "audio": "Soft narration, ripples and light plucked strings",
+        "narration": "The vapor cools into drops that make a cloud.",
+        "camera": "Push through a gap in the clouds",
+        "palette": [
+          "#F8D068",
+          "#438CC7",
+          "#102D46",
+          "#A5E7EE",
+          "#FFFAE3"
+        ],
+        "durationFrames": 150,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A lake below a sunlit mountain"
+          },
+          {
+            "kind": "object",
+            "description": "A cloud takes shape"
+          },
+          {
+            "kind": "sound",
+            "description": "Soft narration, ripples and light plucked strings"
+          }
+        ]
+      },
+      {
+        "title": "Back to the lake",
+        "beat": "Resolution",
+        "description": "Drops join, grow heavy and fall as rain. A stream carries them back to the opening view.",
+        "characters": "One curious water droplet",
+        "environment": "A lake below a sunlit mountain",
+        "animation": "Stagger falling drops and loop the final ripple.",
+        "audio": "Soft narration, ripples and light plucked strings",
+        "narration": "Rain falls and flows back into the lake.",
+        "camera": "Follow the rain down to the lake",
+        "palette": [
+          "#102D46",
+          "#438CC7",
+          "#F8D068",
+          "#A5E7EE",
+          "#FFFAE3"
+        ],
+        "durationFrames": 150,
+        "assets": [
+          {
+            "kind": "environment",
+            "description": "A lake below a sunlit mountain"
+          },
+          {
+            "kind": "object",
+            "description": "Back to the lake"
+          },
+          {
+            "kind": "sound",
+            "description": "Soft narration, ripples and light plucked strings"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "fps": 30,
+    "totalFrames": 450,
+    "clips": [
+      {
+        "position": 0,
+        "startFrame": 0,
+        "frameCount": 150
+      },
+      {
+        "position": 1,
+        "startFrame": 150,
+        "frameCount": 150
+      },
+      {
+        "position": 2,
+        "startFrame": 300,
+        "frameCount": 150
+      }
+    ]
+  },
+  "usage": {
+    "provider": "fixture",
+    "model": "development-fixture-v1",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUSD": 0,
+    "elapsedMs": 4
+  }
+}

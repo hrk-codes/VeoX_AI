@@ -10,6 +10,7 @@ export type Scene = {
 export type JobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
 
 export type Project = {
+  creative: import('./creative.ts').Specification | null;
   id: string;
   name: string;
   revision: number;

@@ -1,0 +1,158 @@
+
+> veox-ai@0.2.0 build
+> npm run typecheck && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 29 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/assets/mark-BTED05o2.svg               0.14 kB │ gzip:  0.14 kB
+dist/web/index.html                             0.51 kB │ gzip:  0.33 kB
+dist/web/assets/stage-03-demo-Bk9MFLqA.mp4  2,797.97 kB
+dist/web/assets/index-DAxNIf3e.css             19.10 kB │ gzip:  5.45 kB
+dist/web/assets/index-HJ0Ws1oC.js             261.23 kB │ gzip: 81.86 kB
+
+✓ built in 179ms
+
+> veox-ai@0.2.0 eval:creative
+> node scripts/eval-creative.ts
+
+{"label":"Educational","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":4,"title":"A Drop’s Journey","frames":450,"scenes":["Into the air","A cloud takes shape","Back to the lake"],"starts":[0,150,300]}
+{"label":"Emotional","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":1,"title":"In Her Handwriting","frames":720,"scenes":["The blue envelope","A familiar table","A new page"],"starts":[0,240,480]}
+{"label":"Commercial","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":1,"title":"Before the Rush","frames":360,"scenes":["First light","The pour","Out the door"],"starts":[0,120,240]}
+{"label":"Technical","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":0,"title":"Inside an Electric Motor","frames":540,"scenes":["Expose the assembly","Trace the field","Follow the shaft"],"starts":[0,180,360]}
+PASS 4 development fixtures. No language model invoked. JSON in .local/stage-05.
+
+> veox-ai@0.2.0 test:dev
+> node --test tests/dev.test.ts
+
+✔ startup distinguishes free ports, partial services and a healthy studio (77.5205ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.27
+
+> veox-ai@0.2.0 test:creative
+> node --test tests/creative.test.ts
+
+✔ custom request preserves frame totals and adjusts timing, subject, style, color and sound (10.4652ms)
+✔ incorrect timeline, malformed colors, missing assets, extra fields and untrusted usage fail validation (2.7986ms)
+✔ local adapter contract reads supplied token counters and fails closed on malformed model output (48.5346ms)
+✔ duration and scene count limits are enforced before model use (0.7158ms)
+Windows Speech, synthetic input: Create a video about the water cycle for children
+✔ installed Windows Speech recognizes a synthetic English instruction without a microphone (1293.0669ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1683.0372
+
+> veox-ai@0.2.0 test
+> node --test --test-concurrency=1 tests/foundation.test.ts
+
+✔ study renderer rejects missing headers, other origins and custom inputs before launch (324.7561ms)
+✔ migrations are repeatable and health detects a fresh or stale worker (47.5102ms)
+✔ project and scene survive reconnect, manifest is verified, and deletion removes files and rows (162.3388ms)
+✔ a new API process retrieves the project written before restart (2303.8595ms)
+✔ invalid project data and cross-origin mutations are blocked before writes (46.0761ms)
+✔ separate browser identities cannot read, list, download or delete another project (122.4509ms)
+✔ only one worker can claim a job and an expired lease cannot publish after reassignment (146.1743ms)
+✔ a real storage failure rolls back publication and retries after backoff (71.462ms)
+✔ persistently failing jobs stop after three tries and leave no published asset (118.4175ms)
+✔ deleting with a live lease cancels publication and cleans the domain records (61.5312ms)
+✔ a changed manifest fails integrity checks (68.4087ms)
+✔ creative request persists a new owned plan and verified manifest, then deletes both (157.4717ms)
+✔ bad prompts, oversize audio and invalid PCM cause no project writes (54.2549ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4563.7776
+
+> veox-ai@0.2.0 test:render
+> node --test tests/rendering.test.ts
+
+✔ the Stage 03 fixture describes a continuous 10-second composition (2.0088ms)
+✔ missing, overlapping or unsupported timing fails before opening a browser (0.6689ms)
+✔ the composition schema rejects executable fields and markup (0.345ms)
+✔ the adapter compiles local text and exact script hashes with outbound requests denied (13.2983ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 404.7503
+
+> veox-ai@0.2.0 test:browser
+> node --test tests/browser.test.ts
+
+✔ Chrome creates, reopens, downloads and deletes a project through the local UI (5925.8481ms)
+✔ studio plays the shipped MP4 and synchronizes scene selection, seeking, drafts and downloads (5693.1737ms)
+✔ voice prompt records synthetic audio, plays locally and discards it (3425.4014ms)
+✔ sample stays usable on API failure and retries can restore project access (2156.4587ms)
+✔ storyboards open as saved projects, follow the timeline, export and preserve corrected text (8507.0526ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26245.7758
+
+> veox-ai@0.2.0 test:voice
+> node --test tests/voice.test.ts
+
+Synthetic speech recognized: Create a video about the water cycle for children
+✔ Windows synthetic voice through Chrome recording and correction into a 360-frame project (8723.3308ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9473.5559
+
+> veox-ai@0.2.0 test:studio-render
+> node --test tests/studio-render.test.ts
+
+{
+  width: 1920,
+  height: 1080,
+  fps: 30,
+  decodedFrames: 300,
+  durationSeconds: 10,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 9.966667,
+  bytes: 2797975
+} SHA-256 9f34fd78950ca8d21380ee528caebbec5c7ce616b04954ccbb43a163aa551ffa
+Matches tracked MP4 on this machine: true
+✔ Export renders the trusted study through Fastify, downloads it and plays the result (51926.1307ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52464.4626

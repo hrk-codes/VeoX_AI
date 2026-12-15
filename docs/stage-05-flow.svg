@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="710" viewBox="0 0 1190 710" role="img" aria-labelledby="title">
+<title id="title">From text or a reviewed local transcript to a validated storyboard and manifest</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#69e5c6"/></marker></defs>
+<style>text{font-family:'Segoe UI',sans-serif;fill:#e8eef6;font-size:17px} .title{font-weight:600;font-size:22px}.tech{fill:#a9b7cd;font-size:16px}</style>
+<rect width="1190" height="710" fill="#101216"/>
+<text x="46" y="49" style="font-size:31px;font-weight:700">VeoX AI   /   Stage 05   ·   From direction to storyboard</text>
+<text x="46" y="85" class="tech">The user decides when to submit. Each request creates a separate plan while earlier projects remain intact.</text>
+<g transform="translate(46 125)">
+<rect width="305" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Text direction</text><text x="18" y="72">Type or choose an example</text><text x="18" y="99" class="tech">React · TypeScript</text></g>
+<g transform="translate(46 298)">
+<rect width="305" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Voice direction</text><text x="18" y="72">Record for up to 60 seconds</text><text x="18" y="99" class="tech">MediaRecorder · PCM</text></g>
+<g transform="translate(423 298)">
+<rect width="305" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Local transcription</text><text x="18" y="72">Windows Speech · English US</text><text x="18" y="99" class="tech">Review and correct the text</text></g>
+<g transform="translate(423 125)">
+<rect width="305" height="126" rx="12" fill="#173630" stroke="#65e2c4"/>
+<text x="18" y="38" class="title">Create storyboard</text><text x="18" y="72">Explicit user submission</text><text x="18" y="99" class="tech">Fastify · POST /api/storyboards</text></g>
+<g transform="translate(801 125)">
+<rect width="340" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Planner adapter</text><text x="18" y="72">Development fixture by default</text><text x="18" y="99" class="tech">Optional local model adapter</text></g>
+<g transform="translate(801 298)">
+<rect width="340" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Validate the response</text><text x="18" y="72">Ajv · schemas and frame checks</text><text x="18" y="99" class="tech">Reject invalid output before saving</text></g>
+<g transform="translate(801 471)">
+<rect width="340" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Save a new project</text><text x="18" y="72">PostgreSQL · one transaction</text><text x="18" y="99" class="tech">Revision, scenes and manifest job</text></g>
+<g transform="translate(423 471)">
+<rect width="305" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Inspect the plan</text><text x="18" y="72">React · shared 30 fps timeline</text><text x="18" y="99" class="tech">Scene direction, palette and cost</text></g>
+<g transform="translate(46 471)">
+<rect width="305" height="126" rx="12" fill="#1c2027" stroke="#363d48"/>
+<text x="18" y="38" class="title">Download JSON</text><text x="18" y="72">Worker · private local storage</text><text x="18" y="99" class="tech">Ownership and checksum verified</text></g>
+<path d="M351 188h62" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M351 361h62" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M575 298v-39" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M728 188h63" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M971 251v37" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M971 424v37" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M801 534h-63" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M801 567h-38v62H199v-22" fill="none" stroke="#69e5c6" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="46" y="675" style="fill:#69e5c6">Review point</text>
+<text x="177" y="675" class="tech">The plan describes future assets and sound. Only the Stage 03 motion study has a video rendering path.</text>
+</svg>

@@ -17,6 +17,9 @@
     "build": "npm run typecheck && vite build",
     "test": "node --test --test-concurrency=1 tests/foundation.test.ts",
     "test:dev": "node --test tests/dev.test.ts",
+    "test:creative": "node --test tests/creative.test.ts",
+    "test:voice": "node --test tests/voice.test.ts",
+    "eval:creative": "node scripts/eval-creative.ts",
     "test:browser": "node --test tests/browser.test.ts",
     "test:studio-render": "node --test tests/studio-render.test.ts",
     "render:proof": "node scripts/render-proof.ts once",
@@ -24,6 +27,7 @@
     "render:repeat": "node scripts/render-proof.ts repeat"
   },
   "dependencies": {
+    "ajv": "8.20.0",
     "fastify": "5.12.9",
     "pg": "8.23.1",
     "react": "19.3.1",

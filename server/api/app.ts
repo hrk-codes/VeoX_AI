@@ -7,6 +7,7 @@ import {createProject, deleteProject, findManifest, findProject, listProjects} f
 import {LocalStorage, uuidPattern} from '../storage/local.ts';
 import {browserOwner} from './session.ts';
 import {registerStudy} from './study.ts';
+import {registerCreative} from './creative.ts';
 
 const missing = {error: 'Project or asset not found.'};
 const params = {type: 'object', required: ['id'], properties: {id: {type: 'string', pattern: uuidPattern}}};
@@ -101,5 +102,6 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   registerStudy(app);
+  registerCreative(app, config, pool);
   return app;
 }
