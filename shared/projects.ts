@@ -5,7 +5,7 @@ export type Scene = {
   name: string;
   startFrame: number;
   frameCount: number;
-  spec: {schemaVersion: 1; layers: unknown[]};
+  spec: {schemaVersion: 1; layers: unknown[]; review?: import('./review.ts').Review};
 };
 export type JobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
 

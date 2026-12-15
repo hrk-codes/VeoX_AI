@@ -6,6 +6,7 @@ import type {ProjectInput} from '../../shared/projects.ts';
 import {createProject, deleteProject, findManifest, findProject, listProjects} from '../projects/repository.ts';
 import {LocalStorage, uuidPattern} from '../storage/local.ts';
 import {browserOwner} from './session.ts';
+import {registerReview} from './review.ts';
 import {registerStudy} from './study.ts';
 import {registerCreative} from './creative.ts';
 
@@ -102,6 +103,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   registerStudy(app);
+  registerReview(app,pool,storage,config.sessionSecret);
   registerCreative(app, config, pool);
   return app;
 }

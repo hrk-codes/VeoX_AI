@@ -1,6 +1,8 @@
 import type {Health, Project, ProjectInput} from '../../shared/projects.ts';
 import type {Instruction, Usage} from '../../shared/creative.ts';
 
+import type {Preview, SceneChange, HistoryEntry} from '../../shared/review.ts';
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch('/api' + path, options);
   if (response.status === 204) return undefined as T;
@@ -10,6 +12,13 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  previews: (id: string, revision: number, signal: AbortSignal) => request<Preview[]>('/projects/'+id+'/previews', {
+    method:'POST', headers:{'Content-Type':'application/json','X-VeoX-Request':'1'}, body:JSON.stringify({revision}), signal,
+  }),
+  change: (id: string, sceneId: string, change: SceneChange) => request<Project>('/projects/'+id+'/scenes/'+sceneId, {
+    method:'POST', headers:{'Content-Type':'application/json','X-VeoX-Request':'1'}, body:JSON.stringify(change),
+  }),
+  history: (id: string, sceneId: string) => request<HistoryEntry[]>('/projects/'+id+'/scenes/'+sceneId+'/history'),
   creative: () => request<Pick<Usage, 'provider' | 'model'> & {speech: string}>('/creative'),
   storyboard: (instruction: Instruction) => request<Project>('/storyboards', {
     method: 'POST', headers: {'Content-Type': 'application/json', 'X-VeoX-Request': '1'},

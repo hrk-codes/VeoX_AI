@@ -1,4 +1,4 @@
-# Security · Local workspace through Stage 05
+# Security · Local workspace through Stage 06
 
 The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
 
@@ -21,6 +21,12 @@ The selected project identifier stays in tab session storage. Bookmarked scene n
 Review and correct the text before **Create storyboard**. The submitted prompt, input source, plan and usage are stored in the project revision and its private JSON manifest. Exported copies are under the user's control. Keep secrets out of prompts. The API logs provider and timing information without the prompt or audio. Returned plans are validated as data and never executed.
 
 The default fixture runs in the API. Setting `VEOX_LOCAL_MODEL` would send prompts to a separate process at 127.0.0.1:11434. A loopback address alone cannot ensure that process stays offline. Review the server, model, permissions, data handling and network isolation before enabling it. No model is bundled.
+
+## Scene review
+
+Scene edits, feedback and approval decisions persist in immutable project revisions. Feedback may appear in exported JSON. The API checks ownership, revision and lock state. Only the server derives scene versions, preview keys and decisions from allowed actions. A private PNG is served through an owner-checked route with byte-count and SHA-256 verification. Approval also requires the current image digest and a successful read. A locked scene needs an explicit unlock before another version. The local owner identity provides prototype-level attribution.
+
+The image template reads validated strings from a JSON data block, with script delimiters escaped. Canvas paints text directly in an isolated offline Chrome frame. Local preview calls have zero external charges. Scene approval grants no production spending or publishing authority.
 
 ## Render isolation
 

@@ -8,8 +8,8 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 02 · Engineering foundation | Complete | Run the local project interface, exercise persistence and deletion, verify database and worker health |
 | 03 · Rendering engine validation | Complete | Play the ten-second output and repeat the automated inspection and isolation tests |
 | 04 · Professional creative workspace | Complete | Inspect the sample, timeline, assistant drafts, assets, saved projects and export in Chrome |
-| 05 · Creative intelligence | Delivered for review | Review structured storyboards, transcripts, evaluations and usage |
-| 06 · Progressive visualization | Future | Review selective edits, preview generation, versioning and approvals |
+| 05 · Creative intelligence | Implemented with development fixture | Review structured storyboards, transcripts, evaluations and usage |
+| 06 · Progressive visualization | Delivered for creative review | Review selective edits, preview generation, versioning and approvals |
 | 07 · Production orchestration | Future | Verify authorized workflows, checkpoints, retries and recovery |
 
 ## Stage 01 · Review package
@@ -49,7 +49,11 @@ The owner requested the start of Phase B on 15 December 2026. [Visual review](do
 
 ## Stage 05 · Creative intelligence
 
-The owner requested the next stage on 15 December 2026. Follow the [walkthrough](docs/STAGE_05.md) from an instruction to a validated, saved plan. Review the four [fixture evaluations](EVALS.md), voice correction, timeline and JSON export. Stop here. Stage 06 needs separate approval.
+The owner requested the next stage on 15 December 2026. Follow the [walkthrough](docs/STAGE_05.md) from an instruction to a validated, saved plan. Review the four [fixture evaluations](EVALS.md), voice correction, timeline and JSON export. The default provider is a development fixture.
+
+## Stage 06 · Progressive visualization and human control
+
+On 16 December 2026 the owner requested one next step after assessing Stages 04–07. Stage 06 adds local illustrated previews, single-scene edits, revision history, feedback and approval locks. [Compare the PNGs and verify the workflow](docs/STAGE_06.md). Stop here for creative review. Stage 07 requires separate authorization.
 
 ## Standing teaching format
 

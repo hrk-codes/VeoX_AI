@@ -1,15 +1,16 @@
 # VeoX AI · Start here
 
-**Stages 01–05 · 15 December 2026**
+**Stages 01–06 · 16 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
 ## What is here today
 
-The local studio turns submitted text or corrected English voice transcripts into new storyboard projects. Planning uses a labeled development fixture. Transcription runs locally on Windows by explicit request. The creative specification, timing and usage persist in PostgreSQL and the worker’s private JSON manifest. Only the fixed Motion Study sample has a video renderer connected today. The research environment remains available. Stop for storyboard review before Stage 06.
+The local studio turns submitted text or corrected English voice transcripts into new storyboard projects. Planning uses a labeled development fixture. Transcription runs locally on Windows by explicit request. The creative specification, timing and usage persist in PostgreSQL and the worker’s private JSON manifest. Only the fixed Motion Study sample has a video renderer connected today. The studio now generates 960 × 540 illustrated PNGs in offline Chrome. Scene edits, feedback, versions and approvals persist by scene ID. Opening an existing storyboard generates missing previews. Stop for creative review before Stage 07.
 
 | If you want to… | Open |
 |---|---|
+| Inspect a preview, edit one scene and check what was reused | [Stage 06 walkthrough](docs/STAGE_06.md) and [verified studio](docs/stage-06-after.png) |
 | Create a storyboard, inspect each scene and check usage | [Stage 05 walkthrough](docs/STAGE_05.md) and [example results](EVALS.md) |
 | Check the creative studio and follow a scene from source to preview | [Stage 04 walkthrough](docs/STAGE_04.md) and [design conventions](DESIGN.md) |
 | Play and verify the rendered video or see the complete stack | [Stage 03 walkthrough](docs/STAGE_03.md) |

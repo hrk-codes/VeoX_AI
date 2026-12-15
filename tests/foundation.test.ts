@@ -58,7 +58,7 @@ before(async () => {
   assert.match(name.rows[0].name, /_test$/);
   await admin.query('CREATE SCHEMA ' + schema);
   schemaCreated = true;
-  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql']);
+  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql']);
   directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
   storage = new LocalStorage(join(directory, 'assets'));
   app = buildApp(config, db, storage);
@@ -335,6 +335,46 @@ test('creative request persists a new owned plan and verified manifest, then del
     assert.equal(await count('scene_revisions',project.id),0);
     assert.equal((await reopened.inject({url:path,headers})).statusCode,404);
   } finally { await reopened.close(); }
+});
+
+test('review preserves scene identities, checks ownership and rejects stale, invalid and unpreviewed decisions', async () => {
+  const {cookie} = await create();
+  const headers = {...mutation,cookie};
+  const board = (await app.inject({method:'POST',url:'/api/storyboards',headers,
+    payload:{source:'text',prompt:'Explain the water cycle in 15 seconds.'}})).json<Project>();
+  const path = '/api/projects/'+board.id;
+  const url = path+'/scenes/'+board.scenes[1].id;
+  const scene = {...board.creative!.storyboard.scenes[1], durationFrames:180};
+  const edit = {action:'edit',scene,revision:1};
+  const send = (payload:object) => app.inject({method:'POST',url,headers,payload});
+  assert.equal((await app.inject({method:'POST',url,headers:mutation,payload:edit})).statusCode,404);
+  assert.equal((await app.inject({url:url+'/history'})).statusCode,404);
+  assert.equal((await app.inject({method:'POST',url:path+'/previews',headers:mutation,payload:{revision:1}})).statusCode,404);
+  assert.equal((await send({...edit,approval:true})).statusCode,400);
+  assert.equal((await send({...edit,scene:{...scene,durationFrames:18000}})).statusCode,422);
+  assert.equal((await send({revision:1,action:'approve',digest:'f'.repeat(64)})).statusCode,409);
+  const concurrent = await Promise.all([send(edit),send(edit)]);
+  assert.deepEqual(concurrent.map(response=>response.statusCode).sort(),[200,409]);
+  const next = concurrent.find(response=>response.statusCode===200)!.json<Project>();
+  assert.equal(next.revision,2);
+  assert.equal(next.scenes[1].spec.review?.version,2);
+  assert.equal(next.scenes[2].startFrame,330);
+  assert.deepEqual(next.scenes.map(scene=>scene.id),board.scenes.map(scene=>scene.id));
+  assert.deepEqual(next.creative!.storyboard.scenes[2],board.creative!.storyboard.scenes[2]);
+  const history = (await app.inject({url:url+'/history',headers})).json();
+  assert.deepEqual(history.map((entry:{scene:{durationFrames:number}})=>entry.scene.durationFrames),[180,150]);
+  assert.equal(history[0].key,history[1].key);
+  // A cached database record alone must never allow approval after losing the PNG.
+  const lostAsset = randomUUID();
+  await db.query(`INSERT INTO scene_previews(project_id,scene_id,dependency_key,id,sha256,size_bytes)
+    VALUES ($1,$2,$3,$4,$5,500)`,[board.id,board.scenes[1].id,history[0].key,lostAsset,'b'.repeat(64)]);
+  const missing = await send({revision:2,action:'approve',digest:'b'.repeat(64)});
+  assert.equal(missing.statusCode,409);
+  assert.match(missing.json().error,/missing or damaged/);
+  assert.equal((await send({revision:2,action:'feedback',feedback:'   '})).statusCode,422);
+  assert.equal((await send({...edit,revision:2,action:'approve'})).statusCode,400);
+  assert.equal((await send({revision:2,action:'unlock'})).statusCode,409);
+  assert.equal((await send({revision:2,action:'produce'})).statusCode,400);
 });
 
 test('bad prompts, oversize audio and invalid PCM cause no project writes', async () => {

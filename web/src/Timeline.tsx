@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {Icon} from './Icon.tsx';
-import {Colors} from './Creative.tsx';
+import type {Project} from '../../shared/projects.ts';
 import {pad, time} from './studio.ts';
 import type {Sequence} from './studio.ts';
 
@@ -8,27 +8,35 @@ type Props = {
   cut: Sequence; frame: number; active: number; stills: string[]; seek: (frame: number) => void;
 };
 
-export function Storyboard({cut, active, stills, seek}: Props) {
+export function Storyboard({cut, active, stills, seek, project}: Props & {project?:Project}) {
   const cards = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const list = cards.current!;
     const card = list.children[active] as HTMLElement;
-    if (card.offsetLeft < list.scrollLeft || card.offsetLeft + card.offsetWidth > list.scrollLeft + list.clientWidth) {
-      list.scrollLeft = card.offsetLeft;
-    }
+    const reveal = () => {
+      if (card.offsetLeft < list.scrollLeft || card.offsetLeft + card.offsetWidth > list.scrollLeft + list.clientWidth) {
+        list.scrollLeft = card.offsetLeft;
+      }
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(list);
+    observer.observe(card);
+    return () => observer.disconnect();
   }, [active]);
   return <section className="story" aria-label="Scene storyboard">
     <h2><Icon name="board"/>Storyboard <span className="count">{cut.scenes.length}</span></h2>
-    <div className="cards" ref={cards}>
+    <div className={project?.creative ? 'cards beats' : 'cards'} ref={cards}>
       {cut.scenes.map(({name, start, length, art, direction}, i) =>
         <button key={start} aria-pressed={i === active} onClick={() => seek(art ? start + Math.floor(length / 2) : start)} className="card">
-          <span className="still">{direction ? <Colors colors={direction.palette}/> :
-            stills[i] ? <img alt="" src={stills[i]}/> : <Icon name="frame"/>}</span>
+          <span className="still">{stills[i] ? <img alt="" src={stills[i]}/> : <Icon name="frame"/>}</span>
           <span className="card-info">
             <small>SCENE {pad(i+1)}</small>
             <strong>{name}</strong>
             <span><Icon name="clock" size={13}/>{Number((length / cut.fps).toFixed(2))}s
-              {art && <><i/> {art.style}</>}</span>
+              {art && <><i/> {art.style}</>}
+              {direction && <><i/><span className={'decision '+(project?.scenes[i].spec.review?.status ?? 'pending')}>
+                {project?.scenes[i].spec.review?.status ?? 'pending'}</span></>}</span>
           </span>
         </button>)}
     </div>

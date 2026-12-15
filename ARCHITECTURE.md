@@ -1,12 +1,34 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 05 adds validated creative plans and voice input to the local studio.**
+**Status · Stage 06 adds private illustrated previews and versioned scene decisions.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+### Stage 06 scene review
+
+```mermaid
+flowchart LR
+    A[Saved creative plan] --> B[Compute per-scene visual keys]
+    B --> C{Image indexed?}
+    C -->|Yes| D[Read verified private PNG]
+    C -->|No, unlocked| E[Offline Chrome and Canvas]
+    E --> F[Private PNG and PostgreSQL index]
+    F --> D
+    D --> G[Review selected scene]
+    G --> H[Check owner, revision and approval lock]
+    H --> I[New immutable revision and manifest job]
+    I --> B
+```
+
+[Review API](server/api/review.ts) accepts the selected project revision and derives the owner from its cookie. The [preview service](server/projects/review.ts) computes keys for visual dependencies and renders missing images together outside the database lock. It rechecks the revision under the project lock before indexing files. The existing storage layer verifies size and SHA-256 before serving PNG bytes. An interrupted write may leave an unreferenced private file until project cleanup. The [template](rendering/template/preview.js) runs in a sandboxed offline frame.
+
+A scene action locks the project row and compares the expected revision. Each success copies a complete revision, keeps the scene UUIDs, rebuilds the timeline as needed and queues the current manifest. Scene versions advance for edits and explicit regeneration. Approval binds the scene revision to a visual key and verified digest. Its scope excludes absolute placement. A feedback note can coexist with an approval. The browser can inspect older versions and images. [Workflow and exclusions](docs/STAGE_06.md)
+
+### Stage 05 planning
 
 ![Stage 05 creative input, validation, persistence and studio display](docs/stage-05-flow.png)
 
@@ -22,7 +44,7 @@ The central design choice is to save the user's edit as structured, versioned da
 
 The [studio](docs/STAGE_04.md) reads one of two sources. A saved project supplies revision metadata from the existing API. Motion Study supplies a trusted composition and the tracked Stage 03 MP4 through Vite. Both map to a frame-based view. The sample inspector shares palette values with the rendering template.
 
-An explicit, input-free `POST /api/study/render` invokes the existing renderer once in a temporary directory, verifies stream properties and sends an MP4. The browser replaces only its in-memory sample URL on success. No project record changes. This local request has no persistent queue, recovery or cancellation contract. The manifest worker remains separate. AI execution, user scene edits and production automation are deferred.
+An explicit, input-free `POST /api/study/render` invokes the existing renderer once in a temporary directory, verifies stream properties and sends an MP4. The browser replaces only its in-memory sample URL on success. No project record changes. This local request has no persistent queue, recovery or cancellation contract. The manifest worker remains separate. Stage 06 handles storyboard changes separately. Live model execution and production automation remain pending.
 
 ### Earlier stages
 

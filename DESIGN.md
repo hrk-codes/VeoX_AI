@@ -1,6 +1,6 @@
 # VeoX AI · Studio design
 
-**Stage 05 · 15 December 2026** · [Storyboard](docs/stage-05-educational.png) · [Mobile](docs/stage-05-mobile.png) · [Video](docs/stage-04-studio.png) · [Styles](web/src/styles.css)
+**Stage 06 · 16 December 2026** · [Review](docs/stage-06-after.png) · [Scene editor](docs/stage-06-edit.png) · [Storyboard](docs/stage-05-educational.png) · [Mobile](docs/stage-05-mobile.png) · [Video](docs/stage-04-studio.png) · [Styles](web/src/styles.css)
 
 The picture has the most space. The two side panels answer “What do I want to change?” and “What am I looking at?” The storyboard names each scene. The timeline shows how much time it takes. Both views follow the same playhead.
 
@@ -19,7 +19,8 @@ The picture has the most space. The two side panels answer “What do I want to 
 
 ## Components
 
-- [Creative](web/src/Creative.tsx) identifies the planning provider before submission. Let users review transcripts, then explicitly create a new project. Show timed descriptions with scene palette strips, a shared selection, a creative brief and planned sound. Reserve playback and video export for real media.
+- [Review](web/src/Review.tsx) shows the selected 16∶9 illustration with scene history, feedback and explicit decisions. The same PNG appears on its card and timeline. Cards use text for pending, approved and rejected states. Approved scenes replace editing controls with Unlock. Confirmation displays the scope and estimated external cost. Keep the scene visible when switching viewport sizes.
+- [Creative](web/src/Creative.tsx) identifies the planning provider before submission. Let users review transcripts, then explicitly create a new project. Show the selected scene description with editable colors, a shared selection, a creative brief and planned sound. Reserve playback and video export for real media.
 
 - [App](web/src/App.tsx) owns the project picker, activity, cost, settings, exports and native dialogs. A sample has its own identity. The project menu lists only the current browser's saved projects. An explicit second action confirms deletion.
 - [Studio](web/src/Studio.tsx) owns the player clock, panel selection, assets and inspector. Favor decoded media over manually drawn thumbnails. Clicking the video toggles playback. The visible 16∶9 image always fits without cropping.

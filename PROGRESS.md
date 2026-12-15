@@ -1,6 +1,14 @@
-# Progress · 15 December 2026
+# Progress · 16 December 2026
 
-**Stage 05 delivered for storyboard review.**
+**Stage 06 delivered for creative review.**
+
+## Stage 06 · Progressive visualization
+
+The local studio creates private PNGs, shows them on the cards and timeline, and supports edits, feedback, rejection, approval, unlock and version history. Migration 003 added a preview index. A second migration run reported current. [Run and inspect the workflow](docs/STAGE_06.md) · [Before](docs/stage-06-before.png) · [After](docs/stage-06-after.png) · [Terminal evidence](docs/stage-06-terminal.txt)
+
+The build, four fixture evaluations and 32 automated tests passed with zero skips. Chrome verified identical PNG hashes and asset IDs for the approved opening and ending after a middle-scene edit. Changing its duration shifted the final start from frame 300 to 330. On resizing to mobile the selected card could leave the scroll area. A resize observer now keeps it visible. The first capture ran before the images loaded. The browser test now checks all three decoded image dimensions. During development Vite reported a transient missing Board export as the component moved. A fresh launch, type check, build and browser suite passed.
+
+The fixed Motion Study encoded, decoded and played all 300 frames. The fresh MP4 matched this machine’s earlier hash and differed from the tracked sample. The local illustration vocabulary is limited. Production pricing and custom video execution remain open.
 
 ## Stage 05 · Creative intelligence
 
@@ -69,4 +77,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stop for storyboard review. Stage 06 image previews, editing, versions and approvals require separate authorization.
+Stop for creative review. Stage 07 would connect approved assets, composition, jobs, recovery and video delivery after authorization.

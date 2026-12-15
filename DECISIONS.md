@@ -55,3 +55,9 @@ On 15 December 2026 the owner requested “build next stage with proper understa
 - With no configured model, use the permitted development fixture. Keep transcription and planning replaceable. Windows Speech handles English (US) locally. A loopback model adapter has contract tests only. Choosing a model, paid generation and hosted processing remain open decisions.
 - Create a new project on explicit submission to preserve prior work. Save a versioned specification alongside existing revision data through a nullable JSONB column. Derive timing from scene lengths at 30 fps. Older projects still open.
 - Record provider usage on successful plans. The current local paths have zero external cost. Hardware cost, budget enforcement and a billing ledger remain outside this stage. No change to the renderer or data hosting.
+
+## D08 · Stage 06 local creative review
+
+On 16 December 2026 the owner supplied the Stage 04–07 prompts and requested assessment followed by one next step. The existing studio and planning workflow placed that step at Stage 06. The scope covers local visual review, selective edits, persistent history and human decisions. Stage 07, external generation, spending, provider selection and publication await authorization.
+
+Implementation choices use existing offline Chrome, Canvas 2D, Playwright, PostgreSQL and private storage. Local illustrations use a bounded drawing vocabulary. The fixed HyperFrames video path stays separate. Scene approval covers the current content, duration and preview. Its position on the timeline can shift with earlier edits. Feedback records a note. Editing or regenerating a locked scene requires an explicit unlock. External cost for the connected local actions is zero. Full production requires a separate quote and authority.

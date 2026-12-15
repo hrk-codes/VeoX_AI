@@ -1,29 +1,29 @@
 # VeoX AI
 
-Choose **New storyboard → Educational → Create storyboard** to turn a prompt into a saved scene plan. You can also transcribe a short recording locally and correct the text first. The default planner is a labeled development fixture. Saved plans export as JSON. Motion Study remains the separate MP4 sample.
+Choose **New storyboard → Educational → Create storyboard** to turn a prompt into a saved scene plan. You can also transcribe a short recording locally and correct the text first. The default planner is a labeled development fixture. Open a scene card to edit its direction, save a PNG, regenerate, or approve it. **History** shows prior versions and feedback. Export downloads the current plan as JSON. Motion Study supplies the separate MP4 sample.
+
+[Stage 06 review walkthrough](docs/STAGE_06.md) · [Compare the verified previews](docs/stage-06-after.png)
 
 [Stage 05 walkthrough and flowchart](docs/STAGE_05.md) · [Four example storyboards](EVALS.md) · [Studio tour](docs/STAGE_04.md) · [Design](DESIGN.md) · [Foundation](docs/STAGE_02.md) · [Renderer](docs/STAGE_03.md)
 
-![VeoX studio with a water cycle storyboard open](docs/stage-05-educational.png)
+![One edited preview between approved scenes](docs/stage-06-after.png)
 
 ## Start on Windows
 
-Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. This checkout is initialized. For daily startup, use one terminal.
+Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. Run the commands below from the repository root. For an initialized checkout, start the studio in one terminal.
 
 ```powershell
-Set-Location -LiteralPath 'D:\VeoX AI'
 .\scripts\postgres.ps1 -Action Start
 npm.cmd run dev
 ```
 
 Wait for **VeoX AI ready** and open [the studio](http://127.0.0.1:5173). Keep that terminal open. If you see **VeoX AI is already running**, the existing studio passed the checks. The second terminal returns to its prompt. Use the displayed URL. The original terminal still owns the processes.
 
-Upgrading from Stage 04 on another computer? Stop the old studio, install the updated lockfile with `npm.cmd ci` and start PostgreSQL. Run `npm.cmd run db:migrate` before launching the studio to add creative specifications to project revisions.
+When upgrading from Stage 04 or 05, stop the old studio and start PostgreSQL. Run `npm.cmd ci` if the lockfile changed, then `npm.cmd run db:migrate` before launching. Migration 003 adds a private preview index. Local illustrations require Chrome or Edge. The full sample encode also requires FFmpeg and ffprobe.
 
 ### First install on a fresh checkout
 
 ```powershell
-Set-Location -LiteralPath 'D:\VeoX AI'
 npm.cmd ci
 npm.cmd run setup:env
 .\scripts\postgres.ps1 -Action Start
@@ -41,7 +41,7 @@ If your terminal reports that `pwsh` is unrecognized, run `.\scripts\postgres.ps
 
 If PowerShell reports that script execution is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in the current terminal and retry. This setting applies only to that terminal's PowerShell process.
 
-Stages 01–05 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
+Stages 01–06 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
 
 On this workspace the database and environment are already initialized. Use the same browser profile and URL to retrieve its projects. A different browser profile starts a separate workspace.
 
@@ -83,6 +83,7 @@ npm.cmd run test:creative
 npm.cmd test
 npm.cmd run test:browser
 npm.cmd run test:voice
+npm.cmd run test:review
 npm.cmd run test:render
 npm.cmd run test:studio-render
 ```

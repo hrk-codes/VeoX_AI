@@ -267,6 +267,10 @@ test('storyboards open as saved projects, follow the timeline, export and preser
       const project = await res.json() as Project;
       ids.push(project.id);
       await page.locator('.board h1').filter({hasText:project.name}).waitFor();
+      await page.waitForFunction(() => {
+        const images = document.querySelectorAll<HTMLImageElement>('.card .still img');
+        return images.length === 3 && [...images].every(image=>image.naturalWidth === 960 && image.naturalHeight === 540);
+      });
       assert.equal(project.creative?.usage.provider,'fixture');
       assert.equal(await page.locator('video').count(),0);
       return project;
@@ -278,7 +282,7 @@ test('storyboards open as saved projects, follow the timeline, export and preser
         await button(category).click();
         const project = await submit();
         assert.equal(project.creative?.timeline.totalFrames,frames);
-        await page.locator('.beats button').nth(1).click();
+        await page.locator('.card').nth(1).click();
         assert.equal(await page.getByLabel('Seek frame').inputValue(),String(frames/3));
         await capture(category.toLowerCase());
         await button('Creative brief').click();

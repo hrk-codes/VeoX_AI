@@ -28,7 +28,8 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 - **Stage 03** delivers a playable 10-second, 1920 × 1080, 30 fps MP4 with 300 decoded frames, animated typography, moving objects, timed scenes and background transitions. [Render, isolation checks and playback evidence](docs/STAGE_03.md)
 - **Stage 04** gives the sample a responsive player, scene inspector, storyboard, timeline, asset downloads and a local render control. Keep project management and activity connected to the API. Text and recorded voice drafts stay local. [Visual review](docs/STAGE_04.md)
 - **Stage 05** converts text and reviewed transcripts into a persistent brief, storyboard, scene directions, proposed assets and frame timeline. Show provenance, token counters and external cost. Verify four prompt categories using labeled development fixtures when no model is available. [Examples and limitations](EVALS.md)
-- Future stages cover scene imagery, approvals and production workflows. Live model selection, hosting, billing, public sharing and 3D production remain open.
+- **Stage 06** generates local illustrated PNGs, edits one scene at a time, recomputes clip starts, and verifies approval against the preview file. Feedback and decisions appear in history. [Verification and limits](docs/STAGE_06.md)
+- Stage 07 covers production workflows. Live model selection, hosting, billing, public sharing and 3D production remain open.
 
 ## Open product decisions
 

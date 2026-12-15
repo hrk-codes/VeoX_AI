@@ -4,7 +4,8 @@ import {palette} from '../../shared/palette.ts';
 import {Assistant} from './Assistant.tsx';
 import type {Draft} from './Assistant.tsx';
 import {Icon} from './Icon.tsx';
-import {Board} from './Creative.tsx';
+import {providerLabel} from './Creative.tsx';
+import {Board, usePictures} from './Review.tsx';
 import {Storyboard, Timeline} from './Timeline.tsx';
 import {pad, sequence, statusLabel, study, time, useStills} from './studio.ts';
 import type {Shot} from './studio.ts';
@@ -36,6 +37,7 @@ function Inspector({scene, index, fps, project, seek}: {
         </dl>
       </>}
       {scene.direction && <div className="directions">
+        <h4>Scene direction</h4><div>{scene.direction.description}</div>
         <h4>Camera</h4><div>{scene.direction.camera}</div>
         <h4>Animation</h4><div>{scene.direction.animation}</div>
         <h4>Sound</h4><div>{scene.direction.audio}</div>
@@ -66,13 +68,14 @@ function Inspector({scene, index, fps, project, seek}: {
 }
 
 type StudioProps = {
+  saved: (project:Project) => void;
   plan: (text: string) => void; details: () => void;
   project?: Project; videoUrl: string; dialogOpen: boolean; voice: () => void; showDemo: () => void;
   drafts: Record<string, Draft>; update: (key: string, value: Draft) => void;
   loop: boolean; toggleLoop: () => void; speed: number; changeSpeed: (value: number) => void;
 };
 
-export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, update, plan, details,
+export function Studio({project, saved, videoUrl, dialogOpen, voice, showDemo, drafts, update, plan, details,
   loop, toggleLoop, speed, changeSpeed}: StudioProps) {
   const cut = useMemo(() => sequence(project), [project]);
   const {fps, frames} = cut;
@@ -86,8 +89,10 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
   const preview = useRef<HTMLElement>(null);
   const active = cut.scenes.findLastIndex(s => s.start <= frame);
   const scene = cut.scenes[active];
-  const key = (project?.id ?? 'study') + '/' + scene.start;
-  const stills = useStills(project ? undefined : videoUrl);
+  const key = (project?.id ?? 'study') + '/' + (project?.scenes[active].id ?? scene.start);
+  const sampleStills = useStills(project ? undefined : videoUrl);
+  const pictures = usePictures(project);
+  const stills = pictures.pictures?.map(item=>item.image) ?? sampleStills;
   const playable = !project && ready && !failed;
 
   function seek(target: number) {
@@ -127,7 +132,7 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (dialogOpen || event.altKey || event.ctrlKey || event.metaKey ||
+      if (dialogOpen || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey ||
         (event.target as Element).closest('input,textarea,select,button,a,audio')) return;
       if (event.code === 'Space') toggle();
       else if (event.key === 'ArrowRight') seek(frame + 1);
@@ -181,11 +186,12 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
       </aside>
 
       <section className={project?.creative ? 'preview planning' : 'preview'} ref={preview} aria-label="Video preview">
-        <div className="row"><h2><Icon name="preview"/>{project?.creative ? 'Story direction' : 'Preview'}</h2>
-          <span>{cut.width} × {cut.height}<i/>{fps} fps</span>
+        <div className="row"><h2><Icon name="preview"/>{project?.creative ? 'Illustrated preview' : 'Preview'}</h2>
+          <span>{project?.creative ? providerLabel(project.creative.usage)+' · 960 × 540' : cut.width+' × '+cut.height+' · '+fps+' fps'}</span>
         </div>
         <div className="screen">
-          {project?.creative ? <Board spec={project.creative} active={active} seek={seek} details={details}/> : project ? <div className="blank">
+          {project?.creative ? <Board key={key} project={project} active={active} pictures={pictures} details={details}
+            saved={next=>{setFrame(next.scenes[active].startFrame); saved(next);}}/> : project ? <div className="blank">
             <Icon name="preview" size={32}/><h3>No video rendered</h3>
             <p>Saved projects currently export a scene manifest.</p>
             <button className="button" onClick={showDemo}>Open sample video</button>
@@ -199,18 +205,24 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
               onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
               onEnded={() => { setPlaying(false); setFrame(frames); }}/>}
         </div>
-        <div className="transport">
+        <div className={project?.creative ? 'transport planning-tools' : 'transport'}>
           <div className="clock"><span>{time(frame, fps)}</span> / {time(frames, fps)}</div>
-          <div className="play">
+          {project?.creative ? <div className="scene-step">
+            <button aria-label="Previous scene" disabled={active===0} onClick={()=>seek(cut.scenes[active-1].start)}><Icon name="back" size={17}/></button>
+            {pad(active+1)} / {pad(cut.scenes.length)}
+            <button aria-label="Next scene" disabled={active===cut.scenes.length-1} onClick={()=>seek(cut.scenes[active+1].start)}><Icon name="forward" size={17}/></button>
+          </div> : <div className="play">
             <button title="Previous frame" aria-label="Previous frame" disabled={!frame} onClick={() => seek(frame - 1)}><Icon name="back" size={17}/></button>
             <button className="toggle" title="Play / pause" aria-label={playing ? 'Pause' : 'Play'} disabled={!playable} onClick={toggle}><Icon name={playing ? 'pause' : 'play'}/></button>
             <button title="Next frame" aria-label="Next frame" disabled={frame >= frames - 1} onClick={() => seek(frame + 1)}><Icon name="forward" size={17}/></button>
-          </div>
+          </div>}
           <div className="view">
+            {!project?.creative && <>
             <button title="Loop video" aria-label="Loop video" disabled={!playable} aria-pressed={loop} onClick={toggleLoop}><Icon name="repeat" size={17}/></button>
             <select aria-label="Playback speed" disabled={!playable} value={speed} onChange={e => changeSpeed(+e.target.value)}>
               {[.5, 1, 1.5, 2].map(n => <option key={n} value={n}>{n}×</option>)}
             </select>
+            </>}
             <button title="Fullscreen" aria-label="Fullscreen" onClick={() => document.fullscreenElement ?
               document.exitFullscreen() : preview.current?.requestFullscreen()}><Icon name="full"/></button>
           </div>
@@ -218,7 +230,7 @@ export function Studio({project, videoUrl, dialogOpen, voice, showDemo, drafts, 
       </section>
       <Inspector key={key} scene={scene} index={active} fps={fps} project={project} seek={seek}/>
     </section>
-    <Storyboard cut={cut} active={active} frame={frame} stills={stills} seek={seek}/>
+    <Storyboard project={project} cut={cut} active={active} frame={frame} stills={stills} seek={seek}/>
     <Timeline cut={cut} active={active} frame={frame} stills={stills} seek={seek}/>
   </main>;
 }

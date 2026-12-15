@@ -91,7 +91,7 @@ export function App() {
       try {
         const next = await api.project(id, controller.signal);
         if (controller.signal.aborted) return;
-        setProjects(rows => rows.map(row => row.id === next.id ? next : row));
+        setProjects(rows => rows.map(row => row.id === next.id && row.revision <= next.revision ? next : row));
       } catch {
         // Leave the last known state visible while the development server reconnects.
       }
@@ -210,7 +210,7 @@ export function App() {
     {loadError && <div className="warning" role="alert">{loadError} <button onClick={() => {
       setLoadError(''); setLoading(true); setRefresh(value => value + 1);
     }}>Try again</button></div>}
-    <Studio key={selectedId ?? videoUrl} project={selected} videoUrl={videoUrl} dialogOpen={!!modal}
+    <Studio saved={next => setProjects(rows => rows.map(row => row.id === next.id ? next : row))} key={selectedId ?? videoUrl} project={selected} videoUrl={videoUrl} dialogOpen={!!modal}
       plan={prompt => review({source:'text',prompt})} details={() => openModal('brief')}
       showDemo={() => select()} voice={() => openModal('voice')} drafts={drafts}
       update={(key, value) => setDrafts(old => ({...old, [key]: value}))} loop={loop} toggleLoop={() => setLoop(!loop)}

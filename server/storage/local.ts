@@ -21,9 +21,9 @@ export class LocalStorage {
     this.root = root;
   }
 
-  async save(projectId: string, assetId: string, bytes: Buffer) {
+  async save(projectId: string, assetId: string, bytes: Buffer, format: 'json' | 'png' = 'json') {
     const directory = join(this.root, checkId(projectId));
-    const destination = join(directory, checkId(assetId) + '.json');
+    const destination = join(directory, checkId(assetId) + '.' + format);
     const candidate = join(directory, randomUUID() + '.tmp');
     await mkdir(directory, {recursive: true, mode: 0o700});
     try {
@@ -36,8 +36,8 @@ export class LocalStorage {
     return {size: bytes.length, sha256: sha256(bytes)};
   }
 
-  async read(projectId: string, asset: {id: string; size_bytes: number; sha256: string}) {
-    const path = join(this.root, checkId(projectId), checkId(asset.id) + '.json');
+  async read(projectId: string, asset: {id: string; size_bytes: number; sha256: string}, format: 'json' | 'png' = 'json') {
+    const path = join(this.root, checkId(projectId), checkId(asset.id) + '.' + format);
     const bytes = await readFile(path);
     if (bytes.length !== asset.size_bytes || sha256(bytes) !== asset.sha256) {
       throw new Error('Stored asset failed integrity verification.');
