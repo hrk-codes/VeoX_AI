@@ -1,0 +1,26 @@
+import {localHost, readConfig} from '../config.ts';
+import {openPool} from '../db/pool.ts';
+import {buildApp} from './app.ts';
+
+const config = readConfig();
+const pool = openPool(config.databaseUrl);
+const app = buildApp(config, pool);
+pool.on('error', error => app.log.error({code: (error as NodeJS.ErrnoException).code}, 'idle PostgreSQL connection failed'));
+
+async function stop() {
+  await app.close();
+  await pool.end();
+}
+
+process.once('SIGINT', () => void stop());
+process.once('SIGTERM', () => void stop());
+
+try {
+  await pool.query('SELECT 1 FROM worker_heartbeat LIMIT 1');
+  await app.listen({host: localHost, port: config.apiPort});
+} catch (error) {
+  const code = (error as NodeJS.ErrnoException).code;
+  app.log.error({code}, 'API startup failed. Check PostgreSQL, migrations and the API port.');
+  await stop();
+  process.exitCode = 1;
+}

@@ -1,0 +1,79 @@
+Stage 02 verification | 15 December 2026
+v24.22.1
+11.19.1
+postgres (PostgreSQL) 17.12
+
+added 90 packages, and audited 91 packages in 6s
+
+27 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> veox-ai@0.2.0 setup:env
+> node scripts/setup-env.ts
+
+Using existing .env.
+Local PostgreSQL is stopped.
+PostgreSQL is ready at 127.0.0.1:55432 (veox_dev and veox_test).
+Application: http://127.0.0.1:5173
+API: http://127.0.0.1:3000
+{"database":"online","worker":"online"}
+
+> veox-ai@0.2.0 db:migrate
+> node server/db/migrate.ts
+
+Database migrations are up to date.
+
+> veox-ai@0.2.0 build
+> npm run typecheck && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/index.html                   0.45 kB │ gzip:  0.30 kB
+dist/web/assets/index-BL0SrMko.css    7.34 kB │ gzip:  2.31 kB
+dist/web/assets/index-7fKFZr76.js   228.34 kB │ gzip: 71.20 kB
+
+✓ built in 549ms
+
+> veox-ai@0.2.0 test
+> node --test --test-concurrency=1 tests/foundation.test.ts
+
+✔ migrations are repeatable and health detects a fresh or stale worker (457.1224ms)
+✔ project and scene survive reconnect, manifest is verified, and deletion removes files and rows (192.2898ms)
+✔ a new API process retrieves the project written before restart (1501.3346ms)
+✔ invalid project data and cross-origin mutations are blocked before writes (53.5782ms)
+✔ separate browser identities cannot read, list, download or delete another project (88.3389ms)
+✔ only one worker can claim a job and an expired lease cannot publish after reassignment (138.3331ms)
+✔ a real storage failure rolls back publication and retries after backoff (111.5461ms)
+✔ persistently failing jobs stop after three tries and leave no published asset (76.2805ms)
+✔ deleting with a live lease cancels publication and cleans the domain records (59.8064ms)
+✔ a changed manifest fails integrity checks (69.7606ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3181.0207
+
+> veox-ai@0.2.0 test:browser
+> node --test tests/browser.test.ts
+
+✔ Chrome creates, reopens, downloads and deletes a project through the local UI (4469.8174ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5378.4465

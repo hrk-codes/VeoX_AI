@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="542" viewBox="0 0 1200 542" role="img" aria-labelledby="title desc">
+<title id="title">Stage 02 · From a new project to a saved manifest</title>
+<desc id="desc">The browser sends the project name and opening scene to the API. The API validates the request and saves a revision, scene and job together in PostgreSQL. The worker claims that job and writes a JSON manifest to private files. The browser can retrieve it through the API.</desc>
+<defs><marker id="arrow" viewBox="0 0 12 12" markerWidth="7" markerHeight="7" refX="10" refY="6" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="#557384"/></marker></defs>
+<rect width="1200" height="542" fill="#F3F7F8"/>
+<rect width="1200" height="124" fill="#102D42"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="50" y="40" fill="#9CE5D9" font-size="16" font-weight="700" letter-spacing="2">VEOX AI  /  STAGE 02  /  ENGINEERING FOUNDATION</text>
+<text x="50" y="91" fill="#FFFFFF" font-size="38" font-weight="700">From a new project to a saved manifest</text>
+<rect x="50" y="174" width="302" height="128" rx="14" fill="#E2F4F0" stroke="#B9CED4" stroke-width="1.4"/>
+<text x="70" y="203" fill="#006C65" font-size="14" font-weight="700" letter-spacing="1.5">BROWSER</text>
+<text x="70" y="240" fill="#102D42" font-size="23" font-weight="700">Project workspace</text>
+<text x="70" y="272" fill="#3F5E6F" font-size="16">Enter a name and an opening scene</text>
+<rect x="449" y="174" width="302" height="128" rx="14" fill="#FFFFFF" stroke="#B9CED4" stroke-width="1.4"/>
+<text x="469" y="203" fill="#006C65" font-size="14" font-weight="700" letter-spacing="1.5">API</text>
+<text x="469" y="240" fill="#102D42" font-size="23" font-weight="700">Validate and save</text>
+<text x="469" y="272" fill="#3F5E6F" font-size="16">Check fields and browser identity</text>
+<rect x="848" y="174" width="302" height="128" rx="14" fill="#FFFFFF" stroke="#B9CED4" stroke-width="1.4"/>
+<text x="868" y="203" fill="#006C65" font-size="14" font-weight="700" letter-spacing="1.5">POSTGRESQL</text>
+<text x="868" y="240" fill="#102D42" font-size="23" font-weight="700">Store as one transaction</text>
+<text x="868" y="272" fill="#3F5E6F" font-size="16">Project, revision, scene and job</text>
+<rect x="848" y="368" width="302" height="128" rx="14" fill="#FFFFFF" stroke="#B9CED4" stroke-width="1.4"/>
+<text x="868" y="397" fill="#006C65" font-size="14" font-weight="700" letter-spacing="1.5">BACKGROUND WORKER</text>
+<text x="868" y="434" fill="#102D42" font-size="23" font-weight="700">Claim the job</text>
+<text x="868" y="466" fill="#3F5E6F" font-size="16">Retry if writing fails</text>
+<rect x="449" y="368" width="302" height="128" rx="14" fill="#E5EDF8" stroke="#B9CED4" stroke-width="1.4"/>
+<text x="469" y="397" fill="#006C65" font-size="14" font-weight="700" letter-spacing="1.5">PRIVATE STORAGE</text>
+<text x="469" y="434" fill="#102D42" font-size="23" font-weight="700">Save the JSON manifest</text>
+<text x="469" y="466" fill="#3F5E6F" font-size="16">Verify bytes when downloading</text>
+<g fill="none" stroke="#557384" stroke-width="2.5" marker-end="url(#arrow)">
+<path d="M362 238H439"/><path d="M761 238H838"/>
+<path d="M999 312V358"/><path d="M838 432H761"/>
+<path d="M439 432H202V312" stroke-dasharray="6 5"/>
+</g>
+<text x="368" y="221" fill="#3F5E6F" font-size="14">Request</text>
+<text x="776" y="221" fill="#3F5E6F" font-size="14">Save</text>
+<text x="1014" y="340" fill="#3F5E6F" font-size="14">Claim</text>
+<text x="778" y="414" fill="#3F5E6F" font-size="14">Write</text>
+<text x="220" y="409" fill="#3F5E6F" font-size="16">Download through the API</text>
+</g>
+</svg>

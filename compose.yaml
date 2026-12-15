@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17.12
+    ports:
+      - "127.0.0.1:55432:5432"
+    environment:
+      POSTGRES_USER: veox
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to the local DATABASE_URL password}"
+      POSTGRES_DB: veox_dev
+    volumes:
+      - veox_stage2_db:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veox -d veox_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  veox_stage2_db:

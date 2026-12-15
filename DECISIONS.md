@@ -1,22 +1,22 @@
 # Decision record
 
-**15 December 2026 · Awaiting owner review**
+**15 December 2026 · Foundation authorized**
 
-Only the Stage 01 investigation was authorized. The entries below describe recommended decisions, with no adoption, purchase or implied permission to proceed. When approved, record the user's actual wording or scope, date, trade-offs and any conditions here. A later replacement should link back to the decision it changes.
+On 15 December 2026 the user authorized “start stage 2 build with same simple flowchart and description”. Stage 02 uses the proposed foundation in D01–D03. D04 and D05 remain candidates for later stages. This authorization covers local development.
 
-## D01 · Proposed for Stage 02 — application structure
+## D01 · Adopted in Stage 02 — application structure
 
 Use a TypeScript workspace, React with Vite for the local editor, Fastify on Node for the API and a separately started worker sharing domain code. This fits the proposed browser-rendering ecosystem and keeps the first project model in one language. A Python backend would work well for native ML libraries but adds a runtime boundary before we have a specific model requirement. Keep Python isolated to research for now.
 
 **Approval covers** the local foundation and reversible development setup. Cloud deployment, AI providers and paid services remain outside it.
 
-## D02 · Proposed for Stage 02 — project state and jobs
+## D02 · Adopted in Stage 02 — project state and jobs
 
 Use PostgreSQL with migrations for project and scene revisions, ownership, job state and leases. Keep media in a private local directory behind opaque IDs. A PostgreSQL job table keeps job creation transactional with the edit. It requires careful expiry, retry and cancellation tests. SQLite would reduce setup for a single-user demo but test a different concurrency model from the proposed shared service. A separate broker or remote object store should wait for evidence.
 
 **Approval covers** local development data and a harmless worker test. Destructive changes to existing user data, remote storage and public access require separate consent.
 
-## D03 · Proposed for Stage 02 — source of truth
+## D03 · Adopted in Stage 02 — source of truth
 
 Own a small, versioned structured scene model with integer frames, a rational project clock and immutable approved revisions. Generate engine-specific temporary inputs later. Own the approval checks, cost limits and dependency tracking independently. A renderer-native source document could accelerate the first demo but would tie editing and reuse to its executable format.
 
@@ -36,6 +36,10 @@ If unsuitable, bring measurements and review a direct Chromium adapter or a comm
 
 See [source and licensing evidence](UPSTREAM_SOURCES.md). This is engineering risk analysis. Obtain qualified legal review before commercial distribution where terms or rights remain uncertain.
 
-## Approval requested now
+## Local Stage 02 implementation choices
 
-Approve or amend D01–D03 and authorize **Stage 02 only**. D04 and D05 remain candidates for later review. No application work begins until the user responds.
+- The verified Windows setup uses workspace-local PostgreSQL 17.12. The application and worker also accept a configured PostgreSQL connection.
+- A signed browser cookie gives the local prototype a persistent owner ID. User accounts and recovery need a later product decision.
+- A JSON manifest job exercises persistence, leases and storage without bringing media rendering into the foundation. The local default timeline is 30 fps, 1920 × 1080, with an opening scene of 90 frames. The project form supports custom frame counts.
+
+Review [Stage 02 results](docs/STAGE_02.md) before choosing whether to authorize Stage 03.

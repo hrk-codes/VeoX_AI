@@ -1,0 +1,301 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {once} from 'node:events';
+import {access, mkdir, mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {createServer} from 'node:net';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {after, before, beforeEach, test} from 'node:test';
+import {setTimeout as delay} from 'node:timers/promises';
+import type {Pool} from 'pg';
+import {buildApp} from '../server/api/app.ts';
+import {readConfig, rootDir} from '../server/config.ts';
+import {migrate} from '../server/db/migrate.ts';
+import {openPool} from '../server/db/pool.ts';
+import {claimJob, finishJob, heartbeat, runNextJob} from '../server/jobs/queue.ts';
+import {LocalStorage} from '../server/storage/local.ts';
+import type {Project} from '../shared/projects.ts';
+
+const schema = 'stage2_' + randomUUID().replaceAll('-', '');
+const config = {...readConfig({test: true}), logLevel: 'silent'};
+const admin = openPool(config.databaseUrl);
+const scopedUrl = new URL(config.databaseUrl);
+scopedUrl.searchParams.set('options', '-c search_path=' + schema);
+const url = scopedUrl.toString();
+const db = openPool(url);
+let app: ReturnType<typeof buildApp>;
+let directory: string;
+let storage: LocalStorage;
+let schemaCreated = false;
+
+const input = {name: 'Atlas Intro', sceneName: 'Opening shot', frames: 90};
+const mutation = {'x-veox-request': '1'};
+const health = async () => (await app.inject('/api/health')).json();
+
+async function create(cookie?: string) {
+  const response = await app.inject({
+    method: 'POST', url: '/api/projects', headers: {...mutation, ...(cookie ? {cookie} : {})}, payload: input,
+  });
+  assert.equal(response.statusCode, 201, response.body);
+  const header = response.headers['set-cookie'];
+  if (!cookie) {
+    assert.equal(typeof header, 'string');
+    assert.match(String(header), /HttpOnly; SameSite=Strict/);
+  }
+  return {project: response.json<Project>(), cookie: cookie ?? String(header).split(';')[0]};
+}
+
+async function count(table: 'projects' | 'jobs' | 'assets' | 'scene_revisions', projectId?: string) {
+  const rows = await db.query<{total: number}>(projectId ?
+    'SELECT count(*)::int AS total FROM ' + table + ' WHERE project_id = $1' :
+    'SELECT count(*)::int AS total FROM ' + table, projectId ? [projectId] : []);
+  return rows.rows[0].total;
+}
+
+before(async () => {
+  const name = await admin.query<{name: string}>('SELECT current_database() AS name');
+  assert.match(name.rows[0].name, /_test$/);
+  await admin.query('CREATE SCHEMA ' + schema);
+  schemaCreated = true;
+  assert.deepEqual(await migrate(db), ['001_foundation.sql']);
+  directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
+  storage = new LocalStorage(join(directory, 'assets'));
+  app = buildApp(config, db, storage);
+});
+
+beforeEach(async () => {
+  // Only tables in the unique disposable test schema are visible here.
+  await db.query('TRUNCATE projects CASCADE');
+  await db.query('TRUNCATE worker_heartbeat');
+});
+
+after(async () => {
+  await app?.close();
+  await db.end();
+  try {
+    if (schemaCreated) await admin.query('DROP SCHEMA ' + schema + ' CASCADE');
+  } finally {
+    await admin.end();
+    if (directory) await rm(directory, {recursive: true, force: true});
+  }
+});
+
+test('migrations are repeatable and health detects a fresh or stale worker', async () => {
+  assert.deepEqual(await migrate(db), []);
+  assert.deepEqual(await health(), {database: 'online', worker: 'offline'});
+  await heartbeat(db, randomUUID());
+  assert.deepEqual(await health(), {database: 'online', worker: 'online'});
+  await db.query("UPDATE worker_heartbeat SET seen_at = now() - interval '16 seconds'");
+  assert.deepEqual(await health(), {database: 'online', worker: 'offline'});
+});
+
+test('project and scene survive reconnect, manifest is verified, and deletion removes files and rows', async () => {
+  const {project, cookie} = await create();
+  assert.equal(project.revision, 1);
+  assert.deepEqual(project.fps, {num: 30, den: 1});
+  assert.equal(project.scenes[0].name, input.sceneName);
+  assert.equal(project.scenes[0].frameCount, input.frames);
+  assert.equal(project.manifest.status, 'queued');
+  const path = '/api/projects/' + project.id;
+  assert.equal((await app.inject({url: path + '/manifest', headers: {cookie}})).statusCode, 404);
+
+  const reopenedPool = openPool(url);
+  const reopened = buildApp(config, reopenedPool, storage);
+  try {
+    const retrieved = await reopened.inject({url: path, headers: {cookie}});
+    assert.equal(retrieved.statusCode, 200);
+    assert.deepEqual(retrieved.json(), project);
+  } finally {
+    await reopened.close();
+    await reopenedPool.end();
+  }
+
+  assert.equal((await runNextJob(db, storage))?.outcome, 'succeeded');
+  const updated = (await app.inject({url: path, headers: {cookie}})).json<Project>();
+  const file = join(directory, 'assets', project.id, updated.manifest.assetId + '.json');
+  await access(file);
+  const result = await app.inject({url: path + '/manifest', headers: {cookie}});
+  assert.equal(result.statusCode, 200);
+  assert.equal(result.json().scenes[0].frameCount, 90);
+  assert.match(String(result.headers['content-disposition']), /attachment/);
+
+  const deleted = await app.inject({method: 'DELETE', url: path, headers: {...mutation, cookie}});
+  assert.equal(deleted.statusCode, 204);
+  assert.equal((await app.inject({url: path, headers: {cookie}})).statusCode, 404);
+  assert.equal((await app.inject({url: path + '/manifest', headers: {cookie}})).statusCode, 404);
+  assert.equal((await runNextJob(db, storage))?.kind, 'delete_assets');
+  assert.equal(await count('projects'), 0);
+  assert.equal(await count('scene_revisions'), 0);
+  assert.equal(await count('assets'), 0);
+  await assert.rejects(access(file), {code: 'ENOENT'});
+});
+
+test('a new API process retrieves the project written before restart', {timeout: 12000}, async () => {
+  const server = createServer();
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const address = server.address();
+  assert.ok(address && typeof address !== 'string');
+  const port = address.port;
+  server.close();
+  await once(server, 'close');
+
+  const origin = 'http://127.0.0.1:' + port;
+  async function runServer() {
+    const child = spawn(process.execPath, [join(rootDir, 'server/api/start.ts')], {
+      cwd: rootDir, stdio: 'ignore', windowsHide: true,
+      env: {...process.env, DATABASE_URL: url, API_PORT: String(port), LOG_LEVEL: 'silent'},
+    });
+    const exited = once(child, 'exit');
+    const stop = async () => {
+      if (child.exitCode === null && child.signalCode === null) child.kill();
+      await exited;
+    };
+    try {
+      await Promise.race([once(child, 'spawn'), exited]);
+      for (let attempt = 0; attempt < 36; attempt++) {
+        if (child.exitCode !== null || child.signalCode !== null) break;
+        const ready = await fetch(origin + '/api/health', {signal: AbortSignal.timeout(250)}).catch(() => null);
+        if (ready?.ok) return {stop};
+        await delay(75);
+      }
+      throw new Error('The isolated API did not start.');
+    } catch (error) {
+      await stop().catch(() => undefined);
+      throw error;
+    }
+  }
+
+  const first = await runServer();
+  const saved = await (async () => {
+    try {
+      const response = await fetch(origin + '/api/projects', {
+        method: 'POST', headers: {...mutation, 'content-type': 'application/json'}, body: JSON.stringify(input),
+      });
+      assert.equal(response.status, 201);
+      const cookie = response.headers.get('set-cookie')!.split(';')[0];
+      return {cookie, project: await response.json() as Project};
+    } finally {
+      await first.stop();
+    }
+  })();
+
+  const second = await runServer();
+  try {
+    const path = origin + '/api/projects/' + saved.project.id;
+    const headers = {...mutation, cookie: saved.cookie};
+    const retrieved = await fetch(path, {headers});
+    assert.equal(retrieved.status, 200);
+    assert.deepEqual(await retrieved.json(), saved.project);
+    assert.equal((await fetch(path, {method: 'DELETE', headers})).status, 204);
+    assert.equal((await fetch(path, {headers})).status, 404);
+    assert.equal((await runNextJob(db, storage))?.kind, 'delete_assets');
+  } finally {
+    await second.stop();
+  }
+});
+
+test('invalid project data and cross-origin mutations are blocked before writes', async () => {
+  for (const invalid of [
+    {...input, name: '  '}, {...input, frames: 0}, {...input, frames: '90'},
+    {...input, frames: 2.5}, {...input, ownerId: randomUUID()},
+  ]) {
+    const result = await app.inject({method: 'POST', url: '/api/projects', headers: mutation, payload: invalid});
+    assert.equal(result.statusCode, 400, result.body);
+  }
+  for (const headers of [{}, {...mutation, origin: 'http://127.0.0.1:5174'}]) {
+    const result = await app.inject({method: 'POST', url: '/api/projects', headers, payload: input});
+    assert.equal(result.statusCode, 403);
+  }
+  assert.equal(await count('projects'), 0);
+});
+
+test('separate browser identities cannot read, list, download or delete another project', async () => {
+  const first = await create();
+  const second = await create();
+  await runNextJob(db, storage);
+  await runNextJob(db, storage);
+  const path = '/api/projects/' + first.project.id;
+  const tampered = first.cookie.slice(0, -1) + (first.cookie.endsWith('a') ? 'b' : 'a');
+  for (const cookie of [second.cookie, tampered]) {
+    const output = await app.inject({url: path, headers: {cookie}});
+    assert.equal(output.statusCode, 404);
+    const listing = await app.inject({url: '/api/projects', headers: {cookie}});
+    assert.equal(listing.json<Project[]>().some(project => project.id === first.project.id), false);
+    const downloaded = await app.inject({url: path + '/manifest', headers: {cookie}});
+    assert.equal(downloaded.statusCode, 404);
+    const deleted = await app.inject({method: 'DELETE', url: path, headers: {...mutation, cookie}});
+    assert.equal(deleted.statusCode, 404);
+  }
+  assert.equal((await app.inject({url: path, headers: {cookie: first.cookie}})).statusCode, 200);
+});
+
+test('only one worker can claim a job and an expired lease cannot publish after reassignment', async () => {
+  await create();
+  const claims = (await Promise.all([claimJob(db), claimJob(db)])).filter(claim => claim !== null);
+  assert.equal(claims.length, 1);
+  const original = claims[0];
+  await db.query("UPDATE jobs SET lease_until = now() - interval '1 second' WHERE id = $1", [original.id]);
+  const recovered = await claimJob(db);
+  assert.ok(recovered);
+  assert.equal(recovered.id, original.id);
+  assert.equal(recovered.attempts, 2);
+  assert.equal(await finishJob(db, storage, original), false);
+  assert.equal(await finishJob(db, storage, recovered), true);
+  assert.equal(await count('assets'), 1);
+});
+
+test('a real storage failure rolls back publication and retries after backoff', async () => {
+  const {project} = await create();
+  const obstruction = join(directory, 'blocked');
+  await writeFile(obstruction, 'not a directory', {flag: 'wx'});
+  assert.equal((await runNextJob(db, new LocalStorage(obstruction)))?.outcome, 'retry');
+  assert.equal(await count('assets'), 0);
+  assert.equal(await runNextJob(db, storage), null);
+  await db.query('UPDATE jobs SET available_at = now() WHERE project_id = $1', [project.id]);
+  const recovered = await runNextJob(db, storage);
+  assert.equal(recovered?.outcome, 'succeeded');
+  assert.equal(recovered?.attempts, 2);
+  assert.equal(await count('assets'), 1);
+});
+
+test('persistently failing jobs stop after three tries and leave no published asset', async () => {
+  const {project} = await create();
+  const obstruction = join(directory, 'still-blocked');
+  await writeFile(obstruction, 'not a directory', {flag: 'wx'});
+  const blocked = new LocalStorage(obstruction);
+  for (const outcome of ['retry', 'retry', 'failed']) {
+    const result = await runNextJob(db, blocked);
+    assert.equal(result?.outcome, outcome);
+    await db.query('UPDATE jobs SET available_at = now() WHERE project_id = $1', [project.id]);
+  }
+  assert.equal(await runNextJob(db, storage), null);
+  assert.equal(await count('assets'), 0);
+});
+
+test('deleting with a live lease cancels publication and cleans the domain records', async () => {
+  const {project, cookie} = await create();
+  const job = await claimJob(db);
+  assert.ok(job);
+  const result = await app.inject({
+    method: 'DELETE', url: '/api/projects/' + project.id, headers: {...mutation, cookie},
+  });
+  assert.equal(result.statusCode, 204);
+  assert.equal(await finishJob(db, storage, job), false);
+  assert.equal(await count('assets'), 0);
+  assert.equal(await count('jobs', project.id), 2);
+  assert.equal((await runNextJob(db, storage))?.outcome, 'succeeded');
+  assert.equal(await count('jobs', project.id), 0);
+});
+
+test('a changed manifest fails integrity checks', async () => {
+  const {project, cookie} = await create();
+  await runNextJob(db, storage);
+  const {rows: [asset]} = await db.query<{id: string}>('SELECT id FROM assets');
+  await mkdir(join(directory, 'assets', project.id), {recursive: true});
+  await writeFile(join(directory, 'assets', project.id, asset.id + '.json'), 'changed');
+  const response = await app.inject({url: '/api/projects/' + project.id + '/manifest', headers: {cookie}});
+  assert.equal(response.statusCode, 500);
+  assert.deepEqual(response.json(), {error: 'The request could not be completed.'});
+});

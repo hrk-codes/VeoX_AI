@@ -24,7 +24,7 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 ## Delivery scope
 
 - **Stage 01** requires five real source investigations, verifiable versions, dependency and license findings, diagrams, documentation and explicit review. These are research deliverables.
-- **Stage 02**, if approved, proves persistent project creation, retrieval and deletion, a local project interface, migrations, job execution, storage and automated tests. The user can restart and verify the stored project before deleting it.
+- **Stage 02** provides persistent project creation, retrieval and deletion, a local project interface, migrations, job execution, storage and automated tests. The user can restart and verify the stored project before deleting it. [Stage 02 walkthrough](docs/STAGE_02.md)
 - **Stage 03**, separately approved, proves a playable 10-second, 1920 × 1080, 30 fps MP4 with 300 decoded frames, animated typography, moving objects, timed scenes and background transitions. Record elapsed time, resource use, encoding results, isolation checks and playback review.
 - Creative AI integration, production hosting, billing, voice providers, public sharing and 3D production are outside the three supplied implementation milestones unless the user changes scope.
 

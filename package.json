@@ -1,0 +1,35 @@
+{
+  "name": "veox-ai",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24 <25"},
+  "scripts": {
+    "setup:env": "node scripts/setup-env.ts",
+    "db:migrate": "node server/db/migrate.ts",
+    "dev": "node scripts/dev.ts",
+    "dev:api": "node server/api/start.ts",
+    "dev:worker": "node server/jobs/start.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "test": "node --test --test-concurrency=1 tests/foundation.test.ts",
+    "test:browser": "node --test tests/browser.test.ts"
+  },
+  "dependencies": {
+    "fastify": "5.12.9",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  }
+}

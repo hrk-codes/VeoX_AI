@@ -1,10 +1,16 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 01 design for review. No implementation approved.**
+**Status · Stage 02 foundation delivered. Production and rendering design remains proposed.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
+
+## Implemented foundation
+
+![Stage 02 flow through the project interface, API, PostgreSQL, worker and private storage](docs/stage-02-flow.png)
+
+The browser sends a project name, an opening scene and its duration. The API validates the data and records the project, revision, scene and job in one transaction. The worker leases the job, writes a private JSON manifest and records its checksum. Deletion removes access and queues file cleanup. The browser receives an opaque, signed local owner ID. The worker uses a fixed 30-second lease for its bounded metadata and local file operation. Lease renewal remains part of the proposal for longer media jobs. [Stage 02 verification and source walkthrough](docs/STAGE_02.md)
 
 ## System architecture
 

@@ -4,8 +4,8 @@ The supplied prompts define three stages. The owner authorizes one stage at a ti
 
 | Stage | State | What the owner should be able to verify |
 |---|---|---|
-| 01 · Research and reverse engineering | Delivered, awaiting review | Inspect five checked-out source trees, reproduce targeted checks and explain both diagrams |
-| 02 · Engineering foundation | Not authorized | Run the local project interface, exercise persistence and deletion, verify database and worker health |
+| 01 · Research and reverse engineering | Complete | Inspect five checked-out source trees, reproduce targeted checks and explain both diagrams |
+| 02 · Engineering foundation | Delivered, awaiting review | Run the local project interface, exercise persistence and deletion, verify database and worker health |
 | 03 · Rendering engine validation | Not authorized | Play the ten-second output and repeat the automated inspection and isolation tests |
 
 ## Stage 01 · Review package
@@ -15,7 +15,9 @@ The supplied prompts define three stages. The owner authorizes one stage at a ti
 3. Follow [research/CHECKS.md](research/CHECKS.md) to reproduce approval failures, frame-range behavior and the Three.js loading finding.
 4. Decide whether to approve the proposed foundation. Research completion does not start implementation.
 
-## Stage 02 · Engineering foundation, conditional on approval
+## Stage 02 · Engineering foundation
+
+The owner authorized this stage on 15 December 2026. The [walkthrough](docs/STAGE_02.md) contains the flowchart, screenshot, source references and manual checks.
 
 **Inputs.** Re-read the standing instructions, current context, approved research, decisions, product requirements and architecture. Inspect local tool availability again. Resolve any amendment to D01–D03 before choosing dependencies.
 

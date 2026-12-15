@@ -1,0 +1,21 @@
+# Security · Local Stage 02 workspace
+
+The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
+
+## Browser identity
+
+Each browser profile receives a signed opaque owner ID in an HttpOnly, SameSite=Strict cookie. The API derives ownership from the validated cookie. It checks that ownership and the project's deletion state in each project and manifest query. The same browser profile and session secret are needed to keep accessing prior projects. Clearing the cookie or changing the secret ends access through that identity. There is no account recovery flow in the prototype.
+
+The API rejects a browser origin outside the configured local UI and requires a custom header on mutations. Request schemas bound text and frame lengths, and the API limits request bodies. Domain queries use parameters. Logs record request and job IDs, status codes and error categories. Keep request bodies, cookies and connection strings out of logs.
+
+## Credentials and files
+
+Store database connection strings and the session secret in the ignored `.env` file. `npm run setup:env` creates a development configuration with random values. The portable Windows cluster uses password authentication restricted to loopback and a workspace-owned data directory. Use a dedicated development database. Test execution uses a distinct loopback database and creates and removes its own schema.
+
+The worker writes a manifest under an opaque project and asset ID. Downloads pass through an ownership check and verify the stored byte count and SHA-256. Keep `ASSET_ROOT` private and under your control. Deletion removes API access immediately and a durable cleanup job removes its project files and rows. Failed jobs remain visible in PostgreSQL. Repeated cleanup failure requires correcting the storage issue and requeueing the failed cleanup through local maintenance. A process interruption before the database commit may leave a private candidate file. The same job ID is reused on retry and project cleanup removes its directory.
+
+## Render isolation
+
+Stage 02 processes project metadata and uses a trusted JSON manifest operation. Stage 03 must independently validate isolation before processing executable compositions. The current browser identity and file checks do not serve as a rendering sandbox.
+
+If you find a security issue, share a private report with the project owner. Include the relevant path and observed behavior. Exclude credentials, browser cookies and real project data.
