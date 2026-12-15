@@ -1,12 +1,16 @@
 # Stage plan
 
-The supplied prompts define three stages. The owner authorizes one stage at a time. Review the [engineering rules](AGENTS.md) before starting. Each stage ends with evidence, a teaching walkthrough, documentation updates and an explicit stop.
+Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authorizes one stage at a time. Review the [engineering rules](AGENTS.md) before starting. Each stage ends with evidence, a teaching walkthrough, documentation updates and an explicit stop.
 
 | Stage | State | What the owner should be able to verify |
 |---|---|---|
 | 01 · Research and reverse engineering | Complete | Inspect five checked-out source trees, reproduce targeted checks and explain both diagrams |
 | 02 · Engineering foundation | Complete | Run the local project interface, exercise persistence and deletion, verify database and worker health |
-| 03 · Rendering engine validation | Delivered for review | Play the ten-second output and repeat the automated inspection and isolation tests |
+| 03 · Rendering engine validation | Complete | Play the ten-second output and repeat the automated inspection and isolation tests |
+| 04 · Professional creative workspace | Delivered for visual review | Inspect the sample, timeline, assistant drafts, assets, saved projects and export in Chrome |
+| 05 · Creative intelligence | Awaiting approval | Review structured storyboards, transcripts, evaluations and usage |
+| 06 · Progressive visualization | Future | Review selective edits, preview generation, versioning and approvals |
+| 07 · Production orchestration | Future | Verify authorized workflows, checkpoints, retries and recovery |
 
 ## Stage 01 · Review package
 
@@ -38,6 +42,10 @@ The owner authorized this stage on 15 December 2026. See the [rendered video, co
 **Acceptance.** Deliver one playable 1920 × 1080, 30 fps, 10-second MP4. Verify 300 decoded frames, dimensions, timestamps, frame rate and duration. Run a full decode. Inspect the beginning, end, transitions and motion during playback. Repeat the test, compare representative frames and document discrepancies. Record progress, elapsed time, CPU, peak memory, disk usage, codec, browser, capture route and limitations. Separate measured values from estimates.
 
 **Evidence and stop.** Attach the actual video, test, logs, source walkthrough, diagrams and repeat commands. Document failures and unresolved risks. Stop for review. No paid generation or premature AI work.
+
+## Stage 04 · Professional creative workspace
+
+The owner requested the start of Phase B on 15 December 2026. [Visual review](docs/STAGE_04.md) covers the connected local editor and [design language](DESIGN.md). Stop here. Later prompts describe future acceptance criteria only.
 
 ## Standing teaching format
 

@@ -1,6 +1,14 @@
 # Progress · 15 December 2026
 
-**Stage 03 delivered for review.**
+**Stage 04 delivered for visual review.**
+
+## Stage 04 · Professional creative workspace
+
+**Manual startup follow-up.** A preview left running after review occupied both app ports. Starting a second copy reached Vite's command lock after spawning another worker. The [launcher](scripts/dev.ts) now checks for a healthy studio first and waits for API and worker readiness before starting Vite. Verified clean start, duplicate exit 0 with unchanged process IDs, Ctrl+C, restart, partial port conflicts and unavailable database handling in Windows PowerShell. [Manual checks](docs/STAGE_04.md#trace-the-launcher)
+
+The [studio](docs/STAGE_04.md) connects the project API and the Stage 03 sample to the preview, storyboard, timeline, inspector, asset library, activity and export. Text drafts and voice recordings remain temporary. The [design guide](DESIGN.md) describes the responsive layout and interactions.
+
+The production frontend build and 20 tests passed. These include 11 API and database checks, four rendering checks, four browser interactions and a full render through Export. The 300-frame download matched the tracked sample byte for byte. A browser assertion originally matched both end clocks and now verifies each one separately. [Terminal output](docs/stage-04-terminal.txt) · [Flowchart](docs/stage-04-flow.png) · [Screenshot](docs/stage-04-studio.png)
 
 ## Stage 03 · Rendering validation
 
@@ -53,4 +61,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Review the Stage 03 video and the complete architecture before authorizing further implementation.
+Stop for visual review. Stage 05 creative intelligence requires separate authorization.

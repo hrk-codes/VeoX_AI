@@ -9,6 +9,12 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  renderStudy: async () => {
+    const response = await fetch('/api/study/render', {method: 'POST', headers: {'X-VeoX-Request': '1'}});
+    if (!response.ok) throw new Error((await response.json()).error);
+    if (response.headers.get('content-type') !== 'video/mp4') throw new Error('No video returned.');
+    return response.blob();
+  },
   projects: (signal?: AbortSignal) => request<Project[]>('/projects', {signal}),
   project: (id: string, signal?: AbortSignal) => request<Project>('/projects/' + id, {signal}),
   health: async (signal: AbortSignal): Promise<Health> => {

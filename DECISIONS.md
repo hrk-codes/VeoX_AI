@@ -40,4 +40,10 @@ See [source and licensing evidence](UPSTREAM_SOURCES.md). This is engineering ri
 - A signed browser cookie gives the local prototype a persistent owner ID. User accounts and recovery need a later product decision.
 - A JSON manifest job exercises persistence, leases and storage without bringing media rendering into the foundation. The local default timeline is 30 fps, 1920 × 1080, with an opening scene of 90 frames. The project form supports custom frame counts.
 
-Review the [Stage 03 results](docs/STAGE_03.md) before authorizing another implementation stage.
+## D06 · Stage 04 local studio scope
+
+On 15 December 2026 the owner requested “now start to build phase B” with a one-stage review gate. This authorizes the professional creative workspace. The following reversible implementation choices are for visual review.
+
+- Reuse the existing React, Fastify and HyperFrames stack. The studio starts with the checked-in [Stage 03 video](docs/STAGE_03.md). A separate explicit action renders only its trusted fixture and returns a temporary MP4. A single in-process guard limits local concurrency. Durable production workflows remain deferred.
+- Keep the sample distinct from saved projects. The current project schema has opening-scene metadata and an empty layer list. Substituting the demo for those scenes would misrepresent their content.
+- Keep assistant text and microphone recordings local and temporary. No new package, AI provider, billing, hosted storage, publishing, schema migration or Stage 05 implementation was authorized or added.

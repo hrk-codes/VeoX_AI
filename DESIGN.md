@@ -1,0 +1,34 @@
+# VeoX AI · Studio design
+
+**Stage 04 · 15 December 2026** · [Desktop](docs/stage-04-studio.png) · [Mobile](docs/stage-04-mobile.png) · [Styles](web/src/styles.css)
+
+The picture has the most space. The two side panels answer “What do I want to change?” and “What am I looking at?” The storyboard names each scene. The timeline shows how much time it takes. Both views follow the same playhead.
+
+## Tokens
+
+| Role | Value | Convention |
+|---|---|---|
+| Background | `--base #101114`, preview surround `#0e0f12` | Dark neutral surfaces keep the video colors legible |
+| Panel and control | `--surface #17191d`, `--raised #21242a`, `--line #2c2f36` | Separate regions with a 1 px seam. Reserve shadows for the preview and dialogs |
+| Text | `#f1f3f6`, `--muted #a0a6b2` | Primary text for values and actions. Secondary text for labels |
+| Action | `--mint #69e5c6`, dark ink `#08231f` | Play, export, selection, playhead and keyboard focus |
+| Status | Mint for healthy, amber for attention, `#ffada1` for errors | Accompany dots with descriptions in Production activity. Use text for failures |
+| Scene tracks | Teal, salmon and periwinkle | Scene order, number and name also identify each clip. Actual inspector swatches come from [palette.ts](shared/palette.ts) |
+| Typography | Segoe UI with system fallback, Consolas for time | 12–13 px metadata and controls, 14 px panel headings, 16–19 px scene and dialog headings |
+| Geometry | 4–8 px internal spacing, 14–28 px panel insets, 6–12 px radii | Use `--gap` for alignment. Keep the timeline ruler aligned with both tracks |
+
+## Components
+
+- [App](web/src/App.tsx) owns the project picker, activity, cost, settings, exports and native dialogs. A sample has its own identity. The project menu lists only the current browser's saved projects. An explicit second action confirms deletion.
+- [Studio](web/src/Studio.tsx) owns the player clock, panel selection, assets and inspector. Favor decoded media over manually drawn thumbnails. Clicking the video toggles playback. The visible 16∶9 image always fits without cropping.
+- [Assistant](web/src/Assistant.tsx) uses a static line wave to mark the prompt area. Suggestions insert text. Save stores one recoverable draft per scene in memory. No invented replies or completion states. Recording requires a deliberate action and stops after 60 seconds.
+- [Storyboard and Timeline](web/src/Timeline.tsx) display two views of one sequence. Cards seek to representative poses. Start time seeks to the first frame. Clip widths follow frame count. Video and title bands describe the rendered picture and do not imply editable layers.
+- [Icons](web/src/Icon.tsx) use a 24-unit grid, 1.7-unit rounded strokes and inherited color. Pair icon-only controls with accessible names and tooltips where space allows.
+
+## Behavior and layout
+
+Desktop uses three columns and two full-width strips. At short laptop heights controls tighten to retain both strips. At 1000 px and below, preview and time controls come first, followed by panel buttons. The storyboard scrolls horizontally. On small screens, cost and speed remain available in Settings.
+
+Use native buttons, range inputs and modal focus behavior. Keep visible focus outlines. Outside form controls, Space toggles playback and arrow keys step one frame. The focused timeline also supports Home and End. Reduced-motion preferences suppress interface animation. Video playback is always user initiated.
+
+Avoid a success state until the relevant response arrives. Keep the sample usable during project API outages. A failed re-render leaves the previous video available. Without media, display the project's timing, manifest and an explicit empty preview. Display the current cost as external provider charges only.

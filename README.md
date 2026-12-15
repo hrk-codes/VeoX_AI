@@ -1,10 +1,24 @@
 # VeoX AI
 
-VeoX AI is building a video-production workspace directed through text and voice. The local application creates projects with an opening scene and downloads a JSON manifest. A separate CLI renders and verifies a ten-second motion graphics composition. [Stage 02 walkthrough](docs/STAGE_02.md) · [Stage 03 video and complete flowchart](docs/STAGE_03.md)
+Open the local creative studio to play Motion Study, inspect three scenes, scrub the timeline, draft directions and export the fixed sample. Saved projects have their own scene timing and JSON manifests. Custom video generation and transcription are pending.
+
+[Studio quick tour and flowchart](docs/STAGE_04.md) · [Design](DESIGN.md) · [Stage 02 foundation](docs/STAGE_02.md) · [Stage 03 renderer](docs/STAGE_03.md)
+
+![VeoX studio with Motion Study open](docs/stage-04-studio.png)
 
 ## Start on Windows
 
-Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. From the project root run these commands in order.
+Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. This checkout is initialized. For daily startup, use one terminal.
+
+```powershell
+Set-Location -LiteralPath 'D:\VeoX AI'
+.\scripts\postgres.ps1 -Action Start
+npm.cmd run dev
+```
+
+Wait for **VeoX AI ready** and open [the studio](http://127.0.0.1:5173). Keep that terminal open. If you see **VeoX AI is already running**, the existing studio passed the checks. The second terminal returns to its prompt. Use the displayed URL. The original terminal still owns the processes.
+
+### First install on a fresh checkout
 
 ```powershell
 Set-Location -LiteralPath 'D:\VeoX AI'
@@ -17,7 +31,7 @@ npm.cmd run dev
 
 Use `npm.cmd ci` for the first install or after the dependency lockfile changes. On Windows, stop the running app with **Ctrl+C** before reinstalling. Vite can hold a native module open and cause `EPERM` when npm replaces `node_modules`.
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API listens on port 3000. PostgreSQL listens on port 55432. The header should show **Database online** and **Worker online**. The [health endpoint](http://127.0.0.1:5173/api/health) returns those values as JSON.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API listens on port 3000. PostgreSQL listens on port 55432. Open **Production activity** using the pulse icon to see **Database online** and **Worker online**. The [health endpoint](http://127.0.0.1:5173/api/health) returns those values as JSON. Click the project name for **New project** and saved work.
 
 `setup:env` creates `.env` with generated credentials on the first run and preserves an existing file. The Windows script can download the pinned portable PostgreSQL 17.12 build from EDB on first use (about 386 MB for the archive). It compares its SHA-256 with the pinned checksum and uses only workspace directories. The database, binaries, local project manifests and logs are under `.local`. [PostgreSQL Windows downloads](https://www.postgresql.org/download/windows/)
 
@@ -25,19 +39,31 @@ If your terminal reports that `pwsh` is unrecognized, run `.\scripts\postgres.ps
 
 If PowerShell reports that script execution is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in the current terminal and retry. This setting applies only to that terminal's PowerShell process.
 
-Stages 01–03 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. Add a provider key only after a later stage selects and implements that provider. Share variable names or error codes when troubleshooting, without sharing secret values.
+Stages 01–04 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. Add a provider key only after a later stage selects and implements that provider. Share variable names or error codes when troubleshooting, without sharing secret values.
 
 On this workspace the database and environment are already initialized. Use the same browser profile and URL to retrieve its projects. A different browser profile starts a separate workspace.
 
 ### Stop or restart
 
-Press **Ctrl+C** in the terminal running `npm.cmd run dev`. Stop the managed database separately with the following command.
+Press **Ctrl+C** in the original terminal running `npm.cmd run dev`. If Windows asks `Terminate batch job (Y/N)?`, enter **Y** and press Enter. After the prompt returns, start the app again with `npm.cmd run dev`. Stop the managed database separately with the following command.
 
 ```powershell
 .\scripts\postgres.ps1 -Action Stop
 ```
 
 Start the database and run `npm.cmd run dev` again to reopen saved projects. Run `npm.cmd run db:migrate` whenever a new migration is added. Reapplying the same migration is safe.
+
+### If the web or API port is unavailable
+
+Wait a few seconds if another window is starting the app. Run the following in a second PowerShell terminal to inspect the default ports and health.
+
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort 5173,3000,55432 -ErrorAction SilentlyContinue |
+    Select-Object LocalPort,OwningProcess
+Invoke-RestMethod http://127.0.0.1:5173/api/health
+```
+
+Port 5173 serves Vite, 3000 serves Fastify and 55432 serves PostgreSQL. With only the database running, the HTTP check will fail until you start the app. For an occupied port, use its current process ID in Task Manager to identify the owner. Stop a previous VeoX session in its own terminal. Leave unrelated applications alone. Keep Vite's lock and strict port checks enabled. The Python virtual environment does not affect this startup path.
 
 ### Existing PostgreSQL or Docker
 
@@ -49,11 +75,14 @@ The optional [Compose configuration](compose.yaml) starts PostgreSQL on the same
 
 ```powershell
 npm.cmd run build
+npm.cmd run test:dev
 npm.cmd test
 npm.cmd run test:browser
+npm.cmd run test:render
+npm.cmd run test:studio-render
 ```
 
-The build type-checks the code and packages the web interface. The integration suite needs PostgreSQL and creates a disposable schema inside the test database. The browser test needs the running app and checks create, reload, download and delete in Chrome. It uses a fresh browser context. A custom browser binary can be set with `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome or Edge is installed elsewhere.
+The build type-checks and packages the web interface. The integration suite uses a disposable schema in the test database. Browser checks use fresh Chrome contexts and the running app. The last command runs a full sample render through Export and requires Chrome, FFmpeg and ffprobe. Allow a minute or more. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome or Edge is installed elsewhere.
 
 The Python virtual environment under `.research` is for Stage 01 only. Stage 02 runs on Node.js. See [SECURITY.md](SECURITY.md) for local browser identity and storage behavior and [PLAN.md](PLAN.md) for the staged scope.
 

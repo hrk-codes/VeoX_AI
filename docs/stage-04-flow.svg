@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740" role="img" aria-labelledby="title">
+<title id="title">VeoX AI from Stage 01 through Stage 04. Studio reads project metadata or the rendered sample.</title>
+<style>text { font-family: 'Segoe UI', sans-serif; fill: #f3f6fc } .muted { fill:#b9c0ce; font-size:17px } .name { font-size:20px; font-weight:600 } .tag { font-size:15px; letter-spacing:1px; font-weight:700 }</style>
+<rect width="1240" height="740" fill="#111318"/>
+<text x="46" y="58" font-size="34" font-weight="700">VeoX AI   /   How the studio works</text>
+<text x="46" y="95" class="muted">Follow each row from left to right. The studio brings together two separate outputs from Stages 02 and 03.</text>
+<g transform="translate(0 130)">
+<text x="46" y="55" class="tag" style="fill:#67e5c4">01   /   RESEARCH</text>
+<g transform="translate(239 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">Source and license checks</text>
+<text x="19" y="71" class="muted">Git · Node.js · Python</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#67e5c4" stroke-width="2.4"/>
+</g>
+<g transform="translate(572 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">Stage plan</text>
+<text x="19" y="71" class="muted">Human review</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#67e5c4" stroke-width="2.4"/>
+</g>
+<g transform="translate(905 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">Approved local stack</text>
+<text x="19" y="71" class="muted">One stage at a time</text>
+
+</g></g>
+<g transform="translate(0 257)">
+<text x="46" y="55" class="tag" style="fill:#98aeff">02   /   PROJECTS</text>
+<g transform="translate(239 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#98aeff"/>
+<text x="19" y="42" class="name">New project</text>
+<text x="19" y="71" class="muted">Name · scene · frames</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#98aeff" stroke-width="2.4"/>
+</g>
+<g transform="translate(572 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#98aeff"/>
+<text x="19" y="42" class="name">Fastify + PostgreSQL</text>
+<text x="19" y="71" class="muted">Revision · scene · job</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#98aeff" stroke-width="2.4"/>
+</g>
+<g transform="translate(905 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#98aeff"/>
+<text x="19" y="42" class="name">Worker → private disk</text>
+<text x="19" y="71" class="muted">Download JSON manifest</text>
+
+</g></g>
+<g transform="translate(0 384)">
+<text x="46" y="55" class="tag" style="fill:#ffac96">03   /   VIDEO</text>
+<g transform="translate(239 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#ffac96"/>
+<text x="19" y="42" class="name">Fixed composition</text>
+<text x="19" y="71" class="muted">Three scenes · 300 frames</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#ffac96" stroke-width="2.4"/>
+</g>
+<g transform="translate(572 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#ffac96"/>
+<text x="19" y="42" class="name">HyperFrames + Chrome</text>
+<text x="19" y="71" class="muted">Playwright · Canvas 2D</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#ffac96" stroke-width="2.4"/>
+</g>
+<g transform="translate(905 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#ffac96"/>
+<text x="19" y="42" class="name">FFmpeg + ffprobe</text>
+<text x="19" y="71" class="muted">H.264 MP4 · 1080p · 30 fps</text>
+
+</g></g>
+<g transform="translate(0 511)">
+<text x="46" y="55" class="tag" style="fill:#67e5c4">04   /   STUDIO</text>
+<g transform="translate(239 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">React + Vite</text>
+<text x="19" y="71" class="muted">Open project or sample</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#67e5c4" stroke-width="2.4"/>
+</g>
+<g transform="translate(572 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">One frame clock</text>
+<text x="19" y="71" class="muted">Preview · cards · timeline</text>
+<path d="M296 49h25m-8-8 8 8-8 8" fill="none" stroke="#67e5c4" stroke-width="2.4"/>
+</g>
+<g transform="translate(905 0)">
+<rect width="286" height="99" rx="12" fill="#1d2027" stroke="#383d48"/>
+<rect x="0" y="22" width="4" height="55" rx="2" fill="#67e5c4"/>
+<text x="19" y="42" class="name">Inspect and export</text>
+<text x="19" y="71" class="muted">MP4 or project JSON</text>
+
+</g></g>
+<line x1="46" y1="640" x2="1192" y2="640" stroke="#353a45"/>
+<text x="46" y="680" class="name" style="fill:#67e5c4">Render sample again</text>
+<text x="266" y="680" class="muted">Export → POST /api/study/render → Stage 03 renderer → verified video in this tab</text>
+<text x="46" y="713" class="muted">Draft text and voice stay in the browser. Saved projects contain scene metadata. Only the fixed sample can render.</text>
+</svg>

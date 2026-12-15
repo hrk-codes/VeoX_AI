@@ -1,15 +1,16 @@
 # VeoX AI · Start here
 
-**Stages 01–03 · 15 December 2026**
+**Stages 01–04 · 15 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
 ## What is here today
 
-The repository has a local project workspace, Fastify API, PostgreSQL schema, background worker and private storage for generated JSON manifests. The separate Stage 03 CLI renders a structured three-scene JSON fixture to MP4. The source checkouts and research-only virtual environment remain available for reference.
+The local studio previews the verified sample, inspects its timing and reruns the fixed composition through the existing renderer. Saved projects use Fastify, PostgreSQL and a background worker for private JSON manifests. Text drafts and voice recordings stay in browser memory. The source checkouts and research-only virtual environment remain available for reference. Stop for visual review before Stage 05.
 
 | If you want to… | Open |
 |---|---|
+| Check the creative studio and follow a scene from source to preview | [Stage 04 walkthrough](docs/STAGE_04.md) and [design conventions](DESIGN.md) |
 | Play and verify the rendered video or see the complete stack | [Stage 03 walkthrough](docs/STAGE_03.md) |
 | Start and check the local application | [Startup](README.md) and [Stage 02 walkthrough](docs/STAGE_02.md) |
 | See who controls rendering and what an edit changes | [Architecture and both diagrams](ARCHITECTURE.md) |

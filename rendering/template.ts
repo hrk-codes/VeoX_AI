@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import type {Composition} from './composition.ts';
+import {palette} from '../shared/palette.ts';
 
 const esc = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -25,7 +26,8 @@ export async function compileHyperFrames(spec: Composition) {
     'data-width="' + spec.width + '" data-height="' + spec.height + '" data-fps="' + spec.fps +
     '" data-duration="' + spec.frames / spec.fps + '"><canvas id="artboard" width="' + spec.width +
     '" height="' + spec.height + '" aria-label="Motion graphics composition"></canvas>' +
-    '</main><script type="application/json" id="composition-data">' + json(spec) + '</script>';
+    '</main><script type="application/json" id="composition-data">' + json(spec) + '</script>' +
+    '<script type="application/json" id="palette">' + json(palette) + '</script>';
   // CRLF normalization is necessary because HTML parsers normalize script text before hashing.
   return privateDocument([motion.replaceAll('\r\n', '\n'), runtime.replaceAll('\r\n', '\n')], body,
     'body{margin:0;overflow:hidden}main,canvas{display:block}');

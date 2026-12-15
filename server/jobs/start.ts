@@ -23,6 +23,7 @@ process.once('SIGTERM', () => controller.abort());
 try {
   await heartbeat(pool, workerId);
   log('Worker running.');
+  process.send?.('ready');
   let nextHeartbeat = Date.now() + 2000;
   while (!controller.signal.aborted) {
     try {

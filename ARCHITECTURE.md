@@ -1,12 +1,20 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stages 01–03 cover research, the local workspace and the separate rendering proof.**
+**Status · Stage 04 connects the professional workspace to the project API and the Stage 03 sample renderer.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+![Project and rendering paths through the creative studio](docs/stage-04-flow.png)
+
+The [studio](docs/STAGE_04.md) reads one of two sources. A saved project supplies revision metadata from the existing API. Motion Study supplies a trusted composition and the tracked Stage 03 MP4 through Vite. Both map to a frame-based view. The sample inspector shares palette values with the rendering template.
+
+An explicit, input-free `POST /api/study/render` invokes the existing renderer once in a temporary directory, verifies stream properties and sends an MP4. The browser replaces only its in-memory sample URL on success. No project record changes. This local request has no persistent queue, recovery or cancellation contract. The manifest worker remains separate. AI execution, user scene edits and production automation are deferred.
+
+### Earlier stages
 
 ![Stages 01–03 from upstream source research through project persistence and the separate video rendering CLI](docs/architecture-through-stage-03.png)
 

@@ -81,6 +81,14 @@ after(async () => {
   }
 });
 
+test('study renderer rejects missing headers, other origins and custom inputs before launch', async () => {
+  const url = '/api/study/render';
+  assert.equal((await app.inject({method: 'POST', url})).statusCode, 403);
+  assert.equal((await app.inject({method: 'POST', url, headers: {...mutation, origin: 'https://example.com'}})).statusCode, 403);
+  assert.equal((await app.inject({method: 'POST', url, headers: mutation, payload: {title: 'override'}})).statusCode, 400);
+  assert.equal((await app.inject({method: 'POST', url: url + '?file=test', headers: mutation})).statusCode, 400);
+});
+
 test('migrations are repeatable and health detects a fresh or stale worker', async () => {
   assert.deepEqual(await migrate(db), []);
   assert.deepEqual(await health(), {database: 'online', worker: 'offline'});

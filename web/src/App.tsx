@@ -1,12 +1,16 @@
 import {useEffect, useRef, useState} from 'react';
 import type {FormEvent, ReactNode} from 'react';
-import type {Health, JobStatus, Project} from '../../shared/projects.ts';
+import type {Health, Project} from '../../shared/projects.ts';
 import {api} from './api.ts';
 
-const statusLabel: Record<JobStatus, string> = {
-  queued: 'Queued', running: 'Writing manifest', succeeded: 'Manifest ready',
-  failed: 'Manifest failed', cancelled: 'Cancelled',
-};
+import {Icon} from './Icon.tsx';
+import {Studio} from './Studio.tsx';
+import {Voice} from './Assistant.tsx';
+import type {Draft} from './Assistant.tsx';
+import {original, statusLabel} from './studio.ts';
+import mark from './mark.svg';
+
+type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost';
 const formatDate = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
 function Modal({heading, children, onClose, busy}: {
@@ -30,59 +34,19 @@ function Modal({heading, children, onClose, busy}: {
   </dialog>;
 }
 
-function ProjectDetail({project, onDelete}: {project: Project; onDelete: () => void}) {
-  const frames = project.scenes.reduce((end, scene) => Math.max(end, scene.startFrame + scene.frameCount), 0);
-  const fps = project.fps.num / project.fps.den;
-  return <article className="detail" aria-label="Project details">
-    <header className="project-header">
-      <div><div className="kicker">PROJECT DETAILS</div><h2>{project.name}</h2></div>
-      <button className="button button--quiet danger" onClick={onDelete}>Delete project</button>
-    </header>
-    <dl className="stats">
-      <div><dt>Revision</dt><dd>{project.revision}</dd></div>
-      <div><dt>Canvas</dt><dd>{project.canvas.width} × {project.canvas.height}</dd></div>
-      <div><dt>Frame rate</dt><dd>{fps} fps</dd></div>
-      <div><dt>Duration</dt><dd>{(frames / fps).toFixed(2)} s</dd></div>
-    </dl>
-    <section className="project-section">
-      <div className="section-heading"><h3>Scenes</h3><span>{project.scenes.length} {project.scenes.length === 1 ? 'scene' : 'scenes'}</span></div>
-      <ol className="scenes">
-        {project.scenes.map(scene => <li key={scene.id}>
-          <span className="scene-index" aria-label={`Scene ${scene.position + 1}`}>{String(scene.position + 1).padStart(2, '0')}</span>
-          <div className="scene-content"><strong>{scene.name}</strong>
-            <span>Frames {scene.startFrame}–{scene.startFrame + scene.frameCount - 1}</span></div>
-          <span className="scene-duration">{(scene.frameCount / fps).toFixed(2)} s</span>
-        </li>)}
-      </ol>
-    </section>
-    <section className="project-section artifact">
-      <div>
-        <h3>Project manifest</h3>
-        <p>A JSON snapshot of the saved scene and timeline.</p>
-      </div>
-      <div className="artifact-actions">
-        <span className={`status status--${project.manifest.status}`} role="status">
-          <span className="dot" aria-hidden="true"/>{statusLabel[project.manifest.status]}
-        </span>
-        {project.manifest.assetId && <a className="button button--quiet" href={`/api/projects/${project.id}/manifest`}>Download JSON</a>}
-      </div>
-    </section>
-  </article>;
-}
-
 export function App() {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [selection, setSelection] = useState<string>();
+  const [selection, setSelection] = useState<string>(() => sessionStorage.getItem('activeProject') ?? 'study');
   const [health, setHealth] = useState<Health>();
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [refresh, setRefresh] = useState(0);
-  const [modal, setModal] = useState<'create' | 'delete'>();
+  const [modal, setModal] = useState<Dialog>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const selected = projects.find(project => project.id === selection) ?? projects[0];
+  const selected = projects.find(project => project.id === selection);
   const selectedId = selected?.id;
-  const pending = ['queued', 'running'].includes(selected?.manifest.status ?? '');
+  const pendingId = projects.find(p => ['queued', 'running'].includes(p.manifest.status))?.id;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -114,8 +78,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (!selectedId || !pending) return;
-    const id = selectedId;
+    if (!pendingId) return;
+    const id = pendingId;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
@@ -130,9 +94,39 @@ export function App() {
     }
     timer = setTimeout(poll, 350);
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [selectedId, pending]);
+  }, [pendingId]);
 
-  function openModal(kind: 'create' | 'delete') {
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  const [loop, setLoop] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [rendering, setRendering] = useState(false);
+  const [renderError, setRenderError] = useState('');
+  const [videoUrl, setVideoUrl] = useState(original);
+  const online = health?.database === 'online' && health.worker === 'online';
+  useEffect(() => () => {
+    if (videoUrl !== original) URL.revokeObjectURL(videoUrl);
+  }, [videoUrl]);
+
+  async function render() {
+    setRendering(true);
+    setRenderError('');
+    try {
+      const video = await api.renderStudy();
+      setVideoUrl(URL.createObjectURL(video));
+    } catch (problem) {
+      setRenderError(problem instanceof Error ? problem.message : 'Render failed.');
+    } finally {
+      setRendering(false);
+    }
+  }
+
+  function select(id = 'study') {
+    sessionStorage.setItem('activeProject', id);
+    setSelection(id);
+    setModal(undefined);
+  }
+
+  function openModal(kind: Dialog) {
     setError('');
     setModal(kind);
   }
@@ -147,8 +141,7 @@ export function App() {
         name: String(form.get('name')), sceneName: String(form.get('sceneName')), frames: Number(form.get('frames')),
       });
       setProjects(value => [project, ...value]);
-      setSelection(project.id);
-      setModal(undefined);
+      select(project.id);
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Project creation failed.');
     } finally {
@@ -163,8 +156,8 @@ export function App() {
     try {
       await api.delete(selected.id);
       setProjects(value => value.filter(project => project.id !== selected.id));
-      setSelection(undefined);
-      setModal(undefined);
+      setDrafts(old => Object.fromEntries(Object.entries(old).filter(([key]) => !key.startsWith(selected.id + '/'))));
+      select();
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Project deletion failed.');
     } finally {
@@ -172,40 +165,82 @@ export function App() {
     }
   }
 
+  const close = () => setModal(undefined);
+  const renderStatus = rendering ? 'Rendering locally…' : renderError || (videoUrl === original ? 'Stage 03 sample' : 'Local render ready');
   return <>
     <header className="topbar">
-      <a className="brand" href="/" aria-label="VeoX AI home"><span className="brand-mark" aria-hidden="true"/><span>VeoX <small>AI</small></span></a>
-      <div className="system-status" aria-label="Service status">
-        <span><i className={health?.database === 'online' ? 'dot dot--online' : 'dot'} />Database <b>{health?.database ?? 'checking'}</b></span>
-        <span><i className={health?.worker === 'online' ? 'dot dot--online' : 'dot'} />Worker <b>{health?.worker ?? 'checking'}</b></span>
+      <button className="brand" aria-label="Open sample" onClick={() => select()}><img src={mark} alt=""/><span>VeoX <em>AI</em></span></button>
+      <span className="divider"/>
+      <button className="project-menu" aria-label="Projects" title="Manage projects" onClick={() => openModal('projects')}>
+        <Icon name="folder"/><span>{selected?.name ?? 'Motion Study'}</span><Icon name="down" size={14}/>
+      </button>
+      {!selected && <small className="badge">Sample</small>}
+      <div className="tools">
+        <button className="cost" title="Provider costs" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>$0.00</button>
+        <span className="divider"/>
+        <button className="activity" title="Production activity" aria-label="Production activity" onClick={() => openModal('activity')}>
+          <Icon name="activity"/><i className={rendering ? 'pulse' : online && !loadError && !renderError ? 'online' : ''}/>
+        </button>
+        <button title="Settings" aria-label="Settings" onClick={() => openModal('settings')}><Icon name="gear"/></button>
+        <button className="button primary" onClick={() => openModal('export')}><Icon name="export" size={16}/>Export</button>
       </div>
     </header>
-    <main className="workspace">
-      <header className="workspace-heading">
-        <div><h1>Projects</h1><p>Manage your projects and their opening scenes.</p></div>
-        <button className="button button--primary" onClick={() => openModal('create')} disabled={loading || !!loadError}><span aria-hidden="true">+</span> New project</button>
-      </header>
-      {loading ? <section className="empty" aria-live="polite">Loading projects…</section> :
-        loadError ? <section className="empty" role="alert">
-          <h2>{loadError}</h2><button className="button button--quiet" onClick={() => {
-            setLoadError(''); setLoading(true); setRefresh(value => value + 1);
-          }}>Try again</button>
-        </section> : selected ? <div className="project-layout">
-          <nav className="project-list" aria-label="Saved projects">
-            <header><h2>Saved projects</h2><span>{projects.length}</span></header>
-            <ul>{projects.map(project => <li key={project.id}>
-              <button className="project-choice" aria-pressed={project.id === selected.id} onClick={() => setSelection(project.id)}>
-                <span className="project-glyph" aria-hidden="true"/>
-                <span className="project-choice-label"><strong>{project.name}</strong><small>{formatDate.format(new Date(project.createdAt))}</small></span>
-              </button>
-            </li>)}</ul>
-          </nav>
-          <ProjectDetail project={selected} onDelete={() => openModal('delete')}/>
-        </div> : <section className="empty">
-          <span className="empty-mark" aria-hidden="true"><span/></span>
-          <h2>No projects yet</h2><p>Create a project with an opening scene to get started.</p>
-        </section>}
-    </main>
+    {loadError && <div className="warning" role="alert">{loadError} <button onClick={() => {
+      setLoadError(''); setLoading(true); setRefresh(value => value + 1);
+    }}>Try again</button></div>}
+    <Studio key={selectedId ?? videoUrl} project={selected} videoUrl={videoUrl} dialogOpen={!!modal}
+      showDemo={() => select()} voice={() => openModal('voice')} drafts={drafts}
+      update={(key, value) => setDrafts(old => ({...old, [key]: value}))} loop={loop} toggleLoop={() => setLoop(!loop)}
+      speed={speed} changeSpeed={setSpeed}/>
+    {modal === 'projects' && <Modal heading="Projects" busy={false} onClose={close}>
+      <button className="choice" aria-pressed={!selected} onClick={() => select()}><Icon name="video"/>Motion Study <small>Sample</small></button>
+      <h4>Saved projects</h4>
+      {loading ? <p>Loading projects…</p> : loadError ? <p>{loadError}</p> :
+        projects.length === 0 ? <p>No projects yet</p> : projects.map(p =>
+          <button className="choice" key={p.id} aria-pressed={p.id === selectedId} onClick={() => select(p.id)}>
+            <Icon name="folder"/><strong>{p.name}</strong><small>{formatDate.format(new Date(p.createdAt))}</small>
+          </button>)}
+      <div className="modal-actions">
+        {selected && <button className="button danger" onClick={() => openModal('delete')}>Delete project</button>}
+        <button className="button primary" disabled={loading || !!loadError} onClick={() => openModal('create')}><Icon name="plus"/>New project</button>
+      </div>
+    </Modal>}
+    {modal === 'voice' && <Modal heading="Voice prompt" busy={false} onClose={close}><Voice/></Modal>}
+    {modal === 'cost' && <Modal heading="Provider costs" busy={false} onClose={close}>
+      <p>$0.00 in external charges. This studio uses your computer for rendering and makes no paid API calls. Local hardware and power costs are excluded.</p>
+    </Modal>}
+    {modal === 'activity' && <Modal heading="Production activity" busy={false} onClose={close}>
+      <p>Database {health?.database ?? 'checking'}</p><p>Worker {health?.worker ?? 'checking'}</p>
+      <h4>Motion Study</h4><p role="status">{renderStatus}</p>
+      <h4>Project manifests</h4>
+      {!projects.length && <p>{loadError || (loading ? 'Loading…' : 'No project jobs yet')}</p>}
+      {projects.map(p => <button key={p.id} className="choice" onClick={() => select(p.id)}>
+        <strong>{p.name}</strong><small>{statusLabel[p.manifest.status]}</small></button>)}
+    </Modal>}
+    {modal === 'settings' && <Modal heading="Studio settings" busy={false} onClose={close}>
+      <label className="choice">Loop playback<input type="checkbox" checked={loop} onChange={() => setLoop(!loop)}/></label>
+      <label className="choice">Playback speed<select value={speed} onChange={e => setSpeed(+e.target.value)}>
+        {[.5, 1, 1.5, 2].map(n => <option key={n} value={n}>{n}×</option>)}
+      </select></label>
+      <h4>Shortcuts</h4><p>Space plays or pauses. Use ← and → to step one frame. The clock shows minutes, seconds and frames.</p>
+      <h4>Local session</h4><p>Text drafts and playback settings clear on reload. Saved projects stay in this browser profile.</p>
+      <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Provider costs <small>$0.00</small></button>
+    </Modal>}
+    {modal === 'export' && <Modal heading={selected ? 'Export project' : 'Export Motion Study'} busy={false} onClose={close}>
+      {selected ? <>
+        <p>Revision {selected.revision} · {statusLabel[selected.manifest.status]}</p>
+        <p>Download the saved timeline. Rendering custom projects is pending.</p>
+        {selected.manifest.assetId && <a className="button primary" href={'/api/projects/' + selected.id + '/manifest'}>Download JSON</a>}
+      </> : <>
+        <p>MP4 · H.264 · 1920 × 1080 · 30 fps · 10 s</p>
+        <a className="button primary" href={videoUrl} download="veox-motion-study.mp4"><Icon name="download"/>
+          {videoUrl === original ? 'Download sample MP4' : 'Download local MP4'}</a>
+        <h4>Local renderer</h4>
+        <p>Rebuild the fixed sample using HyperFrames and FFmpeg. This usually takes about a minute. Draft prompts have no effect on the render.</p>
+        <p role="status">{renderStatus}</p>
+        <button className="button" disabled={rendering} onClick={render}><Icon name="repeat"/>Render sample again</button>
+      </>}
+    </Modal>}
     {modal === 'create' && <Modal heading="New project" busy={busy} onClose={() => setModal(undefined)}>
       <form onSubmit={create}>
         <label>Project name<input autoFocus name="name" required maxLength={100} placeholder="e.g. Atlas title sequence"/></label>
@@ -215,8 +250,8 @@ export function App() {
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         <div className="modal-actions">
-          <button type="button" className="button button--quiet" disabled={busy} onClick={() => setModal(undefined)}>Cancel</button>
-          <button className="button button--primary" disabled={busy}>{busy ? 'Saving…' : 'Create project'}</button>
+          <button type="button" className="button quiet" disabled={busy} onClick={() => setModal(undefined)}>Cancel</button>
+          <button className="button primary" disabled={busy}>{busy ? 'Saving…' : 'Create project'}</button>
         </div>
       </form>
     </Modal>}
@@ -224,8 +259,8 @@ export function App() {
       <p className="confirm-copy">This removes <strong>{selected.name}</strong>, its scenes and its generated manifest.</p>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="modal-actions">
-        <button autoFocus type="button" className="button button--quiet" disabled={busy} onClick={() => setModal(undefined)}>Cancel</button>
-        <button type="button" className="button button--danger" disabled={busy} onClick={() => void remove()}>{busy ? 'Deleting…' : 'Delete project'}</button>
+        <button autoFocus type="button" className="button quiet" disabled={busy} onClick={() => setModal(undefined)}>Cancel</button>
+        <button type="button" className="button danger" disabled={busy} onClick={() => void remove()}>{busy ? 'Deleting…' : 'Delete project'}</button>
       </div>
     </Modal>}
   </>;

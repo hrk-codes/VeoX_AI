@@ -1,0 +1,101 @@
+
+> veox-ai@0.2.0 build
+> npm run typecheck && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/assets/mark-BTED05o2.svg               0.14 kB │ gzip:  0.14 kB
+dist/web/index.html                             0.51 kB │ gzip:  0.33 kB
+dist/web/assets/stage-03-demo-Bk9MFLqA.mp4  2,797.97 kB
+dist/web/assets/index-C9xzTP6e.css             15.64 kB │ gzip:  4.65 kB
+dist/web/assets/index-DNfR6OaU.js             252.02 kB │ gzip: 79.18 kB
+
+✓ built in 253ms
+
+> veox-ai@0.2.0 test:render
+> node --test tests/rendering.test.ts
+
+✔ the Stage 03 fixture describes a continuous 10-second composition (2.1766ms)
+✔ missing, overlapping or unsupported timing fails before opening a browser (0.7275ms)
+✔ the composition schema rejects executable fields and markup (0.3292ms)
+✔ the adapter compiles local text and exact script hashes with outbound requests denied (15.8652ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.2292
+
+> veox-ai@0.2.0 test
+> node --test --test-concurrency=1 tests/foundation.test.ts
+
+✔ study renderer rejects missing headers, other origins and custom inputs before launch (504.5912ms)
+✔ migrations are repeatable and health detects a fresh or stale worker (52.8534ms)
+✔ project and scene survive reconnect, manifest is verified, and deletion removes files and rows (208.7282ms)
+✔ a new API process retrieves the project written before restart (2333.6788ms)
+✔ invalid project data and cross-origin mutations are blocked before writes (44.1935ms)
+✔ separate browser identities cannot read, list, download or delete another project (96.7979ms)
+✔ only one worker can claim a job and an expired lease cannot publish after reassignment (126.1887ms)
+✔ a real storage failure rolls back publication and retries after backoff (80.2046ms)
+✔ persistently failing jobs stop after three tries and leave no published asset (82.3659ms)
+✔ deleting with a live lease cancels publication and cleans the domain records (60.6543ms)
+✔ a changed manifest fails integrity checks (147.4611ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4737.5109
+
+> veox-ai@0.2.0 test:browser
+> node --test tests/browser.test.ts
+
+✔ Chrome creates, reopens, downloads and deletes a project through the local UI (6250.5987ms)
+✔ studio plays the shipped MP4 and synchronizes scene selection, seeking, drafts and downloads (6146.3948ms)
+✔ voice prompt records synthetic audio, plays locally and discards it (3989.4005ms)
+✔ sample stays usable on API failure and retries can restore project access (2119.1301ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19087.494
+
+> veox-ai@0.2.0 test:studio-render
+> node --test tests/studio-render.test.ts
+
+{
+  width: 1920,
+  height: 1080,
+  fps: 30,
+  decodedFrames: 300,
+  durationSeconds: 10,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 9.966667,
+  bytes: 2797975
+} SHA-256 9f34fd78950ca8d21380ee528caebbec5c7ce616b04954ccbb43a163aa551ffa
+Matches tracked MP4 on this machine: true
+✔ Export renders the trusted study through Fastify, downloads it and plays the result (58230.9677ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58824.9531

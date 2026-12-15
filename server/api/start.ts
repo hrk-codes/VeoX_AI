@@ -18,6 +18,7 @@ process.once('SIGTERM', () => void stop());
 try {
   await pool.query('SELECT 1 FROM worker_heartbeat LIMIT 1');
   await app.listen({host: localHost, port: config.apiPort});
+  process.send?.('ready');
 } catch (error) {
   const code = (error as NodeJS.ErrnoException).code;
   app.log.error({code}, 'API startup failed. Check PostgreSQL, migrations and the API port.');

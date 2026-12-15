@@ -1,4 +1,4 @@
-# Security · Local Stage 02 workspace
+# Security · Local workspace through Stage 04
 
 The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
 
@@ -15,6 +15,10 @@ Store database connection strings and the session secret in the ignored `.env` f
 The worker writes a manifest under an opaque project and asset ID. Downloads pass through an ownership check and verify the stored byte count and SHA-256. Keep `ASSET_ROOT` private and under your control. Deletion removes API access immediately and a durable cleanup job removes its project files and rows. Failed jobs remain visible in PostgreSQL. Repeated cleanup failure requires correcting the storage issue and requeueing the failed cleanup through local maintenance. A process interruption before the database commit may leave a private candidate file. The same job ID is reused on retry and project cleanup removes its directory.
 
 ## Render isolation
+
+The studio serves the tracked video, trusted fixture and parser alongside the app. The local render endpoint accepts an empty POST with the existing mutation header. It allows one fixed study at a time per API process. It accepts no project content, paths or scripts. Temporary render files are removed after a normal response or handled failure. An abrupt process exit may leave temporary files. Closing a tab does not cancel the server request.
+
+Scene text drafts live in React memory. The microphone is requested only after Start recording. Recordings stay in the open dialog, with a 60-second limit. Closing releases tracks and the local audio URL. No provider receives these inputs. The selected project identifier stays in tab session storage for reload. Project access still requires the signed cookie.
 
 The rendering CLI uses an offline Chrome context, a fresh sandboxed frame, a Content Security Policy that authorizes known script hashes, and an explicit browser environment without app credentials. It rejects composition input outside the structured schema and checks that its isolated scripts cannot access a host file, reach the local network canary or issue outbound fetches. Those checks cover the local proof. A deployment that accepts executable or hostile uploads needs an independent OS or VM isolation review. [Stage 03 isolation](docs/STAGE_03.md)
 
