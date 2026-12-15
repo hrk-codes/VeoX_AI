@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="866" viewBox="0 0 1280 866" role="img" aria-labelledby="title desc">
+<title id="title">What changes when you edit a title?</title><desc id="desc">A proposed workflow. An approved title edit in scene B invalidates 120 frames. Unchanged scenes and audio survive. Assembly and quality checks run again.</desc>
+<defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5"><path d="M0 0L6 3.5L0 7Z" fill="#415B70"/></marker><marker id="start" orient="auto" markerWidth="7" markerHeight="7" refX="0.4" refY="3.5"><path d="M6 0L0 3.5L6 7Z" fill="#415B70"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="866" rx="0" fill="#F4F7FA" stroke="none" stroke-width="1.6" />
+<rect x="0" y="0" width="1280" height="129" rx="0" fill="#102D42" stroke="none" stroke-width="1.6" />
+<rect x="49" y="31" width="11" height="15" rx="2" fill="#54D4BF" stroke="none" stroke-width="1.6" />
+<text x="72" y="44" font-size="15" fill="#9CE5D9" font-weight="700" text-anchor="start" letter-spacing="1.8">VEOX AI    /    STAGE 01     +     PROPOSED DESIGN</text>
+<text x="48" y="99" font-size="41" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">What changes when you edit a title?</text>
+<text x="1228" y="96" font-size="17" fill="#CEDDE9" font-weight="700" text-anchor="end" letter-spacing="1.7">02   /   PRODUCTION</text>
+<rect x="50" y="169" width="230" height="137" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="72" y="200" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">01   INPUT</text>
+<text x="72" y="234" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Brief</text>
+<text x="72" y="264" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Text or reviewed</text>
+<text x="72" y="289" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">voice transcript</text>
+<rect x="336" y="169" width="245" height="137" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="358" y="200" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">02   PROPOSE</text>
+<text x="358" y="234" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Scene plan</text>
+<text x="358" y="264" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Timed layers, edits</text>
+<text x="358" y="289" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">and cost estimate</text>
+<rect x="637" y="169" width="263" height="137" rx="14" fill="#FFF1DF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="659" y="200" font-size="15" fill="#9F4A19" font-weight="700" text-anchor="start" letter-spacing="1.8">03   HUMAN GATE</text>
+<text x="659" y="234" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Review changes</text>
+<text x="659" y="264" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Protect locked work</text>
+<text x="659" y="289" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Approve scope and cost</text>
+<rect x="956" y="169" width="274" height="137" rx="14" fill="#E2F4F0" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="978" y="200" font-size="15" fill="#006D68" font-weight="700" text-anchor="start" letter-spacing="1.8">04   FREEZE</text>
+<text x="978" y="234" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">New revision</text>
+<text x="978" y="264" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Approved content</text>
+<text x="978" y="289" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">and dependency list</text>
+<path d="M280 236h48" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M581 236h48" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M900 236h48" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M765 306V342H450V314" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="612" y="366" font-size="17" fill="#9F4A19" font-weight="600" text-anchor="middle" letter-spacing="0">revise and resubmit</text>
+<path d="M1092 306V379" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="50" y="386" width="1180" height="314" rx="16" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="78" y="425" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">05   COMPARE WITH LAST APPROVED RENDER</text>
+<text x="1200" y="425" font-size="18" fill="#415B70" font-weight="500" text-anchor="end" letter-spacing="0">Illustration   /   10 s at 30 fps</text>
+<text x="78" y="467" font-size="18" fill="#415B70" font-weight="600" text-anchor="start" letter-spacing="0">0 s</text>
+<text x="415" y="467" font-size="18" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">3 s</text>
+<text x="865" y="467" font-size="18" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">7 s</text>
+<text x="1202" y="467" font-size="18" fill="#415B70" font-weight="600" text-anchor="end" letter-spacing="0">10 s</text>
+<rect x="78" y="480" width="333" height="96" rx="10" fill="#DDF3EE" stroke="none" stroke-width="1.6" />
+<text x="244.5" y="517" font-size="23" fill="#006D68" font-weight="700" text-anchor="middle" letter-spacing="0">A  /  reuse</text>
+<text x="244.5" y="549" font-size="19" fill="#415B70" font-weight="500" text-anchor="middle" letter-spacing="0">Frames 0–89</text>
+<rect x="419" y="480" width="442" height="96" rx="10" fill="#FFEBCC" stroke="none" stroke-width="1.6" />
+<text x="640" y="517" font-size="23" fill="#9F4A19" font-weight="700" text-anchor="middle" letter-spacing="0">B  /  rebuild title scene</text>
+<text x="640" y="549" font-size="19" fill="#415B70" font-weight="500" text-anchor="middle" letter-spacing="0">Frames 90–209</text>
+<rect x="869" y="480" width="333" height="96" rx="10" fill="#DDF3EE" stroke="none" stroke-width="1.6" />
+<text x="1035.5" y="517" font-size="23" fill="#006D68" font-weight="700" text-anchor="middle" letter-spacing="0">C  /  reuse</text>
+<text x="1035.5" y="549" font-size="19" fill="#415B70" font-weight="500" text-anchor="middle" letter-spacing="0">Frames 210–299</text>
+<rect x="78" y="592" width="1124" height="48" rx="8" fill="#E7EFF9" stroke="none" stroke-width="1.6" />
+<text x="640" y="623" font-size="19" fill="#163852" font-weight="600" text-anchor="middle" letter-spacing="0">Reuse narration and music    ·    Timing and audio are unchanged</text>
+<text x="640" y="674" font-size="19" fill="#415B70" font-weight="500" text-anchor="middle" letter-spacing="0">120 of 300 visual frames need new scene content. Assembly and checks still cover all 300.</text>
+<path d="M640 700V735" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="50" y="743" width="1180" height="83" rx="13" fill="#163852" stroke="none" stroke-width="1.6" />
+<text x="82" y="776" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">06   Assemble</text>
+<text x="82" y="804" font-size="18" fill="#D8E5EF" font-weight="400" text-anchor="start" letter-spacing="0">Cuts, audio and final encode</text>
+<text x="454" y="776" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">07   Verify</text>
+<text x="454" y="804" font-size="18" fill="#D8E5EF" font-weight="400" text-anchor="start" letter-spacing="0">Decode, count and inspect playback</text>
+<text x="902" y="776" font-size="23" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">08   Human review</text>
+<text x="902" y="804" font-size="18" fill="#D8E5EF" font-weight="400" text-anchor="start" letter-spacing="0">Approve export or revise</text>
+<text x="394" y="798" font-size="34" fill="#9CE5D9" font-weight="500" text-anchor="middle" letter-spacing="0">→</text>
+<text x="844" y="798" font-size="34" fill="#9CE5D9" font-weight="500" text-anchor="middle" letter-spacing="0">→</text>
+</g>
+</svg>

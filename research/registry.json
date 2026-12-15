@@ -1,0 +1,177 @@
+[
+  {
+    "name": "@hyperframes/core",
+    "version": "0.10.45",
+    "metadata": "https://registry.npmjs.org/@hyperframes/core/0.10.45",
+    "license": null,
+    "gitHead": null,
+    "engines": null,
+    "dependencies": {
+      "acorn": "^8.17.0",
+      "postcss": "^8.5.8",
+      "wawoff2": "^2.0.1",
+      "linkedom": "^0.18.12",
+      "@chenglou/pretext": "^0.0.5",
+      "@hyperframes/lint": "0.10.45",
+      "@hyperframes/parsers": "0.10.45",
+      "@hyperframes/studio-server": "0.10.45"
+    },
+    "peerDependencies": null,
+    "optionalDependencies": {
+      "esbuild": "^0.28.2"
+    },
+    "tarball": "https://registry.npmjs.org/@hyperframes/core/-/core-0.10.45.tgz",
+    "integrity": "sha512-aIA2EJK6opJBDUvitogDBRM447NVNugoyyDUDsDLzQfV6jsjceOh2yBGDsiX2FLvPVCUTMBFxe9EJ8oJTYBbjg=="
+  },
+  {
+    "name": "@hyperframes/engine",
+    "version": "0.10.45",
+    "metadata": "https://registry.npmjs.org/@hyperframes/engine/0.10.45",
+    "license": null,
+    "gitHead": null,
+    "engines": {
+      "node": ">=22.19.0"
+    },
+    "dependencies": {
+      "hono": "^4.13.16",
+      "undici": "8.13.0",
+      "linkedom": "^0.18.12",
+      "puppeteer": "~25.13.0",
+      "puppeteer-core": "^25.13.0",
+      "@hono/node-server": "^2.1.6",
+      "@hyperframes/core": "^0.10.45",
+      "@hyperframes/share": "^0.10.45",
+      "@hyperframes/parsers": "^0.10.45"
+    },
+    "peerDependencies": null,
+    "optionalDependencies": null,
+    "tarball": "https://registry.npmjs.org/@hyperframes/engine/-/engine-0.10.45.tgz",
+    "integrity": "sha512-OXeOdx+ebe07RoMDOGd4Tm3bXmJD2FCI/+a1PWFs5hW2TCF2FPEPb3e3ATlcK57G+w4yYLK4G2ZYMLZ8Qm3ppw=="
+  },
+  {
+    "name": "@hyperframes/producer",
+    "version": "0.10.45",
+    "metadata": "https://registry.npmjs.org/@hyperframes/producer/0.10.45",
+    "license": null,
+    "gitHead": null,
+    "engines": {
+      "node": ">=22.19.0"
+    },
+    "dependencies": {
+      "hono": "^4.13.16",
+      "postcss": "^8.4.0",
+      "linkedom": "^0.18.12",
+      "puppeteer": "~25.13.0",
+      "puppeteer-core": "^25.13.0",
+      "@hono/node-server": "^2.1.6",
+      "@hyperframes/core": "0.10.45",
+      "@hyperframes/lint": "0.10.45",
+      "@hyperframes/share": "0.10.45",
+      "@hyperframes/engine": "0.10.45",
+      "@hyperframes/parsers": "0.10.45",
+      "@hyperframes/studio-server": "0.10.45"
+    },
+    "peerDependencies": {
+      "@aws-sdk/client-s3": "^3.729.0"
+    },
+    "optionalDependencies": null,
+    "tarball": "https://registry.npmjs.org/@hyperframes/producer/-/producer-0.10.45.tgz",
+    "integrity": "sha512-Oosd67SBNWxWN20PhrgyT1MqbHCH5z1sER5EEUOyyCeXpqpjPmytiiSNRfe1yTgzIR/ZgV0x+YH+NyoKLVPEvw=="
+  },
+  {
+    "name": "@remotion/renderer",
+    "version": "4.0.550",
+    "metadata": "https://registry.npmjs.org/@remotion/renderer/4.0.550",
+    "license": "SEE LICENSE IN LICENSE.md",
+    "gitHead": null,
+    "engines": null,
+    "dependencies": {
+      "ws": "8.23.0",
+      "execa": "5.1.1",
+      "remotion": "4.0.550",
+      "source-map": "0.8.0",
+      "@remotion/licensing": "4.0.550",
+      "@remotion/streaming": "4.0.550"
+    },
+    "peerDependencies": {
+      "react": ">=16.8.0",
+      "react-dom": ">=16.8.0"
+    },
+    "optionalDependencies": {
+      "@remotion/compositor-darwin-x64": "4.0.550",
+      "@remotion/compositor-darwin-arm64": "4.0.550",
+      "@remotion/compositor-linux-x64-gnu": "4.0.550",
+      "@remotion/compositor-linux-x64-musl": "4.0.550",
+      "@remotion/compositor-win32-x64-msvc": "4.0.550",
+      "@remotion/compositor-linux-arm64-gnu": "4.0.550",
+      "@remotion/compositor-linux-arm64-musl": "4.0.550"
+    },
+    "tarball": "https://registry.npmjs.org/@remotion/renderer/-/renderer-4.0.550.tgz",
+    "integrity": "sha512-r3mv2RAEjZs6Y4zbZiglnjoO5X1+KV+i5oBsvvQ9/Ts740nCMiJZkIYKaXOznkiGi5MumuKMLwDhxM2sHuIVbg=="
+  },
+  {
+    "name": "hyperframes",
+    "version": "0.10.45",
+    "metadata": "https://registry.npmjs.org/hyperframes/0.10.45",
+    "license": "Apache-2.0",
+    "gitHead": null,
+    "engines": {
+      "node": ">=22.19.0"
+    },
+    "dependencies": {
+      "hono": "^4.13.16",
+      "open": "^10.0.0",
+      "acorn": "^8.17.0",
+      "citty": "^0.2.1",
+      "debug": "^4.4.0",
+      "giget": "^3.2.0",
+      "yauzl": "^3.4.0",
+      "ignore": "^5.3.2",
+      "undici": "8.13.0",
+      "adm-zip": "^0.6.1",
+      "esbuild": "^0.28.2",
+      "fontkit": "^2.0.4",
+      "postcss": "^8.5.8",
+      "css-tree": "^3.2.1",
+      "puppeteer-core": "^25.10.0",
+      "compare-versions": "^6.1.1",
+      "@hono/node-server": "^2.1.6",
+      "@puppeteer/browsers": "^3.2.2"
+    },
+    "peerDependencies": null,
+    "optionalDependencies": {
+      "sharp": "^0.35.5"
+    },
+    "tarball": "https://registry.npmjs.org/hyperframes/-/hyperframes-0.10.45.tgz",
+    "integrity": "sha512-5u48y7tljObSrJu6wCsdYAEktgCTZBARMawt3TPgWdbIXsMcdDj2tY6JSMFxWOtOVAxq8Dtd50AsZlt5X2SvTg=="
+  },
+  {
+    "name": "remotion",
+    "version": "4.0.550",
+    "metadata": "https://registry.npmjs.org/remotion/4.0.550",
+    "license": "SEE LICENSE IN LICENSE.md",
+    "gitHead": null,
+    "engines": null,
+    "dependencies": null,
+    "peerDependencies": {
+      "react": ">=16.8.0",
+      "react-dom": ">=16.8.0"
+    },
+    "optionalDependencies": null,
+    "tarball": "https://registry.npmjs.org/remotion/-/remotion-4.0.550.tgz",
+    "integrity": "sha512-deDNDfUVpCmhvgG+lB6xSC6cXtrHCno09wZprw149F80P4evbjbIEfeKXaYjyRB8FgXM7Ml6tFpfrJOl84UtIA=="
+  },
+  {
+    "name": "three",
+    "version": "0.187.0",
+    "metadata": "https://registry.npmjs.org/three/0.187.0",
+    "license": "MIT",
+    "gitHead": "7e89746a687bb88271253698fa108b1dd59825d0",
+    "engines": null,
+    "dependencies": null,
+    "peerDependencies": null,
+    "optionalDependencies": null,
+    "tarball": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+    "integrity": "sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA=="
+  }
+]

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="875" viewBox="0 0 1280 875" role="img" aria-labelledby="title desc">
+<title id="title">Who controls a render?</title><desc id="desc">User decisions pass through the API to PostgreSQL. A trusted worker takes approved jobs and stages local assets in an isolated renderer. Only validated results enter storage.</desc>
+<defs><marker id="tip" orient="auto" markerWidth="7" markerHeight="7" refX="5.6" refY="3.5"><path d="M0 0L6 3.5L0 7Z" fill="#415B70"/></marker><marker id="start" orient="auto" markerWidth="7" markerHeight="7" refX="0.4" refY="3.5"><path d="M6 0L0 3.5L6 7Z" fill="#415B70"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="875" rx="0" fill="#F4F7FA" stroke="none" stroke-width="1.6" />
+<rect x="0" y="0" width="1280" height="129" rx="0" fill="#102D42" stroke="none" stroke-width="1.6" />
+<rect x="49" y="31" width="11" height="15" rx="2" fill="#54D4BF" stroke="none" stroke-width="1.6" />
+<text x="72" y="44" font-size="15" fill="#9CE5D9" font-weight="700" text-anchor="start" letter-spacing="1.8">VEOX AI    /    STAGE 01     +     PROPOSED DESIGN</text>
+<text x="48" y="99" font-size="41" fill="#FFFFFF" font-weight="700" text-anchor="start" letter-spacing="0">Who controls a render?</text>
+<text x="1228" y="96" font-size="17" fill="#CEDDE9" font-weight="700" text-anchor="end" letter-spacing="1.7">01   /   SYSTEM</text>
+<rect x="50" y="173" width="302" height="150" rx="14" fill="#E2F4F0" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="72" y="204" font-size="15" fill="#006D68" font-weight="700" text-anchor="start" letter-spacing="1.8">HUMAN CONTROL</text>
+<text x="72" y="238" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Editor</text>
+<text x="72" y="268" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Brief, voice, scene locks</text>
+<text x="72" y="293" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Approve or revise</text>
+<rect x="452" y="173" width="376" height="150" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="474" y="204" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">TRUSTED APPLICATION</text>
+<text x="474" y="238" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">API + project logic</text>
+<text x="474" y="268" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Validate edits and permissions</text>
+<text x="474" y="293" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Record revision and job together</text>
+<rect x="928" y="173" width="302" height="150" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="950" y="204" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">DURABLE STATE</text>
+<text x="950" y="238" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">PostgreSQL</text>
+<text x="950" y="268" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Scenes, approvals, jobs</text>
+<text x="950" y="293" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Versions and audit trail</text>
+<path d="M360 248H444" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#start)"/>
+<text x="402" y="231" font-size="16" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">edits</text>
+<path d="M836 248H920" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#start)"/>
+<text x="878" y="231" font-size="16" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">state</text>
+<rect x="50" y="413" width="302" height="144" rx="14" fill="#FFF1DF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="72" y="444" font-size="15" fill="#9F4A19" font-weight="700" text-anchor="start" letter-spacing="1.8">OPTIONAL  /  LATER</text>
+<text x="72" y="478" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Creative tools</text>
+<text x="72" y="508" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Transcript, plan, assets</text>
+<text x="72" y="533" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Within approved budget</text>
+<rect x="452" y="413" width="376" height="144" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="474" y="444" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">TRUSTED PROCESS</text>
+<text x="474" y="478" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Job worker</text>
+<text x="474" y="508" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Check approval and cache</text>
+<text x="474" y="533" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Stage inputs, verify outputs</text>
+<rect x="928" y="413" width="302" height="144" rx="14" fill="#FFFFFF" stroke="#C9D6DF" stroke-width="1.6" />
+<text x="950" y="444" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">PRIVATE FILES</text>
+<text x="950" y="478" font-size="25" fill="#102D42" font-weight="700" text-anchor="start" letter-spacing="0">Asset storage</text>
+<text x="950" y="508" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Originals, scene masters</text>
+<text x="950" y="533" font-size="19" fill="#415B70" font-weight="400" text-anchor="start" letter-spacing="0">Exports and provenance</text>
+<path d="M1080 331V368H640V405" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#start)"/>
+<text x="867" y="357" font-size="17" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">claim jobs  /  report progress</text>
+<path d="M360 485H444" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#start)"/>
+<text x="402" y="470" font-size="16" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">tasks</text>
+<path d="M836 485H920" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#start)"/>
+<text x="878" y="470" font-size="16" fill="#415B70" font-weight="600" text-anchor="middle" letter-spacing="0">files</text>
+<rect x="50" y="633" width="1180" height="199" rx="18" fill="#E6EDF8" stroke="#7E9CCA" stroke-width="1.6" stroke-dasharray="7 6"/>
+<path d="M532 557V665" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M749 672V565" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="511" y="601" font-size="18" fill="#2758AA" font-weight="600" text-anchor="end" letter-spacing="0">local inputs only</text>
+<text x="770" y="601" font-size="18" fill="#2758AA" font-weight="600" text-anchor="start" letter-spacing="0">candidate output</text>
+<text x="76" y="668" font-size="15" fill="#2758AA" font-weight="700" text-anchor="start" letter-spacing="1.8">ISOLATED JOB</text>
+<rect x="79" y="687" width="313" height="71" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.6" />
+<text x="236" y="715" font-size="21" fill="#102D42" font-weight="700" text-anchor="middle" letter-spacing="0">Trusted templates</text>
+<text x="236" y="741" font-size="17" fill="#415B70" font-weight="400" text-anchor="middle" letter-spacing="0">HTML + animation data</text>
+<rect x="474" y="687" width="333" height="71" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.6" />
+<text x="640" y="715" font-size="21" fill="#102D42" font-weight="700" text-anchor="middle" letter-spacing="0">HyperFrames + Chrome</text>
+<text x="640" y="741" font-size="17" fill="#415B70" font-weight="400" text-anchor="middle" letter-spacing="0">2D first, Three.js later</text>
+<rect x="889" y="687" width="312" height="71" rx="10" fill="#FFFFFF" stroke="none" stroke-width="1.6" />
+<text x="1045" y="715" font-size="21" fill="#102D42" font-weight="700" text-anchor="middle" letter-spacing="0">FFmpeg + ffprobe</text>
+<text x="1045" y="741" font-size="17" fill="#415B70" font-weight="400" text-anchor="middle" letter-spacing="0">Encode, assemble, inspect</text>
+<path d="M398 723H466" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M813 723H881" stroke="#415B70" fill="none" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="640" y="802" font-size="19" fill="#163852" font-weight="600" text-anchor="middle" letter-spacing="0">No credentials or external network    /    Read-only inputs    /    Limited CPU, memory, time and disk</text>
+</g>
+</svg>

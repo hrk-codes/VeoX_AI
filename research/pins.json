@@ -1,0 +1,75 @@
+[
+  {
+    "repo": "OpenMontageInc/OpenMontage",
+    "branch": "main",
+    "commit": "f8caaff1a75e4ebd231748890d311dd7bed89e41",
+    "tag": null,
+    "tagCommit": null,
+    "folders": [
+      "lib",
+      "scripts",
+      "tools",
+      "pipeline_defs",
+      "schemas",
+      "remotion-composer/src"
+    ],
+    "license": "AGPL-3.0",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "repo": "heygen-com/hyperframes",
+    "branch": "main",
+    "commit": "3b13ee8c26e23c803dec9952694b0cca7886d187",
+    "tag": "v0.10.45",
+    "tagCommit": "6753b4b86103da676223967f2f6f3c66e74d46e8",
+    "folders": [
+      "packages/producer/src",
+      "packages/engine/src",
+      "packages/cli/src",
+      "packages/core/src",
+      "packages/player/src"
+    ],
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "repo": "remotion-dev/remotion",
+    "branch": "main",
+    "commit": "6334849095ea853a2a3b1ef50c96ec52372b801c",
+    "tag": "v4.0.550",
+    "tagCommit": "cb0fd4d3c3211ac016b6214925e7e93a422cde5e",
+    "folders": [
+      "packages/renderer/src",
+      "packages/cli/src",
+      "packages/core/src",
+      "packages/bundler/src"
+    ],
+    "license": "Remotion custom",
+    "licenseFile": "LICENSE.md"
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "branch": "dev",
+    "commit": "ede1556b8c9f2f5332fa8ccf9be2254db3b54d93",
+    "tag": "r187",
+    "tagCommit": "7e89746a687bb88271253698fa108b1dd59825d0",
+    "folders": [
+      "src",
+      "examples/jsm/loaders"
+    ],
+    "license": "MIT",
+    "licenseFile": "LICENSE"
+  },
+  {
+    "repo": "FFmpeg/FFmpeg",
+    "branch": "master",
+    "commit": "28c10b376faf66b214fffc8c3d0ca6745db58580",
+    "tag": "n9.1",
+    "tagCommit": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+    "folders": [
+      "fftools"
+    ],
+    "license": "LGPL-2.1-or-later baseline, configuration dependent",
+    "licenseFile": "LICENSE.md"
+  }
+]

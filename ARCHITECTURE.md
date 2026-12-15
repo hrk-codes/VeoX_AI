@@ -1,0 +1,102 @@
+# Architecture proposal · VeoX AI
+
+**Status · Stage 01 design for review. No implementation approved.**
+
+The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
+
+[Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
+
+## System architecture
+
+![System diagram showing the editor, API, PostgreSQL, worker, private files and isolated renderer](research/system.png)
+
+[Editable system diagram](research/system.svg)
+
+Read the upper row as the control path. The editor proposes a change. The API checks ownership and approval, then commits a revision and any authorized jobs together. The worker takes a job and stages only its inputs. In the bottom row an isolated process produces a candidate artifact. The worker accepts that artifact only after verification and a final check that the request is still current. The arrows to storage represent private reads and writes.
+
+### Proposed stack
+
+| Boundary | First choice | Why and when |
+|---|---|---|
+| Editor | React, TypeScript, Vite | A simple project screen first. Later add storyboard, change review, timeline and preview. Keep renderer-specific code outside the editor's project state. |
+| API and domain | Node.js 24, TypeScript, Fastify and shared JSON schemas | One application with project, scene, revision and approval modules. Validate client and future model output identically. Verify exact supported releases during Stage 02. |
+| Persistence | PostgreSQL, explicit SQL migrations and a small data access layer | Transactions protect concurrent edits, approvals and job insertion. JSONB can carry a versioned scene specification while ownership and relationships stay relational. |
+| Orchestration | One background worker sharing the application modules, PostgreSQL job table | Local setup needs no second queue service. Reconsider a broker only after measuring backlog, lock contention and required scheduling features. |
+| Storage | Private directory under a configurable development root, opaque asset IDs and hashes in PostgreSQL | Avoid database video blobs. Keep a small interface for later private object storage. Review location and retention before moving data. |
+| Creative intelligence | Future functions proposing structured changes, provider adapters only when needed | Text and user-confirmed voice transcripts feed the same review path. Credentials stay in a trusted process. Stage 02 needs no AI calls. |
+| Rendering | Candidate HyperFrames producer and Chromium in an isolated job, Web Animations and CSS, optional Three.js later | Use trusted templates to control timing and art direction. Prove the 2D path separately in Stage 03. Do not install competing engines by default. |
+| Delivery | Approved FFmpeg and ffprobe executables | Use the producer's encode when appropriate. Assemble or process additional tracks only when needed. Count decoded frames and inspect playback independently. |
+
+This is a modular monolith with one separately started worker. It can share a repository, a release and a database. The rendering sandbox is a short-lived execution boundary. Its isolation serves a specific purpose even on one machine. A Python application server, GPU cluster, independent AI microservices and a distributed cache have no demonstrated need in the foundation.
+
+### Durable records and state
+
+Proposed relationships guide the first schema review. Stage 02 should implement only what its acceptance checks require.
+
+- A **project** has an owner, a current revision and stable scene identities. Each **project revision** records its parent, ordered scene revision IDs, timeline and output profile. A **scene revision** records duration, layers, asset references, locked fields, style and animation. Updating a scene creates a new revision. An undo can reference older content.
+- Keep **approval** separate from a draft. Bind actor, time, scope, revision digest, cost limit and tool choice. Compare the expected project revision on writes. A conflicting edit is returned for reconciliation. A model cannot grant its own approval.
+- **Assets** carry content hash, size, type, origin, usage rights and scope. **Artifacts** record the exact inputs and software that made them. A candidate cannot become the approved export simply by appearing on disk.
+- **Jobs** have a unique request key, revision, stage, attempt, lease expiry, cancellation state, progress and output reference. Keep request deduplication separate from artifact reuse. An intentional request for a fresh variant gets a new seed or generation identifier.
+
+A draft can be revised, approved or rejected. An approved revision can be queued. A job goes from queued to leased to running to verifying, then succeeds, fails or is cancelled. A failed job leaves the previous approved result intact. Successful verification makes a candidate ready for review. The user's release decision is separate.
+
+For the first worker, claim a short lease in a transaction using [PostgreSQL row locks and SKIP LOCKED](https://www.postgresql.org/docs/current/sql-select.html), then commit before doing expensive work. Renew the lease and require its token when publishing a result. Bound retries for transient errors. If an external charge might already have occurred, reconcile its provider request ID before any retry. On deletion, deny further reads, cancel outstanding work and collect only unreferenced private files under the approved retention policy.
+
+## Production data flow
+
+![Production flow showing a reviewed edit and the scene and audio work reused at fixed timing](research/production.png)
+
+[Editable production diagram](research/production.svg)
+
+1. **Capture intent.** Accept text or a corrected transcript. Distinguish a spoken editing command from recorded narration. Identify the project revision and requested scope.
+2. **Propose a change.** Produce a structured patch and storyboard, missing assets, expected cost and impact on timing. Check scene locks, dimensions, ranges and asset access. Show changes before applying consequential work.
+3. **Freeze approved inputs.** Resolve style, script, timing, renderer profile, model versions, seeds, fonts and asset digests. Never execute scripts supplied by a model or arbitrary upload. Approved provider work runs separately from the renderer.
+4. **Find affected outputs.** Compare the input hashes for each scene, audio stem and transition. Retrieve verified reusable results. Queue only the missing work within the approved scope. Unexpected cost or conflict returns to review.
+5. **Render and assemble.** Render scene masters where reusable. Treat cross-scene effects as dependencies. Mix audio against one project clock, assemble the picture and package delivery. Skip redundant encodes.
+6. **Verify and review.** Check probe information, full decode, frame timing, audio where expected, representative frames, cuts and actual playback. Show the candidate, cost and change history. A revision routes back to step 2. Publication requires separate authorization.
+
+### Composition contract for review
+
+The following is a proposed shape, not a database migration or implemented API. The renderer receives a validated snapshot with resolved local inputs and an output profile. It reports progress, cancellation, artifact identity, measured metadata, warnings and timings. A capability mismatch fails visibly so the user can review alternatives.
+
+| Input | Meaning | Example |
+|---|---|---|
+| Schema and identity | Stable project and revision references for traceability | Project P, revision 8, schema 1 |
+| Clock and canvas | Rational fps, integer frame counts, pixels, working color space | 30/1, 300 frames, 1920 × 1080, SDR |
+| Scene | Stable ID, local duration, placement and layer order | B starts at 90 and lasts 120 frames |
+| Layer | Typed text, shape, media or future 3D asset with timed parameters | Headline fades in over local frames 0–11 |
+| Assets and audio | Authorized content digests, local mapping, sample offsets and mix decisions | Unchanged narration with a separate music stem |
+| Rendering profile | Template, engine, browser, fonts, quality, seeds, color and encoder settings | Low-resolution preview or final master |
+
+Use half-open intervals. Frame 90 is the first frame of B. Frame 210 belongs to C. At 30 fps, the final sample of a ten-second timeline is frame 299 at 9.9667 seconds and its display interval ends at 10 seconds. Derive time from frame index rather than adding rounded milliseconds. For an illustrative 48 kHz soundtrack, 10 seconds spans 480,000 samples per channel. Compute boundaries from the common clock to avoid accumulated rounding.
+
+### Selective regeneration
+
+Hash canonicalized inputs for each operation, together with ordered upstream artifact digests and relevant tool versions. Scope access and reuse to authorized project or tenant data. Exclude unrelated state such as a new project revision ID from a scene's content hash. Include absolute time only where the visual depends on it. Store the revision-to-artifact association separately. Validate cached bytes and provenance before reuse.
+
+| Edit | Recompute | Keep when unchanged |
+|---|---|---|
+| Change B's title, hard cuts and fixed local timing | B picture, assembly, final checks | A and C, narration, music, models |
+| Add a dissolve from B into C | Transition and required overlap frames, assembly, checks | Scene interiors outside the overlap |
+| Change speech length | Speech, dependent captions, timing, mix, any time-dependent pictures, assembly | Assets independent of speech and placement |
+| Change only final bitrate | Delivery encode and checks from an adequate master | Visual masters and audio mix |
+| Change a shared font or renderer | All dependent visual outputs and their downstream work | Unrelated tracks and original assets |
+
+The diagram assumes no cross-scene effects. Reusing 180 of 300 visual frames does not imply a 60% time saving. Startup, decoding, disk, assembly and verification still cost time. Start with a whole-composition proof, then measure scene-level reuse against a clean full render. A shortcut is valid only if pixels, timing and audio meet the same checks. A clean global render may be cheaper for short clips.
+
+### Quality and efficiency
+
+- Resolve local font files and media before capture. Constrain templates by safe margins, text fit, contrast, typography and motion curves. Use explicit readiness for fonts and Three.js resources. Freeze the clock, random seeds, versions and render settings. Compare repeated frames on the same hardware before claiming determinism.
+- For 3D, control camera, aspect, lighting, shadows, materials, color conversion and shader warm-up. Step animation from scene time. Review complex simulations separately. A browser canvas may be insufficient for a requested style.
+- Use a small preview and separate final profile. Never reuse preview pixels for final output. Start with bounded concurrency and ordered writes. One uncompressed RGBA frame at 1080p is 8,294,400 bytes. Keeping 300 in memory would require about 2.32 GiB before browser and encoder overhead. Stream whole films where safe or spool bounded intermediate files.
+- Prefer a single delivery encode. Reuse compressed segments directly only with verified compatible settings and clean boundaries. When transitions or filters require pixels, use appropriate quality intermediates and make the final encode once. Measure time, CPU, peak process-tree memory, scratch space, output size and quality before adding GPUs or parallel hosts.
+
+### Isolation and rollout gates
+
+Render code and media parsing are untrusted work. Use an ephemeral, non-root sandbox with a read-only runtime, read-only job inputs, isolated writable scratch, limited output, no secrets, no host sockets or home directories, and no unrestricted network. Allow only necessary job-local communication. Restrict system privileges, CPU, memory, disk, process count and wall time. Run validation of untrusted media within equivalent limits. The worker controls artifact promotion by expected path, file type, digest and validation results.
+
+Lock the Chrome sandbox on and fail closed if the environment cannot support it. A container by itself does not establish a tenant boundary. Evaluate a stronger sandbox or VM for hostile multi-tenant workloads. Follow [Puppeteer's sandbox guidance](https://pptr.dev/troubleshooting) and [Docker's isolation caveats](https://docs.docker.com/engine/security/). Stage 03 must demonstrate denied access using harmless fixtures and an isolated test endpoint before accepting executable compositions. No such protection is claimed today.
+
+### Alternatives and remaining uncertainty
+
+Remotion provides a useful frame-driven React model but adds a separate licensing decision. A direct browser capture implementation gives more control while making timing, browser compatibility and retries our responsibility. FFmpeg alone suits conventional cuts and audio but would require extra layout and animation tooling for the requested editing experience. Evaluate alternatives only if HyperFrames fails licensing, isolation, performance or fidelity checks. Bring evidence and obtain approval before changing the selected engine.

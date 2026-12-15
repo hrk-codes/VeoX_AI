@@ -1,0 +1,98 @@
+Stage 01 | Python 3.12.10 | git version 2.56.1.windows.2 | Node v24.22.1
+
+https://github.com/OpenMontageInc/OpenMontage.git  [main snapshot]
+  f8caaff1a75e4ebd231748890d311dd7bed89e41  2026-12-14T13:10:35-08:00
+  LICENSE | AGPL-3.0 | GNU AFFERO GENERAL PUBLIC LICENSE
+  setup.py 0.1.0 | pyyaml>=6.0 pydantic>=2.0 jsonschema>=4.20 python-dotenv>=1.0 Pillow>=10.0 numpy>=1.24 requests>=2.31 certifi>=2026.10.19 google-auth>=2.0 google-genai>=1.0.0 openai>=2.44.0 fastapi>=0.110 uvicorn>=0.29 watchfiles>=0.21 websockets>=14.0 pythainlp>=5.0
+  openmontage-remotion-composer 1.0.0 | Node ^22.23.4 || ^24.22.1 || ^26.12.1
+    dependencies @remotion/captions@^4.0.484 @remotion/cli@^4.0.484 @remotion/google-fonts@^4.0.484 @remotion/media@^4.0.484 @remotion/player@^4.0.484 @remotion/transitions@^4.0.484 d3-geo@^3.1.1 fast-uri@^3.1.5 react@^18.2.0 react-dom@^18.2.0 remotion@^4.0.484 topojson-client@^3.1.0 world-atlas@^2.0.2
+
+https://github.com/heygen-com/hyperframes.git  [main snapshot]
+  3b13ee8c26e23c803dec9952694b0cca7886d187  2026-12-15T05:50:30Z
+  v0.10.45 -> 6753b4b86103da676223967f2f6f3c66e74d46e8
+  LICENSE | Apache-2.0 | Apache License
+  @hyperframes/cli 0.10.45 | Node >=22.19.0
+    dependencies @hono/node-server@^2.1.6 @puppeteer/browsers@^3.2.2 acorn@^8.17.0 adm-zip@^0.6.1 citty@^0.2.1 compare-versions@^6.1.1 css-tree@^3.2.1 debug@^4.4.0 esbuild@^0.28.2 fontkit@^2.0.4 giget@^3.2.0 hono@^4.13.16 ignore@^5.3.2 open@^10.0.0 postcss@^8.5.8 puppeteer-core@^25.10.0 undici@8.13.0 yauzl@^3.4.0
+    optionalDependencies sharp@^0.35.5
+  @hyperframes/core 0.10.45 | Node unspecified
+    dependencies @chenglou/pretext@^0.0.5 @hyperframes/lint@workspace:* @hyperframes/parsers@workspace:* @hyperframes/studio-server@workspace:* acorn@^8.17.0 linkedom@^0.18.12 postcss@^8.5.8 wawoff2@^2.0.1
+    optionalDependencies esbuild@^0.28.2
+  @hyperframes/engine 0.10.45 | Node >=22.19.0
+    dependencies @hono/node-server@^2.1.6 @hyperframes/core@workspace:^ @hyperframes/parsers@workspace:^ @hyperframes/share@workspace:^ hono@^4.13.16 linkedom@^0.18.12 puppeteer@~25.13.0 puppeteer-core@^25.13.0 undici@8.13.0
+  @hyperframes/player 0.10.45 | Node unspecified
+    dependencies @hyperframes/core@workspace:*
+  @hyperframes/producer 0.10.45 | Node >=22.19.0
+    dependencies @hono/node-server@^2.1.6 @hyperframes/core@workspace:* @hyperframes/engine@workspace:* @hyperframes/lint@workspace:* @hyperframes/parsers@workspace:* @hyperframes/share@workspace:* @hyperframes/studio-server@workspace:* hono@^4.13.16 linkedom@^0.18.12 postcss@^8.4.0 puppeteer@~25.13.0 puppeteer-core@^25.13.0
+    peerDependencies @aws-sdk/client-s3@^3.729.0
+
+https://github.com/remotion-dev/remotion.git  [main snapshot]
+  6334849095ea853a2a3b1ef50c96ec52372b801c  2026-12-14T19:16:37+01:00
+  v4.0.550 -> cb0fd4d3c3211ac016b6214925e7e93a422cde5e
+  LICENSE.md | Remotion custom | # Remotion License
+  remotion-monorepo 0.0.0 | Node >=16
+    dependencies p-limit@7.2.0 turbo@2.11.6 tsrs@catalog: typescript@catalog:
+  @remotion/bundler 4.0.550 | Node unspecified
+    dependencies @rspack/core@2.3.0 @rspack/plugin-react-refresh@2.0.2 css-loader@7.1.4 esbuild@0.28.1 react-refresh@0.18.0 remotion@workspace:* @remotion/studio@workspace:* @remotion/studio-shared@workspace:* @remotion/timeline-utils@workspace:* style-loader@4.0.0 webpack@5.105.0
+    peerDependencies react@>=16.8.0 react-dom@>=16.8.0
+  @remotion/cli 4.0.550 | Node unspecified
+    dependencies @babel/parser@7.24.1 @remotion/bundler@workspace:* @remotion/codemods@workspace:* @remotion/licensing@workspace:* @remotion/media-utils@workspace:* @remotion/player@workspace:* @remotion/renderer@workspace:* @remotion/studio-protocol@workspace:* @remotion/studio-shared@workspace:* @remotion/studio-server@workspace:* @remotion/studio@workspace:* dotenv@17.3.1 mediabunny@catalog: prompts@2.4.2 semver@7.5.3 remotion@workspace:*
+    peerDependencies @remotion/whisper-webgpu@workspace:* react@>=16.8.0 react-dom@>=16.8.0
+  remotion 4.0.550 | Node unspecified
+    peerDependencies react@>=16.8.0 react-dom@>=16.8.0
+  @remotion/renderer 4.0.550 | Node unspecified
+    dependencies execa@5.1.1 remotion@workspace:* @remotion/streaming@workspace:* source-map@0.8.0 ws@8.23.0 @remotion/licensing@workspace:*
+    peerDependencies react@>=16.8.0 react-dom@>=16.8.0
+    optionalDependencies @remotion/compositor-darwin-arm64@workspace:* @remotion/compositor-darwin-x64@workspace:* @remotion/compositor-linux-arm64-gnu@workspace:* @remotion/compositor-linux-arm64-musl@workspace:* @remotion/compositor-linux-x64-gnu@workspace:* @remotion/compositor-linux-x64-musl@workspace:* @remotion/compositor-win32-x64-msvc@workspace:*
+
+https://github.com/mrdoob/three.js.git  [dev snapshot]
+  ede1556b8c9f2f5332fa8ccf9be2254db3b54d93  2026-12-15T00:18:04-03:00
+  r187 -> 7e89746a687bb88271253698fa108b1dd59825d0
+  LICENSE | MIT | The MIT License
+  export const REVISION = '188dev';
+  three 0.187.0 | Node unspecified
+
+https://github.com/FFmpeg/FFmpeg.git  [master snapshot]
+  28c10b376faf66b214fffc8c3d0ca6745db58580  2026-12-14T17:36:12-05:00
+  n9.1 -> 74e4393595cf2b5857f0da925c4e0dd74ea306e5
+  LICENSE.md | LGPL-2.1-or-later baseline, configuration dependent | # License
+  RELEASE 9.1.git | optional libraries depend on configure
+
+Registry snapshot (local metadata)
+  @hyperframes/core 0.10.45 | license field absent
+  PASS SHA512 + manifest @hyperframes/core@0.10.45 | 2231939 bytes | root notices ['Apache License']
+  @hyperframes/engine 0.10.45 | license field absent
+  PASS SHA512 + manifest @hyperframes/engine@0.10.45 | 571682 bytes | root notices ['Apache License']
+  @hyperframes/producer 0.10.45 | license field absent
+  PASS SHA512 + manifest @hyperframes/producer@0.10.45 | 773663 bytes | root notices ['Apache License']
+  @remotion/renderer 4.0.550 | license field SEE LICENSE IN LICENSE.md
+  PASS SHA512 + manifest @remotion/renderer@4.0.550 | 572641 bytes | root notices ['# Remotion License']
+  hyperframes 0.10.45 | license field Apache-2.0
+  PASS SHA512 + manifest hyperframes@0.10.45 | 9169601 bytes | root notices []
+  remotion 4.0.550 | license field SEE LICENSE IN LICENSE.md
+  PASS SHA512 + manifest remotion@4.0.550 | 461023 bytes | root notices ['# Remotion License']
+  three 0.187.0 | license field MIT
+  PASS SHA512 + manifest three@0.187.0 | 4795351 bytes | root notices ['The MIT License']
+
+Local binaries
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+ffmpeg is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 3 of the License, or
+(at your option) any later version.
+Build flags --enable-gpl --enable-version3 --enable-libx264
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ A....D aac                  AAC (Advanced Audio Coding)
+  E  mp4             MP4 (MPEG-4 Part 14)
+PyYAML 6.0.5
+jsonschema 4.26.0
+PASS OpenMontage schema + order research > proposal > script > scene_plan > assets > edit > compose > publish
+PASS OpenMontage rejected proposal completed | GATE VIOLATION
+PASS OpenMontage rejected proposal awaiting_human | PREREQUISITE VIOLATION
+Running source-only Node checks
+PASS HyperFrames [3,7)s -> [90,210), 120 frames. End clamp and empty range checked.
+PASS Range allowed on sdr_disk, hdr_layered. Rejected on sdr_streaming, sdr_segmented.
+OBSERVED Three r188dev: item pending, counters undefined, HyperFrames readiness promise null.
+OBSERVED Three r187: item pending, counters undefined, HyperFrames readiness promise null.
+PASS source reference bounds {'OpenMontageInc/OpenMontage': 23, 'heygen-com/hyperframes': 33, 'remotion-dev/remotion': 20, 'mrdoob/three.js': 16, 'FFmpeg/FFmpeg': 17}
+PASS requested Stage 01 checks. No browser render or application was run.

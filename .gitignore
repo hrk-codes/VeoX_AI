@@ -1,0 +1,6 @@
+# Keep upstream repositories, the isolated probe environment and scratch files local.
+/.research/
+__pycache__/
+*.pyc
+.env
+.env.local

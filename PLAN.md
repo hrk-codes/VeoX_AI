@@ -1,0 +1,40 @@
+# Stage plan
+
+The supplied prompts define three stages. The owner authorizes one stage at a time. Review the [engineering rules](AGENTS.md) before starting. Each stage ends with evidence, a teaching walkthrough, documentation updates and an explicit stop.
+
+| Stage | State | What the owner should be able to verify |
+|---|---|---|
+| 01 · Research and reverse engineering | Delivered, awaiting review | Inspect five checked-out source trees, reproduce targeted checks and explain both diagrams |
+| 02 · Engineering foundation | Not authorized | Run the local project interface, exercise persistence and deletion, verify database and worker health |
+| 03 · Rendering engine validation | Not authorized | Play the ten-second output and repeat the automated inspection and isolation tests |
+
+## Stage 01 · Review package
+
+1. Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), the [architecture](ARCHITECTURE.md) and [decision record](DECISIONS.md).
+2. Walk the [actual execution paths](UPSTREAM_SOURCES.md). Compare branches, release tags, npm archives and local binaries. Separate source analysis from executed checks.
+3. Follow [research/CHECKS.md](research/CHECKS.md) to reproduce approval failures, frame-range behavior and the Three.js loading finding.
+4. Decide whether to approve the proposed foundation. Research completion does not start implementation.
+
+## Stage 02 · Engineering foundation, conditional on approval
+
+**Inputs.** Re-read the standing instructions, current context, approved research, decisions, product requirements and architecture. Inspect local tool availability again. Resolve any amendment to D01–D03 before choosing dependencies.
+
+**Work sequence.** Establish the approved frontend, API and worker boundaries. Introduce configuration validation, private asset storage, logs with request and job IDs and clear error handling. Add database migrations, project and scene persistence, a durable job path and tests. Keep creative and rendering boundaries small. Defer rendering packages until an approved task uses them. Supply `.env.example`, `README.md`, `SECURITY.md` and local infrastructure configuration.
+
+**Demonstration.** Start from the documented setup. Apply migrations. Open the actual URL, create a project with a scene, inspect the saved record, restart and retrieve it. Run a harmless background job and check health. Delete the disposable project and show it cannot be retrieved. Test invalid input, ownership isolation, a worker retry, and storage failure. Use test data for destructive checks.
+
+**Evidence and stop.** Provide exact tested startup and shutdown commands, URL, terminal results, a screen capture, tests, source-to-database walkthrough and any missing prerequisites. Reconcile documentation and request review. No video rendering or creative AI.
+
+## Stage 03 · Rendering validation, separately authorized
+
+**Inputs.** Re-read approved results. Confirm the engine, exact packages, transitive licenses, Chrome build, codec configuration and isolation strategy. Prioritize HyperFrames if those checks support it.
+
+**Work sequence.** Use an engine-independent structured composition and one approved adapter. Use restricted local resources and trusted templates. Demonstrate isolation from secrets, unrelated files and outbound network access with controlled fixtures. Fail closed if the isolation requirement cannot be met. Render animated typography, moving objects, background transitions and multiple timed scenes.
+
+**Acceptance.** Deliver one playable 1920 × 1080, 30 fps, 10-second MP4. Verify 300 decoded frames, dimensions, timestamps, frame rate and duration. Run a full decode. Inspect the beginning, end, transitions and motion during playback. Repeat the test, compare representative frames and document discrepancies. Record progress, elapsed time, CPU, peak memory, disk usage, codec, browser, capture route and limitations. Separate measured values from estimates.
+
+**Evidence and stop.** Attach the actual video, test, logs, source walkthrough, diagrams and repeat commands. Document failures and unresolved risks. Stop for review. No paid generation or premature AI work.
+
+## Standing teaching format
+
+For each delivered stage, explain the goal in plain language, map inputs to outputs, trace the relevant source symbols, show commands and observations side by side, include a safe negative test and list decisions the user still controls.

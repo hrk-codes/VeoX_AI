@@ -1,0 +1,33 @@
+# Product requirements · VeoX AI
+
+**Intent supplied by the user.** Build a human-controlled AI video-production service for professional 2D and 3D output, directed through text and voice. Automation should reduce repetitive work and leave the user in control of creative decisions. Preserve quality while avoiding unnecessary computation.
+
+## Proposed product behavior
+
+The following are proposed acceptance tests for the eventual product. The [stage plan](PLAN.md) controls when each becomes implementation work.
+
+| User need | Observable acceptance check |
+|---|---|
+| Direct by text or voice | The user can inspect and correct a transcript before applying a change. The resulting instruction names the affected scene and preserves the original. Ambiguity prompts clarification before an edit. |
+| Understand the plan | A storyboard shows scene order, duration, script, assets, proposed motion, cost estimate and missing inputs. The user can accept, revise or reject a proposal. |
+| Retain control | Approvals identify an actor, revision, scope and spending limit. A stale approval cannot unlock new work. Locked content remains unchanged until explicitly unlocked. Cancellation prevents a stale export becoming current. |
+| Revise selectively | With fixed timing, a title-only edit regenerates that scene and dependent products. Unchanged narration, unaffected scene artifacts and approved inputs retain their hashes. A timing edit also updates affected captions, transitions and audio. |
+| Produce coherent 2D and 3D | Preview and final share the same timeline. Review typography, safe margins, motion, lighting, camera, texture readiness, transitions and sound sync at actual size. A missing asset produces an actionable error. |
+| Recover after interruption | A restart preserves the project, revisions and completed work. A duplicate request cannot silently double-charge the user. Failed or cancelled outputs never replace the last approved version. |
+| Protect assets | Every read, job and cache lookup respects project ownership. Record origin, rights, permitted use and consent for media. A project cannot fetch another project's private files. |
+| Trust export | Show a playable candidate plus validation results. Completion requires a successful decode, expected dimensions, correct timing, review of the content and an explicit release decision. No automatic external publishing. |
+
+## Concrete scenario for design review
+
+In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–209 and C covers 210–299 at 30 fps. A and C are locked. The editor asks for a different title in B. Show the diff, reuse narration, rebuild B, then assemble and validate the entire result. If the new title changes spoken words, estimate the impact before regenerating speech or retiming other scenes. Reject any attempt to silently change locked material.
+
+## Delivery scope
+
+- **Stage 01** requires five real source investigations, verifiable versions, dependency and license findings, diagrams, documentation and explicit review. These are research deliverables.
+- **Stage 02**, if approved, proves persistent project creation, retrieval and deletion, a local project interface, migrations, job execution, storage and automated tests. The user can restart and verify the stored project before deleting it.
+- **Stage 03**, separately approved, proves a playable 10-second, 1920 × 1080, 30 fps MP4 with 300 decoded frames, animated typography, moving objects, timed scenes and background transitions. Record elapsed time, resource use, encoding results, isolation checks and playback review.
+- Creative AI integration, production hosting, billing, voice providers, public sharing and 3D production are outside the three supplied implementation milestones unless the user changes scope.
+
+## Open product decisions
+
+Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. There is currently no measured cost, throughput, quality score or committed service level.
