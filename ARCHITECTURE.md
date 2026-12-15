@@ -1,10 +1,16 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 02 foundation delivered. Production and rendering design remains proposed.**
+**Status · Stages 01–03 cover research, the local workspace and the separate rendering proof.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
+
+## Current stack and stage flow
+
+![Stages 01–03 from upstream source research through project persistence and the separate video rendering CLI](docs/architecture-through-stage-03.png)
+
+The proof consumes bounded composition JSON. HyperFrames Core supplies timeline seeking inside sandboxed Chrome controlled by Playwright. An explicit capture loop pipes the painted frames to FFmpeg. ffprobe and Chrome verify the resulting MP4. The Stage 02 worker still produces project manifests. It can keep the same frame-based scene model while the rendering command runs separately. [Stage 03 video, stack and tests](docs/STAGE_03.md)
 
 ## Implemented foundation
 

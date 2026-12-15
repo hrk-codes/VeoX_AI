@@ -1,8 +1,8 @@
 # Decision record
 
-**15 December 2026 · Foundation authorized**
+**15 December 2026 · Research, foundation and rendering proof**
 
-On 15 December 2026 the user authorized “start stage 2 build with same simple flowchart and description”. Stage 02 uses the proposed foundation in D01–D03. D04 and D05 remain candidates for later stages. This authorization covers local development.
+On 15 December 2026 the user authorized “start stage 2 build with same simple flowchart and description”, then “start stage 3. after build this. give the whole flowchart till now ith appropriate tech stack”. This authorization covers local development and the rendering proof.
 
 ## D01 · Adopted in Stage 02 — application structure
 
@@ -22,15 +22,13 @@ Own a small, versioned structured scene model with integer frames, a rational pr
 
 **Approval covers** the persistent model and module boundaries. A full editor, production cache and multiple rendering adapters are deferred.
 
-## D04 · Candidate only for Stage 03 — 2D renderer
+## D04 · Adopted for the Stage 03 proof — HyperFrames Core
 
-Evaluate `@hyperframes/producer@0.10.45` first, with original local templates, native Web Animations and a restricted Chrome job. Recheck the version and transitive packages before integration. Prove 300 frames, visual quality, repeatability, performance and isolation. A range test exposed capture-route limitations. Whole-scene reuse is a better first design assumption until benchmarks exist.
+Use the `@hyperframes/core@0.10.45` browser runtime for frame seeking and Playwright for explicit Chrome isolation and capture. The full Producer render path manages its own browser and page server, without the offline fulfillment and request denial controls needed for this proof. Core keeps HyperFrames' timeline behavior and allows the adapter to own those controls. The TypeScript composition contract keeps browser and encoder choices behind one interface. A JSON fixture launches the proof without changing the Stage 02 worker.
 
-If unsuitable, bring measurements and review a direct Chromium adapter or a commercially cleared Remotion path. No silent fallback. Stage 02 approval does not authorize Stage 03 or a commercial license.
+## D05 · Local encoding verified, distribution and 3D pending
 
-## D05 · Pending separate review — delivery, 3D and rights
-
-- Evaluate approved FFmpeg and ffprobe binaries for media processing and independent validation. The host's GPL-enabled binary is a local finding. Distribution and codec rights remain unresolved.
+- Use the installed FFmpeg and ffprobe 9.1 with libx264 for the local proof. The binary is GPL-enabled. Product distribution and codec rights remain unresolved.
 - Consider pinned Three.js with explicit readiness for later 3D work. The real adapter missed a pending loader item in the focused probe. Require an in-browser readiness test before relying on it.
 - Keep OpenMontage and Remotion as references. Do not incorporate AGPL source or assume free Remotion eligibility. Review fonts, stock assets, templates, GSAP, browser distribution and model rights per use.
 
@@ -42,4 +40,4 @@ See [source and licensing evidence](UPSTREAM_SOURCES.md). This is engineering ri
 - A signed browser cookie gives the local prototype a persistent owner ID. User accounts and recovery need a later product decision.
 - A JSON manifest job exercises persistence, leases and storage without bringing media rendering into the foundation. The local default timeline is 30 fps, 1920 × 1080, with an opening scene of 90 frames. The project form supports custom frame counts.
 
-Review [Stage 02 results](docs/STAGE_02.md) before choosing whether to authorize Stage 03.
+Review the [Stage 03 results](docs/STAGE_03.md) before authorizing another implementation stage.

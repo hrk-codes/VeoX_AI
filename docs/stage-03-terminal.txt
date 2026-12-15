@@ -1,0 +1,21 @@
+
+> veox-ai@0.2.0 render:repeat
+> node scripts/render-proof.ts repeat
+
+Captured 1/300 frames
+Captured 60/300 frames
+Captured 120/300 frames
+Captured 180/300 frames
+Captured 240/300 frames
+Captured 300/300 frames
+Captured 1/300 frames
+Captured 60/300 frames
+Captured 120/300 frames
+Captured 180/300 frames
+Captured 240/300 frames
+Captured 300/300 frames
+Repeat decode: 300/300 identical frame hashes
+Lossless capture hashes match: true
+Verified 1920×1080, 30 fps, 300 decoded frames, 10 seconds, h264
+Full FFmpeg decode and Chrome playback passed.
+Video: D:\VeoX AI\.local\stage-03\veox-stage-03.mp4

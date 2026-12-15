@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 300,
+  "transitionFrames": 15,
+  "scenes": [
+    {"startFrame": 0, "endFrame": 102, "style": "orbit", "label": "01 / TIMELINE", "title": "THE SHAPE\nOF TIME", "caption": "Turn a timeline into motion."},
+    {"startFrame": 102, "endFrame": 201, "style": "spectrum", "label": "02 / COMPOSITION", "title": "BUILD THE\nMOTION", "caption": "Give each scene its own rhythm."},
+    {"startFrame": 201, "endFrame": 300, "style": "signal", "label": "03 / DELIVERY", "title": "EVERY FRAME\nCOUNTS", "caption": "One composition. Three hundred frames."}
+  ]
+}

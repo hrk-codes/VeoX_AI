@@ -12,5 +12,5 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["shared", "server", "web", "scripts", "tests", "vite.config.ts"]
+  "include": ["shared", "server", "web", "rendering", "scripts", "tests", "vite.config.ts"]
 }

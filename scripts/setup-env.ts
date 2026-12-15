@@ -1,11 +1,19 @@
 import {randomBytes} from 'node:crypto';
-import {readFileSync, writeFileSync} from 'node:fs';
+import {writeFileSync} from 'node:fs';
 
-const sample = readFileSync(new URL('../.env.example', import.meta.url), 'utf8');
 const password = randomBytes(24).toString('hex');
 const secret = randomBytes(32).toString('hex');
-const config = sample.replaceAll('veox:CHANGE_ME', 'veox:' + password)
-  .replace('SESSION_SECRET=CHANGE_ME', 'SESSION_SECRET=' + secret);
+const config = [
+  '# Local VeoX AI development. Stages 01–03 require no provider API keys.',
+  'DATABASE_URL=postgresql://veox:' + password + '@127.0.0.1:55432/veox_dev',
+  'TEST_DATABASE_URL=postgresql://veox:' + password + '@127.0.0.1:55432/veox_test',
+  'SESSION_SECRET=' + secret,
+  'ASSET_ROOT=.local/assets',
+  'API_PORT=3000',
+  'WEB_PORT=5173',
+  'LOG_LEVEL=info',
+  '',
+].join('\n');
 
 try {
   writeFileSync(new URL('../.env', import.meta.url), config, {flag: 'wx', mode: 0o600});

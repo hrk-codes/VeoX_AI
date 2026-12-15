@@ -57,7 +57,7 @@ if (!(Test-Path -LiteralPath $veoxCtl)) {
         Write-Output "Downloading PostgreSQL $veoxVersion from EDB for this workspace."
         $ProgressPreference = 'SilentlyContinue'
         $veoxPartial = "$veoxArchive.part"
-        Invoke-WebRequest -Uri $veoxUrl -OutFile $veoxPartial -TimeoutSec 240
+        Invoke-WebRequest -UseBasicParsing -Uri $veoxUrl -OutFile $veoxPartial -TimeoutSec 240
         if ((Get-FileHash -LiteralPath $veoxPartial -Algorithm SHA256).Hash -ne $veoxChecksum) {
             throw 'Downloaded PostgreSQL archive failed its checksum.'
         }

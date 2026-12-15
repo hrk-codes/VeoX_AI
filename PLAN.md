@@ -5,8 +5,8 @@ The supplied prompts define three stages. The owner authorizes one stage at a ti
 | Stage | State | What the owner should be able to verify |
 |---|---|---|
 | 01 · Research and reverse engineering | Complete | Inspect five checked-out source trees, reproduce targeted checks and explain both diagrams |
-| 02 · Engineering foundation | Delivered, awaiting review | Run the local project interface, exercise persistence and deletion, verify database and worker health |
-| 03 · Rendering engine validation | Not authorized | Play the ten-second output and repeat the automated inspection and isolation tests |
+| 02 · Engineering foundation | Complete | Run the local project interface, exercise persistence and deletion, verify database and worker health |
+| 03 · Rendering engine validation | Delivered for review | Play the ten-second output and repeat the automated inspection and isolation tests |
 
 ## Stage 01 · Review package
 
@@ -21,13 +21,15 @@ The owner authorized this stage on 15 December 2026. The [walkthrough](docs/STAG
 
 **Inputs.** Re-read the standing instructions, current context, approved research, decisions, product requirements and architecture. Inspect local tool availability again. Resolve any amendment to D01–D03 before choosing dependencies.
 
-**Work sequence.** Establish the approved frontend, API and worker boundaries. Introduce configuration validation, private asset storage, logs with request and job IDs and clear error handling. Add database migrations, project and scene persistence, a durable job path and tests. Keep creative and rendering boundaries small. Defer rendering packages until an approved task uses them. Supply `.env.example`, `README.md`, `SECURITY.md` and local infrastructure configuration.
+**Work sequence.** Establish the approved frontend, API and worker boundaries. Introduce configuration validation, private asset storage, logs with request and job IDs and clear error handling. Add database migrations, project and scene persistence, a durable job path and tests. Keep creative and rendering boundaries small. The setup command creates the ignored local `.env`. See `README.md`, `SECURITY.md` and local infrastructure configuration.
 
 **Demonstration.** Start from the documented setup. Apply migrations. Open the actual URL, create a project with a scene, inspect the saved record, restart and retrieve it. Run a harmless background job and check health. Delete the disposable project and show it cannot be retrieved. Test invalid input, ownership isolation, a worker retry, and storage failure. Use test data for destructive checks.
 
 **Evidence and stop.** Provide exact tested startup and shutdown commands, URL, terminal results, a screen capture, tests, source-to-database walkthrough and any missing prerequisites. Reconcile documentation and request review. No video rendering or creative AI.
 
-## Stage 03 · Rendering validation, separately authorized
+## Stage 03 · Rendering validation
+
+The owner authorized this stage on 15 December 2026. See the [rendered video, complete stack and source walkthrough](docs/STAGE_03.md).
 
 **Inputs.** Re-read approved results. Confirm the engine, exact packages, transitive licenses, Chrome build, codec configuration and isolation strategy. Prioritize HyperFrames if those checks support it.
 

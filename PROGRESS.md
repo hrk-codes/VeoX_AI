@@ -1,6 +1,21 @@
 # Progress · 15 December 2026
 
-**Stage 02 delivered for review. Stage 03 awaits separate authorization.**
+**Stage 03 delivered for review.**
+
+## Stage 03 · Rendering validation
+
+A separate TypeScript CLI creates the [motion graphics MP4](docs/stage-03-demo.mp4) from a structured three-scene fixture. HyperFrames Core drives frame time in offline Chrome. Playwright captures each pose and FFmpeg encodes H.264. ffprobe verifies the stream and Chrome verifies playback. The local project workspace continues to handle project and manifest jobs through its existing database worker.
+
+| Check | Result |
+|---|---|
+| Format | 10 seconds, 1920 × 1080, 30 fps, 300 decoded frames, H.264 in MP4 |
+| Browser isolation | Opaque frame, private files and browser state denied, loopback canary untouched, outbound fetch denied |
+| Playback | Full FFmpeg decode, Chrome seek and end-of-playback, and inspection of both scene transitions |
+| Repeatability and performance | 300/300 identical decoded frames, matching lossless capture hashes and render times of 39.35 s and 39.13 s. [Recorded measurements](docs/stage-03-verification.json) |
+| Regressions | 4 rendering contract tests, 10 PostgreSQL integration tests, 1 workspace browser test and web type checks passed |
+| Environment setup | Removed the example file at the user's request. Fresh setup creates one ignored `.env` and an existing workspace file retained its original hash. The tested rendering flow requires zero API keys. |
+
+[Whole stack and source walkthrough](docs/STAGE_03.md) · [Terminal capture](docs/stage-03-terminal.txt)
 
 ## Stage 02 · Engineering foundation
 
@@ -38,4 +53,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Review the Stage 02 workspace before authorizing [Stage 03 rendering validation](PLAN.md). The rendering engine, encoder build and isolation experiment still require their own review.
+Review the Stage 03 video and the complete architecture before authorizing further implementation.

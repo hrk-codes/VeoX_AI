@@ -16,6 +16,6 @@ The worker writes a manifest under an opaque project and asset ID. Downloads pas
 
 ## Render isolation
 
-Stage 02 processes project metadata and uses a trusted JSON manifest operation. Stage 03 must independently validate isolation before processing executable compositions. The current browser identity and file checks do not serve as a rendering sandbox.
+The rendering CLI uses an offline Chrome context, a fresh sandboxed frame, a Content Security Policy that authorizes known script hashes, and an explicit browser environment without app credentials. It rejects composition input outside the structured schema and checks that its isolated scripts cannot access a host file, reach the local network canary or issue outbound fetches. Those checks cover the local proof. A deployment that accepts executable or hostile uploads needs an independent OS or VM isolation review. [Stage 03 isolation](docs/STAGE_03.md)
 
 If you find a security issue, share a private report with the project owner. Include the relevant path and observed behavior. Exclude credentials, browser cookies and real project data.

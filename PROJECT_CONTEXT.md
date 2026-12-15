@@ -1,15 +1,16 @@
 # VeoX AI · Start here
 
-**Stage 02 delivered for review · 15 December 2026**
+**Stages 01–03 · 15 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
 ## What is here today
 
-The repository now has a local project workspace, Fastify API, PostgreSQL schema, background worker and private storage for generated JSON manifests. The original research, diagrams, sparse upstream checkouts and research-only virtual environment are available for reference. The foundation demonstrates creating, retrieving and deleting an opening scene and its project.
+The repository has a local project workspace, Fastify API, PostgreSQL schema, background worker and private storage for generated JSON manifests. The separate Stage 03 CLI renders a structured three-scene JSON fixture to MP4. The source checkouts and research-only virtual environment remain available for reference.
 
 | If you want to… | Open |
 |---|---|
+| Play and verify the rendered video or see the complete stack | [Stage 03 walkthrough](docs/STAGE_03.md) |
 | Start and check the local application | [Startup](README.md) and [Stage 02 walkthrough](docs/STAGE_02.md) |
 | See who controls rendering and what an edit changes | [Architecture and both diagrams](ARCHITECTURE.md) |
 | Learn what each upstream tool actually does | [Execution paths, permanent source links and license review](UPSTREAM_SOURCES.md) |
@@ -23,7 +24,7 @@ The repository now has a local project workspace, Fastify API, PostgreSQL schema
 
 A **project** is the ongoing production. A **revision** is an immutable snapshot of its edit. A **scene** is a timed unit with a stable identity. An **asset** is an input such as audio or a model. An **artifact** is a generated result such as scene frames. A **job** is an attempt to produce or check a result. The **renderer** converts planned content into pixels. The **encoder** compresses them. A **muxer** packages streams such as audio and video together.
 
-The foundation uses TypeScript for the editor, API and worker, PostgreSQL for durable project state and jobs, and private local storage. HyperFrames is the first candidate for the separately authorized rendering experiment. Three.js is a later 3D option. The Python environment runs only the research checks.
+The foundation uses TypeScript for the editor, API and worker, PostgreSQL for durable state, and private local storage. Stage 03 uses HyperFrames Core, Playwright, Chrome, FFmpeg and ffprobe. Three.js remains a 3D candidate. The Python environment runs the research checks.
 
 ## Assumptions to verify
 

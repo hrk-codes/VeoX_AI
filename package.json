@@ -3,7 +3,9 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24 <25"},
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "setup:env": "node scripts/setup-env.ts",
     "db:migrate": "node server/db/migrate.ts",
@@ -14,7 +16,10 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "test": "node --test --test-concurrency=1 tests/foundation.test.ts",
-    "test:browser": "node --test tests/browser.test.ts"
+    "test:browser": "node --test tests/browser.test.ts",
+    "render:proof": "node scripts/render-proof.ts once",
+    "test:render": "node --test tests/rendering.test.ts",
+    "render:repeat": "node scripts/render-proof.ts repeat"
   },
   "dependencies": {
     "fastify": "5.12.9",
@@ -23,6 +28,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@hyperframes/core": "0.10.45",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.4",

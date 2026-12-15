@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="927" viewBox="0 0 1280 927" role="img" aria-labelledby="title desc">
+<title id="title">VeoX AI · Architecture through Stage 03</title>
+<desc id="desc">Stage 01 compares the five upstreams and proposes the design. Stage 02 stores a project and opening scene with Fastify, PostgreSQL and a Node worker. Stage 03 runs independently from a JSON fixture through HyperFrames in sandboxed Chrome, FFmpeg and validation. Both flows share the same frame-based composition concepts.</desc>
+<defs><marker id="arrow" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#557786"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="927" rx="0" fill="#F4F8FA" stroke="none" stroke-width="1.4"/>
+<rect x="0" y="0" width="1280" height="126" rx="0" fill="#102D42" stroke="none" stroke-width="1.4"/>
+<text x="53" y="44" fill="#A2E9DB" font-size="15" font-weight="700" letter-spacing="2.3">VEOX AI   /   CURRENT ARCHITECTURE</text>
+<text x="50" y="93" fill="#FFFFFF" font-size="42" font-weight="700" letter-spacing="0">From source research to verified video</text>
+<rect x="44" y="155" width="1192" height="190" rx="15" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="70" y="191" fill="#007166" font-size="15" font-weight="750" letter-spacing="1.2">STAGE 01</text>
+<text x="195" y="192" fill="#102D42" font-size="26" font-weight="650" letter-spacing="0">Research and design</text>
+<rect x="70" y="212" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="85" y="236" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">SOURCE</text>
+<text x="85" y="264" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Five codebases</text>
+<text x="85" y="290" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">OpenMontage, HyperFrames</text>
+<text x="85" y="311" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Remotion, Three.js, FFmpeg</text>
+<rect x="365" y="212" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="380" y="236" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">INSPECT</text>
+<text x="380" y="264" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Pin and trace</text>
+<text x="380" y="290" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Git commits and npm archives</text>
+<text x="380" y="311" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">License and dependency review</text>
+<rect x="660" y="212" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="675" y="236" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">VERIFY</text>
+<text x="675" y="264" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Check source behavior</text>
+<text x="675" y="290" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Python + Node.js probes</text>
+<text x="675" y="311" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Approvals, frame ranges, loading</text>
+<rect x="955" y="212" width="255" height="112" rx="10" fill="#E2F4EF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="970" y="236" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">DECIDE</text>
+<text x="970" y="264" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Document the plan</text>
+<text x="970" y="290" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Structured scenes and jobs</text>
+<text x="970" y="311" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Human review between stages</text>
+<path d="M333 268L357 268" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M628 268L652 268" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M923 268L947 268" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<rect x="44" y="383" width="1192" height="190" rx="15" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="70" y="419" fill="#007166" font-size="15" font-weight="750" letter-spacing="1.2">STAGE 02</text>
+<text x="195" y="420" fill="#102D42" font-size="26" font-weight="650" letter-spacing="0">Local project workspace</text>
+<rect x="70" y="440" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="85" y="464" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">EDITOR</text>
+<text x="85" y="492" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">React + Vite</text>
+<text x="85" y="518" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Create, open and delete</text>
+<text x="85" y="539" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Download a JSON manifest</text>
+<rect x="365" y="440" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="380" y="464" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">API</text>
+<text x="380" y="492" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Node.js + Fastify</text>
+<text x="380" y="518" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Validate input and ownership</text>
+<text x="380" y="539" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Signed local browser identity</text>
+<rect x="660" y="440" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="675" y="464" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">STATE</text>
+<text x="675" y="492" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">PostgreSQL 17</text>
+<text x="675" y="518" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Projects, revisions and scenes</text>
+<text x="675" y="539" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Durable jobs and leases</text>
+<rect x="955" y="440" width="255" height="112" rx="10" fill="#E2F4EF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="970" y="464" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">WORKER</text>
+<text x="970" y="492" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Node.js + private disk</text>
+<text x="970" y="518" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Generate and check JSON</text>
+<text x="970" y="539" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Clean up deleted projects</text>
+<path d="M333 496L357 496" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M628 496L652 496" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M923 496L947 496" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<rect x="44" y="611" width="1192" height="190" rx="15" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="70" y="647" fill="#007166" font-size="15" font-weight="750" letter-spacing="1.2">STAGE 03</text>
+<text x="195" y="648" fill="#102D42" font-size="26" font-weight="650" letter-spacing="0">Rendering proof · separate CLI</text>
+<rect x="70" y="668" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="85" y="692" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">INPUT</text>
+<text x="85" y="720" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">Composition JSON</text>
+<text x="85" y="746" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Integer frames and scene text</text>
+<text x="85" y="767" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Three scenes, 300 frames</text>
+<rect x="365" y="668" width="255" height="112" rx="10" fill="#E8F0FB" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="380" y="692" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">CAPTURE</text>
+<text x="380" y="720" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">HyperFrames + Chrome</text>
+<text x="380" y="746" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Playwright and Canvas 2D</text>
+<text x="380" y="767" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Offline frame capture</text>
+<rect x="660" y="668" width="255" height="112" rx="10" fill="#FFFFFF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="675" y="692" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">ENCODE</text>
+<text x="675" y="720" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">FFmpeg</text>
+<text x="675" y="746" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Pipe images into libx264</text>
+<text x="675" y="767" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">H.264 MP4 at 30 fps</text>
+<rect x="955" y="668" width="255" height="112" rx="10" fill="#E2F4EF" stroke="#BDD0D7" stroke-width="1.4"/>
+<text x="970" y="692" fill="#007166" font-size="13" font-weight="700" letter-spacing="1.1">VERIFY</text>
+<text x="970" y="720" fill="#102D42" font-size="20" font-weight="700" letter-spacing="0">ffprobe + Chrome</text>
+<text x="970" y="746" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Full decode and replay</text>
+<text x="970" y="767" fill="#426171" font-size="15" font-weight="400" letter-spacing="0">Validate repeat frame hashes</text>
+<path d="M333 724L357 724" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M628 724L652 724" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M923 724L947 724" fill="none" stroke="#557786" stroke-width="2.6"  marker-end="url(#arrow)"/>
+<path d="M640 347L640 375" fill="none" stroke="#557786" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M640 575L640 603" fill="none" stroke="#557786" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="44" y="829" width="1192" height="61" rx="11" fill="#102D42" stroke="none" stroke-width="1.4"/>
+<text x="68" y="866" fill="#FFFFFF" font-size="19" font-weight="650" letter-spacing="0">Shared model · frame-based scenes</text>
+<text x="562" y="866" fill="#D6E9EE" font-size="18" font-weight="500" letter-spacing="0">The workspace and render CLI run separately at this stage.</text>
+</g></svg>

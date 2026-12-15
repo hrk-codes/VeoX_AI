@@ -1,0 +1,183 @@
+{
+  "started": "2026-12-15T07:30:56.577Z",
+  "node": "v24.22.1",
+  "runtime": "@hyperframes/core@0.10.45",
+  "inspection": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "decodedFrames": 300,
+    "durationSeconds": 10,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 9.966667,
+    "bytes": 2797975
+  },
+  "playback": {
+    "duration": 10,
+    "width": 1920,
+    "height": 1080,
+    "captured": [
+      {
+        "time": 0.12,
+        "luma": 37.612011316871474
+      },
+      {
+        "time": 0.8,
+        "luma": 41.31687242798233
+      },
+      {
+        "time": 3.67,
+        "luma": 40.84548611111003
+      },
+      {
+        "time": 4.8,
+        "luma": 51.546875000000696
+      },
+      {
+        "time": 6.97,
+        "luma": 44.952996399177025
+      },
+      {
+        "time": 8.199999,
+        "luma": 50.96547067901228
+      },
+      {
+        "time": 9.8,
+        "luma": 51.706597222222264
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  },
+  "distinctFrames": 300,
+  "render": {
+    "capturedFrames": 300,
+    "browser": "Chrome/158.0.8127.109",
+    "elapsedMs": 39345.9738,
+    "captureMs": 33693.73080000001,
+    "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "encodeStats": [
+      "frame=  257 fps=7.4 q=24.0 size=    2304KiB time=00:00:08.50 bitrate=2220.6kbits/s speed=0.244x elapsed=0:00:34.77    ",
+      "frame=  284 fps=8.0 q=24.0 size=    2560KiB time=00:00:09.40 bitrate=2231.1kbits/s speed=0.266x elapsed=0:00:35.28    ",
+      "frame=  300 fps=8.5 q=-1.0 Lsize=    2732KiB time=00:00:09.93 bitrate=2253.4kbits/s speed=0.28x elapsed=0:00:35.48    ",
+      "bench: utime=13.781s stime=0.156s rtime=35.487s",
+      "bench: maxrss=489072KiB",
+      "[libx264 @ 000002a6d5188340] kb/s:2234.24"
+    ],
+    "resources": [
+      {
+        "frame": 0,
+        "nodeRssMiB": 138.44140625,
+        "browserCpuSeconds": 2.275512,
+        "browserWorkingSetMiB": 490.140625
+      },
+      {
+        "frame": 59,
+        "nodeRssMiB": 234.51953125,
+        "browserCpuSeconds": 9.351562000000001,
+        "browserWorkingSetMiB": 517.6953125
+      },
+      {
+        "frame": 119,
+        "nodeRssMiB": 323.60546875,
+        "browserCpuSeconds": 16.510718999999998,
+        "browserWorkingSetMiB": 526.890625
+      },
+      {
+        "frame": 179,
+        "nodeRssMiB": 423.55078125,
+        "browserCpuSeconds": 23.067751,
+        "browserWorkingSetMiB": 530.40234375
+      },
+      {
+        "frame": 239,
+        "nodeRssMiB": 465.47265625,
+        "browserCpuSeconds": 30.230831,
+        "browserWorkingSetMiB": 530.375
+      },
+      {
+        "frame": 299,
+        "nodeRssMiB": 551.28125,
+        "browserCpuSeconds": 37.256959,
+        "browserWorkingSetMiB": 533.3671875
+      }
+    ],
+    "outputBytes": 2797975,
+    "captureSha256": "def71effab308fb1c3f9c77e55a091d5e4f216d2589b6713b64079df2633a21a",
+    "isolationChecks": [
+      "opaque browser origin",
+      "parent DOM denied",
+      "cookies and storage denied",
+      "no Node or OS environment API",
+      "host file denied",
+      "loopback and outbound fetch denied"
+    ]
+  },
+  "repeat": {
+    "equalFrames": 300,
+    "comparedFrames": 300,
+    "capturedFrames": 300,
+    "browser": "Chrome/158.0.8127.109",
+    "elapsedMs": 39130.8186,
+    "captureMs": 33270.79839999995,
+    "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "encodeStats": [
+      "frame=  257 fps=7.5 q=24.0 size=    2304KiB time=00:00:08.50 bitrate=2220.6kbits/s speed=0.249x elapsed=0:00:34.13    ",
+      "frame=  272 fps=7.9 q=24.0 size=    2304KiB time=00:00:09.00 bitrate=2097.2kbits/s speed=0.26x elapsed=0:00:34.64    ",
+      "frame=  300 fps=8.6 q=-1.0 Lsize=    2732KiB time=00:00:09.93 bitrate=2253.4kbits/s speed=0.284x elapsed=0:00:35.01    ",
+      "bench: utime=13.062s stime=0.125s rtime=35.011s",
+      "bench: maxrss=489116KiB",
+      "[libx264 @ 000001beb637eb00] kb/s:2234.24"
+    ],
+    "resources": [
+      {
+        "frame": 0,
+        "nodeRssMiB": 116.6953125,
+        "browserCpuSeconds": 2.22241,
+        "browserWorkingSetMiB": 481.91015625
+      },
+      {
+        "frame": 59,
+        "nodeRssMiB": 208.40625,
+        "browserCpuSeconds": 9.314895,
+        "browserWorkingSetMiB": 525.33984375
+      },
+      {
+        "frame": 119,
+        "nodeRssMiB": 287.6953125,
+        "browserCpuSeconds": 16.416928000000002,
+        "browserWorkingSetMiB": 526.640625
+      },
+      {
+        "frame": 179,
+        "nodeRssMiB": 390.5078125,
+        "browserCpuSeconds": 22.849169,
+        "browserWorkingSetMiB": 528.39453125
+      },
+      {
+        "frame": 239,
+        "nodeRssMiB": 455.72265625,
+        "browserCpuSeconds": 29.883544,
+        "browserWorkingSetMiB": 533.4140625
+      },
+      {
+        "frame": 299,
+        "nodeRssMiB": 548.625,
+        "browserCpuSeconds": 36.831634,
+        "browserWorkingSetMiB": 536.046875
+      }
+    ],
+    "outputBytes": 2797975,
+    "captureSha256": "def71effab308fb1c3f9c77e55a091d5e4f216d2589b6713b64079df2633a21a",
+    "isolationChecks": [
+      "opaque browser origin",
+      "parent DOM denied",
+      "cookies and storage denied",
+      "no Node or OS environment API",
+      "host file denied",
+      "loopback and outbound fetch denied"
+    ]
+  }
+}
