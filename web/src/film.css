@@ -29,6 +29,15 @@ dialog:has(.film) {width:min(1090px,96vw);max-height:94dvh;overflow:auto}
 .film-actions {flex-wrap:wrap}
 .film footer {border-top:1px solid var(--line);padding-top:14px;justify-content:space-between;flex-wrap:wrap}
 .film p[role=alert] {color:#ffada1}
+.world canvas {cursor:grab;touch-action:none}
+.world canvas:active {cursor:grabbing}
+.world .orbit-help {margin:8px 0 0}
+.world output {font:12px Consolas,monospace;color:var(--mint)}
+.world .film-presets button {padding:7px 11px}
+.world .reset-view {background:var(--raised);height:30px}
+.world fieldset {align-self:start;max-height:56dvh;overflow-y:auto}
+.world fieldset details[open] {padding-bottom:4px}
+@media(max-width:820px){.world fieldset {max-height:none}}
 @media(max-width:820px){
   .film-layout {grid-template-columns:minmax(0,1fr)}
   .film-presets small {margin-left:0}
@@ -36,5 +45,7 @@ dialog:has(.film) {width:min(1090px,96vw);max-height:94dvh;overflow:auto}
   .film {grid-template-columns:minmax(0,1fr)}
   dialog:has(.film) {padding:14px}
   .film-presets button,.film-actions .button {font-size:12px;padding:8px}
-  .film-launch {display:none}
+}
+@media(max-width:900px){
+  .tools .film-launch {display:none}
 }

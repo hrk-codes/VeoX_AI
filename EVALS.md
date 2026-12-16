@@ -45,3 +45,9 @@ A future model evaluation should separate unseen prompts from these fixture exam
 [Compare the prompts, films and measurements](docs/STAGE_08.md). Three authored directions produced five six-second scenes each. The education check looks for a solar diagram, orbit, phases and chart. The commercial uses slices, bubbles and a can. The story uses an expressive winged character, dusk landscape and swarm. [Automated checks](tests/film.test.ts) verify the expected layer kinds, repeatability, retiming and rejection of invalid input. [Browser checks](tests/film-browser.test.ts) compare pixels across edits and reverse seeks.
 
 The three treatments were designed for these prompts. Matching a subject selects a preset. Other subjects receive text and geometric motion via the storyboard planner. These results measure implementation and fidelity to authored briefs. General prompt understanding remains unmeasured.
+
+## Stage 09 · 3D instructions and rendered edits
+
+[Tests](tests/world.test.ts) check that “A 7.1 second smooth blue metallic torus, dim light, static camera” gives 213 frames, a plain surface, metalness 0.88, key intensity 1.7 and fixed camera position. The object can still rotate. A forest alone and a 31-second orbit are rejected. The planner recognizes a small vocabulary and ignores unmatched modifiers. It cannot construct arbitrary objects from a description.
+
+The [browser test](tests/world-browser.test.ts) compares the same frame after reverse seeking, switches from a late pillar to a new product plan, changes the finish and decodes the edited MP4. [Inspect the examples and colour measurements](docs/STAGE_09.md). These checks measure the local rules and rendering behavior only.

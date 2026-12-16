@@ -1,0 +1,127 @@
+{
+  "prompt": "12 second cinematic desert fly-through at sunset. Glide between sandstone pillars and rise toward a luminous portal.",
+  "info": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 360,
+    "durationSeconds": 12,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 11.966667,
+    "bytes": 4938764
+  },
+  "unique": 360,
+  "sha256": "98092fc78384a857879d0c2cc2dbff23e1f687d841bfcb38129546a3a7d996d2",
+  "playback": {
+    "duration": 12,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.144,
+        "luma": 81.45968364197373
+      },
+      {
+        "time": 0.96,
+        "luma": 71.28761574073904
+      },
+      {
+        "time": 4.404,
+        "luma": 73.44007201646171
+      },
+      {
+        "time": 5.76,
+        "luma": 83.47511574074075
+      },
+      {
+        "time": 8.363999,
+        "luma": 95.51890432098755
+      },
+      {
+        "time": 9.84,
+        "luma": 117.31468621399117
+      },
+      {
+        "time": 11.76,
+        "luma": 127.2537294238683
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  },
+  "capturedFrames": 360,
+  "browser": "Chrome/158.0.8127.109",
+  "graphics": {
+    "revision": "187",
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce GT 730 (0x00000F02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "triangles": 203676,
+    "calls": 265
+  },
+  "elapsedMs": 35431.721,
+  "captureMs": 28293.54290000005,
+  "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodeStats": [
+    "frame=  314 fps= 11 q=24.0 size=    4352KiB time=00:00:10.40 bitrate=3428.1kbits/s speed=0.351x elapsed=0:00:29.60    ",
+    "frame=  320 fps= 11 q=24.0 size=    4352KiB time=00:00:10.60 bitrate=3363.4kbits/s speed=0.352x elapsed=0:00:30.15    ",
+    "frame=  360 fps= 12 q=-1.0 Lsize=    4823KiB time=00:00:11.93 bitrate=3310.9kbits/s speed=0.39x elapsed=0:00:30.62    ",
+    "bench: utime=13.312s stime=0.188s rtime=30.628s",
+    "bench: maxrss=241300KiB",
+    "[libx264 @ 00000187aae01cc0] kb/s:3288.56"
+  ],
+  "resources": [
+    {
+      "frame": 0,
+      "nodeRssMiB": 173.671875,
+      "browserCpuSeconds": 4.137557999999999,
+      "browserWorkingSetMiB": 566.46875
+    },
+    {
+      "frame": 59,
+      "nodeRssMiB": 240.34375,
+      "browserCpuSeconds": 9.321247000000001,
+      "browserWorkingSetMiB": 578.48046875
+    },
+    {
+      "frame": 119,
+      "nodeRssMiB": 285.55859375,
+      "browserCpuSeconds": 14.071331999999998,
+      "browserWorkingSetMiB": 559.96875
+    },
+    {
+      "frame": 179,
+      "nodeRssMiB": 355.09765625,
+      "browserCpuSeconds": 18.732695,
+      "browserWorkingSetMiB": 561.37890625
+    },
+    {
+      "frame": 239,
+      "nodeRssMiB": 418.48828125,
+      "browserCpuSeconds": 23.379361,
+      "browserWorkingSetMiB": 568.40234375
+    },
+    {
+      "frame": 299,
+      "nodeRssMiB": 509.17578125,
+      "browserCpuSeconds": 27.944746,
+      "browserWorkingSetMiB": 561.94921875
+    },
+    {
+      "frame": 359,
+      "nodeRssMiB": 549.07421875,
+      "browserCpuSeconds": 31.489718000000003,
+      "browserWorkingSetMiB": 560.77734375
+    }
+  ],
+  "outputBytes": 4938764,
+  "captureSha256": "3ce089b85e45b5d90cfeb30cb20f82b5469f436af8aa2a60fe7cffdef28ea3bd",
+  "isolationChecks": [
+    "opaque browser origin",
+    "parent DOM denied",
+    "cookies and storage denied",
+    "no Node or OS environment API",
+    "host file denied",
+    "loopback and outbound fetch denied"
+  ]
+}

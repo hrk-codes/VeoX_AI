@@ -1,0 +1,56 @@
+
+> veox-ai@0.2.0 render:3d
+> node scripts/film.ts --3d
+
+Validated Form 35 3 scenes 360 frames
+3D scene ready {
+  revision: '187',
+  device: 'ANGLE (NVIDIA, NVIDIA GeForce GT 730 (0x00000F02) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  triangles: 92584,
+  calls: 121
+}
+Captured 1/360 frames
+Captured 60/360 frames
+Captured 120/360 frames
+Captured 180/360 frames
+Captured 240/360 frames
+Captured 300/360 frames
+Captured 360/360 frames
+D:\VeoX AI\.local\stage-09\product.mp4 {
+  width: 1280,
+  height: 720,
+  fps: 30,
+  decodedFrames: 360,
+  durationSeconds: 12,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 11.966667,
+  bytes: 4890552
+} 360 unique frames. Chrome ended: true Render seconds: 31.0518253 30c7c7554aa7e8fa879b373779742ac6b74feeed3ae64ffe30b539854b358559
+Validated The Sun Gate 1 scenes 360 frames
+3D scene ready {
+  revision: '187',
+  device: 'ANGLE (NVIDIA, NVIDIA GeForce GT 730 (0x00000F02) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  triangles: 203676,
+  calls: 265
+}
+Captured 1/360 frames
+Captured 60/360 frames
+Captured 120/360 frames
+Captured 180/360 frames
+Captured 240/360 frames
+Captured 300/360 frames
+Captured 360/360 frames
+D:\VeoX AI\.local\stage-09\journey.mp4 {
+  width: 1280,
+  height: 720,
+  fps: 30,
+  decodedFrames: 360,
+  durationSeconds: 12,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 11.966667,
+  bytes: 4938764
+} 360 unique frames. Chrome ended: true Render seconds: 35.431720999999996 98092fc78384a857879d0c2cc2dbff23e1f687d841bfcb38129546a3a7d996d2

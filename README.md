@@ -1,5 +1,9 @@
 # VeoX AI
 
+Open **3D studio** in the header or **Projects → Open 3D studio** on a phone. Drag the preview to orbit a model, select **2D layers** to edit titles, then **Render MP4**. Download JSON before closing to keep the editable data. This local editor requires WebGL 2 and uses a limited English planner.
+
+[Stage 09 walkthrough and flowchart](docs/STAGE_09.md) · [Form 35](docs/stage-09/product.mp4) · [The Sun Gate](docs/stage-09/journey.mp4)
+
 Open **2D studio** from the header, or **Projects → Open 2D studio** on a phone. Pick a film, select a scene and layer, and preview the changes. **Render MP4** produces a local silent 1280 × 720 video. **Download JSON** keeps a copy of your editable composition. Closing the editor discards its in-memory edits.
 
 [Stage 08 walkthrough](docs/STAGE_08.md) · [Moon phases](docs/stage-08/moon.mp4) · [ZEST](docs/stage-08/zest.mp4) · [Little hellos](docs/stage-08/glow.mp4)
@@ -15,6 +19,8 @@ Choose **New storyboard → Educational → Create storyboard** to turn a prompt
 ![One edited preview between approved scenes](docs/stage-06-after.png)
 
 ## Start on Windows
+
+Upgrading a Stage 08 installation? Stop that studio with **Ctrl+C**, then run `npm.cmd ci` once for Three.js. Stage 09 has no new migration or environment setting. Skip the install if dependencies are already current.
 
 Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. Run the commands below from the repository root. For an initialized checkout, start the studio in one terminal.
 
@@ -47,7 +53,7 @@ If your terminal reports that `pwsh` is unrecognized, run `.\scripts\postgres.ps
 
 If PowerShell reports that script execution is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in the current terminal and retry. This setting applies only to that terminal's PowerShell process.
 
-Stages 01–08 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
+Stages 01–09 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
 
 On this workspace the database and environment are already initialized. Use the same browser profile and URL to retrieve its projects. A different browser profile starts a separate workspace.
 

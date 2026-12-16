@@ -20,6 +20,7 @@ export type Composition = {
 };
 
 export type RenderResult = {
+  graphics?:ReturnType<import('../shared/world-render.js').Stage['info']>;
   output: string;
   capturedFrames: number;
   browser: string;

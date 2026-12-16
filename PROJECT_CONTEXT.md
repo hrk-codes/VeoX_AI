@@ -1,6 +1,6 @@
 # VeoX AI · Start here
 
-**Stages 01–08 · 16 December 2026**
+**Stages 01–09 · 16 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
@@ -8,10 +8,11 @@ The goal is a production tool where a person can describe a video by text or voi
 
 The local studio turns submitted text or corrected English voice transcripts into new storyboard projects. Planning uses a labeled development fixture. Transcription runs locally on Windows by explicit request. The creative specification, timing and usage persist in PostgreSQL and the worker’s private JSON manifest. Motion Study remains available as a separate rendering sample. The studio now generates 960 × 540 illustrated PNGs in offline Chrome. Scene edits, feedback, versions and approvals persist by scene ID. Opening an existing storyboard generates missing previews. Export now runs silent 960 × 540 storyboard production with explicit manual, assisted or autonomous permissions. The worker tracks checkpoints, bounded retries, cancellation and recovery by revision. The production panel shows live updates and verified playback.
 
-Open the independent **2D studio** in the header for 1280 × 720 layered animations. A local development fixture recognizes three illustrated subjects and can turn other directions into simple typographic compositions. Each download belongs to the editor session. Save a JSON copy before closing. Stop at Stage 08 for creative approval.
+Open **2D studio** for layered animation or **3D studio** for an editable product, landscape or basic shape. Both use local rules, a common 1280 × 720 film timeline and silent MP4 export. The 3D preview requires WebGL 2. Save a JSON copy before closing either editor. These standalone films do not modify saved storyboards or their approval history. Stop at Stage 09 for visual review. No external keys are required.
 
 | If you want to… | Open |
 |---|---|
+| Orbit the camera model, fly through the desert and export an edit | [Stage 09 guide and videos](docs/STAGE_09.md) |
 | Play the three 30-second films or edit a layer | [Stage 08 guide and results](docs/STAGE_08.md) |
 | Render a storyboard, interrupt it and check the downloaded MP4 | [Stage 07 walkthrough](docs/STAGE_07.md) and [verified video](docs/stage-07-demo.mp4) |
 | Inspect a preview, edit one scene and check what was reused | [Stage 06 walkthrough](docs/STAGE_06.md) and [verified studio](docs/stage-06-after.png) |
@@ -31,7 +32,7 @@ Open the independent **2D studio** in the header for 1280 × 720 layered animati
 
 A **project** is the ongoing production. A **revision** is an immutable snapshot of its edit. A **scene** is a timed unit with a stable identity. An **asset** is an input such as audio or a model. An **artifact** is a generated result such as scene frames. A **job** is an attempt to produce or check a result. The **renderer** converts planned content into pixels. The **encoder** compresses them. A **muxer** packages streams such as audio and video together.
 
-The foundation uses TypeScript for the editor, API and worker, PostgreSQL for durable state, and private local storage. Stage 03 uses HyperFrames Core, Playwright, Chrome, FFmpeg and ffprobe. Three.js remains a 3D candidate. The Python environment runs the research checks.
+The foundation uses TypeScript for the editor, API and worker, PostgreSQL for durable state, and private local storage. Stage 03 uses HyperFrames Core, Playwright, Chrome, FFmpeg and ffprobe. Stage 09 adds Three.js r187 as an optional layer within a shot. The Python environment runs the research checks.
 
 ## Assumptions to verify
 

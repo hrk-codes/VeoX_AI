@@ -1,4 +1,6 @@
-# Security · Local workspace through Stage 08
+# Security · Local workspace through Stage 09
+
+The 3D studio shares the standalone film routes, request limits and render lock. Only the 3D path enables WebGL in capture. It submits typed values for built-in geometry, lighting, texture names and keyframes. The server rejects unknown properties, external texture URLs and script fields. Only trusted local code is bundled. The preview runs in the editor, while export runs offline in the isolated Chrome frame. A GPU driver and WebGL implementation are part of the trusted environment. Schema limits reduce load but do not guarantee a memory budget. No external API keys are needed.
 
 The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
 

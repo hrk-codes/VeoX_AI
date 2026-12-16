@@ -12,7 +12,8 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 06 · Progressive visualization | Delivered for creative review | Review selective edits, preview generation, versioning and approvals |
 | 07 · Production orchestration | Delivered for review | Verify authorized workflows, checkpoints, retries and recovery |
 | 08 · Advanced 2D | Delivered for creative review | Play the three films, edit a layer, verify timing and export |
-| 09 · 3D production | Future | Review genuine geometry, lighting, cameras and hybrid rendering |
+| 09 · 3D production | Delivered for visual review | Orbit a model, edit a shot and verify two hybrid videos |
+| 10 · Multimedia and generative intelligence | Awaiting authorization | Choose providers and review synchronized narration, assets, rights and costs |
 
 ## Stage 01 · Review package
 
@@ -64,6 +65,10 @@ On 16 December 2026 the owner requested the next stage and continued the interru
 ## Stage 08 · Advanced 2D production
 
 On 16 December 2026 the owner requested the next build. [Review the three films](docs/STAGE_08.md), inspect the prompt and layer data, edit in the studio and verify a new export. Stop for creative approval. The other supplied briefs remain future work.
+
+## Stage 09 · 3D video production
+
+On 16 December 2026 the owner asked for the next stage after Stage 08. [Review the two videos and reproduce an edit](docs/STAGE_09.md). The editor shares the existing film timeline and exporter. Stop for visual review. Leave provider credentials unset.
 
 ## Standing teaching format
 

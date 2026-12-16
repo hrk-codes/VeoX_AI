@@ -73,3 +73,9 @@ Implementation choices retain PostgreSQL, private files and the existing HyperFr
 On 16 December 2026 the owner requested the next build and supplied the Stage 08 brief. This authorizes three 30-second films and local engine work through creative review. The later supplied prompts do not authorize another stage.
 
 Reuse HyperFrames Core, Canvas 2D, Playwright and FFmpeg. The three examples use original procedural art, 1280 × 720 at 30 fps and no audio. The editor works with independent compositions and file downloads so existing project revisions and locks keep their meaning. This is a reversible local implementation choice. No new renderer, external service, spend, hosting, dependency or redistribution commitment was made.
+
+## D11 · Stage 09 local 3D production
+
+On 16 December 2026 the owner requested the next stage after Stage 08 and asked to continue it. The supplied Stage 09 brief specifies Three.js. Use version 0.187.0 inside the existing film timeline, HyperFrames capture and FFmpeg export. Retain the MIT notice. The two local demos use original procedural models, screen-space titles and the current 720p film format. This leaves saved projects, review locks, hosting and renderer selection unchanged.
+
+The question about free API keys is a request for guidance. Provider selection, sharing inputs outside this machine, spending and Stage 10 remain pending. No keys or accounts were configured.

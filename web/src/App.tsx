@@ -14,7 +14,7 @@ import type {Draft} from './Assistant.tsx';
 import {original, statusLabel} from './studio.ts';
 import mark from './mark.svg';
 
-type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost' | 'plan' | 'brief' | 'film';
+type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost' | 'plan' | 'brief' | 'film' | 'world';
 const formatDate = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
 function Modal({heading, children, onClose, busy}: {
@@ -202,6 +202,7 @@ export function App() {
       {!selected && <small className="badge">Sample</small>}
       <div className="tools">
         <button className="button film-launch" onClick={()=>openModal('film')}><Icon name="motion" size={16}/>2D studio</button>
+        <button className="button film-launch" onClick={()=>openModal('world')}><Icon name="cube" size={16}/>3D studio</button>
         <button className="cost" title="Provider costs" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>${cost}</button>
         <span className="divider"/>
         <button className="activity" title="Production activity" aria-label="Production activity" onClick={() => openModal('activity')}>
@@ -219,11 +220,12 @@ export function App() {
       showDemo={() => select()} voice={() => openModal('voice')} drafts={drafts}
       update={(key, value) => setDrafts(old => ({...old, [key]: value}))} loop={loop} toggleLoop={() => setLoop(!loop)}
       speed={speed} changeSpeed={setSpeed}/>
-    {modal === 'film' && <Modal heading="2D studio" busy={busy} onClose={close}>
-      <FilmEditor busy={busy} lock={setBusy}/>
+    {(modal === 'film'||modal==='world') && <Modal heading={modal==='film'?'2D studio':'3D studio'} busy={busy} onClose={close}>
+      <FilmEditor busy={busy} lock={setBusy} three={modal==='world'}/>
     </Modal>}
     {modal === 'projects' && <Modal heading="Projects" busy={false} onClose={close}>
       <button className="choice" onClick={()=>openModal('film')}><Icon name="motion"/>Open 2D studio</button>
+      <button className="choice" onClick={()=>openModal('world')}><Icon name="cube"/>Open 3D studio</button>
       <button className="choice" aria-pressed={!selected} onClick={() => select()}><Icon name="video"/>Motion Study <small>Sample</small></button>
       <button className="choice" disabled={loading || !!loadError} onClick={() => review({prompt:'',source:'text'})}><Icon name="spark"/>New storyboard</button>
       <h4>Saved projects</h4>

@@ -1,5 +1,9 @@
 # VeoX AI · Studio design
 
+**Stage 09 · 16 December 2026** · [Product](docs/stage-09/studio.png) · [Orbit and finish edit](docs/stage-09/edited.png) · [Landscape](docs/stage-09/journey-studio.png)
+
+Drag on the picture for direct camera control. Orbit and elevation sliders provide the same adjustments by keyboard. The inspector separates 3D scene settings from 2D titles. Both follow the selected shot. Reset view clears orbit, elevation and zoom while keeping the camera path. Selecting a new plan resets object and key selection.
+
 **Stage 08 · 16 December 2026** · [2D editor](docs/stage-08/editor.png) · [Styles](web/src/film.css)
 
 The 2D studio uses the existing modal, mint selection state and dark surroundings. The canvas and scene strip share a time cursor. Selecting a scene displays its middle frame, where titles have settled. Pause to edit a layer. On narrow screens the inspector stacks below the canvas and the scene strip scrolls horizontally.

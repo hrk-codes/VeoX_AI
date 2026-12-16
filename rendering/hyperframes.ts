@@ -20,6 +20,7 @@ import {mediaTool, minimalEnvironment, runTool} from './tools.ts';
 declare global {
   interface Window {
     __renderReady?: boolean;
+    __worldInfo?:RenderResult['graphics'];
     __player?: {renderSeek(time: number): void};
     __hfWaitForSeekCompletion?: () => Promise<unknown>;
   }
@@ -74,7 +75,7 @@ function encoderProcess(spec: {fps:number}, tool: string, scratch: string, candi
 export class HyperFramesRenderer implements Renderer {
   async renderFilm(input:unknown, output:string, signal?:AbortSignal) {
     validateFilm(input);
-    return this.capture(input,await compileFilm(input),output,signal);
+    return this.capture(input,await compileFilm(input),output,signal,undefined,input.scenes.some(s=>!!s.world));
   }
 
   async render(composition: Composition, output: string): Promise<RenderResult> {
@@ -89,7 +90,7 @@ export class HyperFramesRenderer implements Renderer {
   }
 
   private async capture(spec:Pick<Composition,'width'|'height'|'fps'|'frames'>, html:string, output:string,
-    signal?:AbortSignal, progress?:(count:number)=>Promise<void>):Promise<RenderResult> {
+    signal?:AbortSignal, progress?:(count:number)=>Promise<void>,webgl=false):Promise<RenderResult> {
     signal?.throwIfAborted();
     const destination = resolve(output);
     if (!basename(destination).endsWith('.mp4')) throw new Error('Expected an .mp4 output path.');
@@ -114,7 +115,7 @@ export class HyperFramesRenderer implements Renderer {
     try {
       const ffmpeg = await mediaTool('ffmpeg');
       const version = (await runTool(ffmpeg, ['-version'])).stdout.split(/\r?\n/)[0];
-      browser = await launchRenderBrowser(scratch);
+      browser = await launchRenderBrowser(scratch,webgl);
       signal?.throwIfAborted();
       const context = await isolatedContext(browser, spec.width, spec.height);
       const isolationChecks = await assertIsolation(context, scratch);
@@ -128,6 +129,9 @@ export class HyperFramesRenderer implements Renderer {
       await frame.waitForFunction(() => window.__renderReady === true && typeof window.__player?.renderSeek === 'function');
       if (progress) await frame.waitForFunction(() => document.documentElement.dataset.loaded === 'yes');
       await frame.evaluate(() => document.fonts.ready.then(() => true));
+      const graphics=webgl?await frame.evaluate(()=>window.__worldInfo):undefined;
+      if(webgl&&!graphics)throw new Error('Unable to prepare the 3D scene. Check WebGL 2 support.');
+      if(graphics)console.log('3D scene ready',graphics);
 
       const cdp = await browser.newBrowserCDPSession();
       const versionInfo = await cdp.send('Browser.getVersion') as {product: string};
@@ -170,7 +174,7 @@ export class HyperFramesRenderer implements Renderer {
       const {inspectVideo} = await import('./verify.ts');
       await inspectVideo(candidate, spec);
       await rename(candidate, destination);
-      return {output: destination, capturedFrames: spec.frames, browser: versionInfo.product,
+      return {output: destination, capturedFrames: spec.frames, browser: versionInfo.product,graphics,
         elapsedMs: performance.now() - started, captureMs, encoder: version, encodeStats,
         resources, outputBytes, captureSha256: captureHash.digest('hex'), isolationChecks};
     } finally {

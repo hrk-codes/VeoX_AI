@@ -1,12 +1,18 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 08 adds layered animation to the local studio.**
+**Status · Stage 09 adds Three.js to the film timeline.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+### Stage 09 · Hybrid film
+
+An optional [World](shared/world.ts) on each shot carries declarative scene data. The [local planner](server/creative/world.ts) and [render endpoint](server/api/study.ts) apply the same [schema](rendering/film.ts). [FilmEditor](web/src/FilmEditor.tsx) loads Three.js on demand. [createStage](shared/world-render.js) constructs meshes, samples keys at the requested time and renders perspective, lighting and shadows. A two-entry cache reuses geometry across frames and disposes evicted scenes. [paintFilm](shared/paint.js) composites the WebGL canvas, 2D layers and transitions at a common frame index.
+
+The [template compiler](rendering/template.ts) uses Vite in memory for a trusted, self-contained WebGL script only when needed. Each 3D shot draws and reads back once before capture. HyperFrames seeks the shared painter in offline Chrome. Existing FFmpeg encoding and verification stay in place. Studio and CLI installs need the development dependencies. There is no second rendering service, migration or change to durable storyboard approval. [Walkthrough and measurements](docs/STAGE_09.md)
 
 ### Stage 08 · Advanced 2D
 

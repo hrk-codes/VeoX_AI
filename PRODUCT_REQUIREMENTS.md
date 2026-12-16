@@ -32,6 +32,7 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 - **Stage 07** connects an explicitly authorized storyboard to local illustrated motion, verified silent H.264 playback and download. Manual and assisted workflows preserve scene approvals. Autonomous permission is limited to one revision and $0 external spend. Owner cancellation, stale controls, bounded retries, expired worker leases, duplicate requests and segment reuse have [executable checks](docs/STAGE_07.md). Live model selection, hosting, billing, public sharing and 3D production remain open.
 
 - **Stage 08** delivers editable 2D primitives, validated prompt-driven composition data, camera and character movement, animated charts, typography, transitions and three distinct 30-second MP4s. Inspect [films, timing and visual limitations](docs/STAGE_08.md) before authorizing the next stage.
+- **Stage 09** delivers validated objects, materials, textures, lighting, cameras, transforms, animation keys and environments. Verify editable WebGL depth, timed 2D overlays, an exported colour change, a product showcase and a continuous camera move. [Examples, measured performance and limits](docs/STAGE_09.md)
 
 ## Open product decisions
 

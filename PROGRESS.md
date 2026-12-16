@@ -1,6 +1,12 @@
 # Progress · 16 December 2026
 
-**Stage 08 delivered for creative review.**
+**Stage 09 delivered for visual review.**
+
+## Stage 09 · 3D video production
+
+Open [3D studio](http://127.0.0.1:5173) from the header. Follow the [walkthrough and flowchart](docs/STAGE_09.md) to change a material, move the camera and check the exported pixels. The [product showcase](docs/stage-09/product.mp4) and [cinematic flight](docs/stage-09/journey.mp4) each passed 360 distinct decoded frames and Chrome playback to the end. The [render log](docs/stage-09/render.log) records 31.05 s and 35.43 s on the local GT 730. Both use the existing 720p timeline at 30 fps.
+
+Adjusted the camera framing, terrain and caption contrast after reviewing early previews. Reset object selection when changing plans. An initial browser regression failed at 320 px because both studio shortcuts remained visible. Corrected the mobile CSS and tested reopening the 3D editor from Projects. The final [build and seven test suites](docs/stage-09/verification.txt) passed 21 tests, including 2D and production recovery. Vite reports one size warning for the on-demand Three.js chunk. The MIT notice is included in the build. Existing local credentials and migrations are unchanged.
 
 ## Stage 08 · Advanced 2D production
 
@@ -95,4 +101,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stage 09 would add genuine 3D scenes. Await creative approval and separate authorization.
+Stage 10 would add provider choices, generated assets, audio, subtitles and usage reporting. Await visual review and separate authorization. No hosted provider or spending is approved.

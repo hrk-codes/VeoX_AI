@@ -1,0 +1,127 @@
+{
+  "prompt": "12 second product showcase of a burnt orange rangefinder camera. Orbit the textured body, move close to the lens, then reveal the full camera.",
+  "info": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 360,
+    "durationSeconds": 12,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 11.966667,
+    "bytes": 4890552
+  },
+  "unique": 360,
+  "sha256": "30c7c7554aa7e8fa879b373779742ac6b74feeed3ae64ffe30b539854b358559",
+  "playback": {
+    "duration": 12,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.144,
+        "luma": 204.8616255144163
+      },
+      {
+        "time": 0.96,
+        "luma": 201.0942644033066
+      },
+      {
+        "time": 4.404,
+        "luma": 167.07079475309072
+      },
+      {
+        "time": 5.76,
+        "luma": 148.5417952674922
+      },
+      {
+        "time": 8.363999,
+        "luma": 174.1255144032957
+      },
+      {
+        "time": 9.84,
+        "luma": 196.2370756172942
+      },
+      {
+        "time": 11.76,
+        "luma": 200.57536008231497
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  },
+  "capturedFrames": 360,
+  "browser": "Chrome/158.0.8127.109",
+  "graphics": {
+    "revision": "187",
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce GT 730 (0x00000F02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "triangles": 92584,
+    "calls": 121
+  },
+  "elapsedMs": 31051.8253,
+  "captureMs": 23737.67669999997,
+  "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodeStats": [
+    "frame=  317 fps= 13 q=24.0 size=    4352KiB time=00:00:10.50 bitrate=3395.4kbits/s speed=0.42x elapsed=0:00:24.97    ",
+    "frame=  342 fps= 13 q=24.0 size=    4608KiB time=00:00:11.33 bitrate=3330.8kbits/s speed=0.445x elapsed=0:00:25.49    ",
+    "frame=  360 fps= 14 q=-1.0 Lsize=    4776KiB time=00:00:11.93 bitrate=3278.6kbits/s speed=0.466x elapsed=0:00:25.59    ",
+    "bench: utime=8.719s stime=0.062s rtime=25.594s",
+    "bench: maxrss=251224KiB",
+    "[libx264 @ 000001b1d6fba800] kb/s:3256.42"
+  ],
+  "resources": [
+    {
+      "frame": 0,
+      "nodeRssMiB": 189.3984375,
+      "browserCpuSeconds": 4.815386,
+      "browserWorkingSetMiB": 534.33984375
+    },
+    {
+      "frame": 59,
+      "nodeRssMiB": 207.84375,
+      "browserCpuSeconds": 7.815159000000001,
+      "browserWorkingSetMiB": 553.64453125
+    },
+    {
+      "frame": 119,
+      "nodeRssMiB": 208.30078125,
+      "browserCpuSeconds": 10.332417999999999,
+      "browserWorkingSetMiB": 547.421875
+    },
+    {
+      "frame": 179,
+      "nodeRssMiB": 278.33203125,
+      "browserCpuSeconds": 14.861904000000001,
+      "browserWorkingSetMiB": 532.25
+    },
+    {
+      "frame": 239,
+      "nodeRssMiB": 336.18359375,
+      "browserCpuSeconds": 20.013016,
+      "browserWorkingSetMiB": 540.44140625
+    },
+    {
+      "frame": 299,
+      "nodeRssMiB": 377.80078125,
+      "browserCpuSeconds": 23.665968999999997,
+      "browserWorkingSetMiB": 530.05078125
+    },
+    {
+      "frame": 359,
+      "nodeRssMiB": 397.78515625,
+      "browserCpuSeconds": 26.080262999999995,
+      "browserWorkingSetMiB": 537.8359375
+    }
+  ],
+  "outputBytes": 4890552,
+  "captureSha256": "6412c0c3017d5ea95ded7be1c568e58a6114496893030133b8cea4e7a043fa38",
+  "isolationChecks": [
+    "opaque browser origin",
+    "parent DOM denied",
+    "cookies and storage denied",
+    "no Node or OS environment API",
+    "host file denied",
+    "loopback and outbound fetch denied"
+  ]
+}

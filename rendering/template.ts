@@ -49,6 +49,8 @@ export async function compileHyperFrames(spec: Composition) {
 }
 
 export async function compileFilm(film:import('../shared/film.ts').Film) {
+  const three=film.scenes.some(s=>s.world);
+  const bundle=three?await worldBundle():'';
   const [paint,runtime] = await Promise.all([
     readFile(new URL('../shared/paint.js',import.meta.url),'utf8'),
     readFile(new URL(import.meta.resolve('@hyperframes/core/runtime')),'utf8'),
@@ -62,14 +64,32 @@ export async function compileFilm(film:import('../shared/film.ts').Film) {
       window.__HF_EXPORT_RENDER_SEEK_CONFIG={fps:30,fpsSource:'render-options'};
       const data=JSON.parse(document.getElementById('film').textContent);
       const canvas=document.getElementById('artboard');
+      const stage=${three?'VeoXWorld.createStage()':'null'};
+      if(stage){
+        // All geometry and textures are generated locally. Force readback before the first seek.
+        for(const s of data.scenes)if(s.world)stage.draw(s.world,0).toDataURL();
+        window.__worldInfo=stage.info();
+      }
       function seek(seconds) {
         const frame=Math.round(seconds*data.fps);
-        paintFilm(canvas,data,frame);
+        paintFilm(canvas,data,frame,stage?.draw);
         document.documentElement.dataset.paintedFrame=String(frame);
       }
       window.addEventListener('hf-seek',event=>seek(event.detail.time));
       seek(0);
     })();
   `;
-  return privateDocument([script,runtime],body,'body{margin:0;overflow:hidden}main,canvas{display:block}');
+  return privateDocument([bundle,script,runtime].filter(Boolean),body,'body{margin:0;overflow:hidden}main,canvas{display:block}');
+}
+
+async function worldBundle(){
+  const {build}=await import('vite');
+  const {fileURLToPath}=await import('node:url');
+  const output=await build({configFile:false,envFile:false,publicDir:false,logLevel:'silent',
+    build:{write:false,lib:{entry:fileURLToPath(new URL('../shared/world-render.js',import.meta.url)),
+      formats:['iife'],name:'VeoXWorld'}}});
+  const chunk=(Array.isArray(output)?output:[output]).flatMap(o=>'output' in o?o.output:[])
+    .find(c=>c.type==='chunk');
+  if(!chunk)throw new Error('No local Three.js runtime');
+  return chunk.code;
 }

@@ -9,13 +9,13 @@ import {chromium} from 'playwright-core';
 import {privateDocument} from './template.ts';
 import {browserPath, minimalEnvironment} from './tools.ts';
 
-export async function launchRenderBrowser(scratch: string) {
+export async function launchRenderBrowser(scratch: string, webgl=false) {
   return chromium.launch({
     executablePath: browserPath(), chromiumSandbox: true, headless: true,
     env: minimalEnvironment(scratch),
     args: [
       '--disable-background-networking',
-      '--disable-gpu',
+      ...(webgl?[]:['--disable-gpu']),
       '--disable-lcd-text',
       '--force-color-profile=srgb',
       '--host-resolver-rules=MAP * ~NOTFOUND',

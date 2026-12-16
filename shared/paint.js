@@ -1,5 +1,5 @@
 // Shared by the editor and the isolated renderer. Recompute each pose from the frame.
-export function paintFilm(canvas,film,frame) {
+export function paintFilm(canvas,film,frame,drawWorld) {
   const c=canvas.getContext('2d'), W=1280,H=720, tau=2*Math.PI, {sin,cos,PI}=Math;
   const paper='#FFF6DA',gold='#FFCE52',ink='#0C1533',red='#EA351A',lemon='#FFDA22',plum='#39132C';
   const clamp=x=>Math.min(1,Math.max(0,x)), mix=(a,b,t)=>a+(b-a)*t;
@@ -355,6 +355,7 @@ export function paintFilm(canvas,film,frame) {
   function scene(s,f) {
     const p=f/(s.frames-1),t=f/30;
     rect(0,0,W,H,s.background);
+    if(s.world)c.drawImage(drawWorld(s.world,p),0,0,W,H);
     at(640,360,1,0,()=>tween(s.camera.from,s.camera.to,smooth(p),()=>{
       c.translate(-640,-360);
       for (const l of s.layers) {
@@ -366,7 +367,12 @@ export function paintFilm(canvas,film,frame) {
           if(l.enter==='fade')c.globalAlpha*=smooth(q);
           if(l.enter==='pop'){const z=out(q)+sin(q*PI)*.1;c.scale(z,z)}
           switch(l.kind){
-            case 'type':lettering(l,q);break;
+            case 'type':
+              if(s.world?.environment.kind==='desert'){
+                c.shadowColor='#221223';c.shadowBlur=8;c.shadowOffsetY=2;
+                c.globalAlpha*=smooth((l.end-f)/15);
+              }
+              lettering(l,q);break;
             case 'circle':dot(0,0,l.size,l.color);break;
             case 'star':star(0,0,l.size*3,l.color,10,.65);break;
             case 'bar':rect(-l.size,-10,l.size*2,20,l.color);break;
@@ -388,7 +394,7 @@ export function paintFilm(canvas,film,frame) {
       // Blend the incoming scene as one opaque surface, including its background.
       const buffer=canvas.ownerDocument.createElement('canvas');
       buffer.width=canvas.width;buffer.height=canvas.height;
-      paintFilm(buffer,{...film,scenes:[s],frames:s.frames},f);
+      paintFilm(buffer,{...film,scenes:[s],frames:s.frames},f,drawWorld);
       c.globalAlpha=p;c.drawImage(buffer,0,0,W,H);c.restore();return;
     }
     if(s.transition==='iris') {dot(640,360,p*766);stroke(s.background,32);c.clip()}

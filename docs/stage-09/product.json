@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 360,
+  "title": "Form 35",
+  "scenes": [
+    {
+      "name": "Orbit",
+      "frames": 120,
+      "background": "#D4D1C9",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      },
+      "world": {
+        "environment": {
+          "kind": "studio",
+          "sky": "#D4D1C9",
+          "ground": "#BAB6AD",
+          "fog": 0
+        },
+        "lights": {
+          "key": "#FFF1DF",
+          "position": [
+            -5,
+            7,
+            4
+          ],
+          "power": 4,
+          "fill": 1.85
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "keys": [
+            {
+              "at": 0,
+              "eye": [
+                3.7,
+                2.25,
+                8.4
+              ],
+              "target": [
+                -0.96,
+                0.08,
+                0.24
+              ],
+              "fov": 32
+            },
+            {
+              "at": 1,
+              "eye": [
+                -2.9,
+                0.82,
+                7.2
+              ],
+              "target": [
+                -1,
+                0,
+                0.38
+              ],
+              "fov": 32
+            }
+          ]
+        },
+        "objects": [
+          {
+            "name": "Camera body",
+            "geometry": {
+              "kind": "rangefinder",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "material": {
+              "color": "#CF531A",
+              "roughness": 0.56,
+              "metalness": 0.16,
+              "texture": "grain"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  -12,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  10,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "kind": "type",
+          "text": "ANALOG     /     01",
+          "from": {
+            "x": 78,
+            "y": 256,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 78,
+            "y": 256,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#1F2326",
+          "face": "label",
+          "start": 0,
+          "end": 120,
+          "size": 17,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "text": "FORM 35",
+          "from": {
+            "x": 72,
+            "y": 332,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 72,
+            "y": 332,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#1F2326",
+          "face": "display",
+          "start": 6,
+          "end": 120,
+          "size": 79,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "text": "A different point of view.",
+          "from": {
+            "x": 77,
+            "y": 409,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 77,
+            "y": 409,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#1F2326",
+          "face": "body",
+          "start": 14,
+          "end": 120,
+          "size": 25,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        }
+      ]
+    },
+    {
+      "name": "Lens detail",
+      "frames": 120,
+      "background": "#D4D1C9",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      },
+      "world": {
+        "environment": {
+          "kind": "studio",
+          "sky": "#D4D1C9",
+          "ground": "#BAB6AD",
+          "fog": 0
+        },
+        "lights": {
+          "key": "#FFF1DF",
+          "position": [
+            -5,
+            7,
+            4
+          ],
+          "power": 4,
+          "fill": 1.85
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "keys": [
+            {
+              "at": 0,
+              "eye": [
+                2.55,
+                1.8,
+                3.15
+              ],
+              "target": [
+                0.34,
+                0.07,
+                0.7
+              ],
+              "fov": 37
+            },
+            {
+              "at": 1,
+              "eye": [
+                0.32,
+                0.3,
+                3.83
+              ],
+              "target": [
+                0.16,
+                -0.04,
+                1
+              ],
+              "fov": 36
+            }
+          ]
+        },
+        "objects": [
+          {
+            "name": "Camera body",
+            "geometry": {
+              "kind": "rangefinder",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "material": {
+              "color": "#CF531A",
+              "roughness": 0.56,
+              "metalness": 0.16,
+              "texture": "grain"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  -8,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  4,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "kind": "type",
+          "text": "02    /    OPTICS",
+          "from": {
+            "x": 60,
+            "y": 671,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 60,
+            "y": 671,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#1F2326",
+          "face": "label",
+          "start": 0,
+          "end": 120,
+          "size": 19,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        }
+      ]
+    },
+    {
+      "name": "Final reveal",
+      "frames": 120,
+      "background": "#D4D1C9",
+      "transition": "dissolve",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      },
+      "world": {
+        "environment": {
+          "kind": "studio",
+          "sky": "#D4D1C9",
+          "ground": "#BAB6AD",
+          "fog": 0
+        },
+        "lights": {
+          "key": "#FFF1DF",
+          "position": [
+            -5,
+            7,
+            4
+          ],
+          "power": 4,
+          "fill": 1.85
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "keys": [
+            {
+              "at": 0,
+              "eye": [
+                -3.42,
+                2.6,
+                6
+              ],
+              "target": [
+                0.07,
+                0.07,
+                0.2
+              ],
+              "fov": 32
+            },
+            {
+              "at": 1,
+              "eye": [
+                1.85,
+                1.44,
+                8.37
+              ],
+              "target": [
+                0.07,
+                0.19,
+                0.24
+              ],
+              "fov": 31
+            }
+          ]
+        },
+        "objects": [
+          {
+            "name": "Camera body",
+            "geometry": {
+              "kind": "rangefinder",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "material": {
+              "color": "#CF531A",
+              "roughness": 0.56,
+              "metalness": 0.16,
+              "texture": "grain"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  -12,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  10,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "kind": "type",
+          "text": "F O R M      /      3 5",
+          "from": {
+            "x": 516,
+            "y": 70,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 516,
+            "y": 70,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#1F2326",
+          "face": "label",
+          "start": 6,
+          "end": 120,
+          "size": 21,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        }
+      ]
+    }
+  ]
+}

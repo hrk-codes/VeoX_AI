@@ -1,0 +1,962 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 360,
+  "title": "The Sun Gate",
+  "scenes": [
+    {
+      "name": "Passage through the valley",
+      "frames": 360,
+      "background": "#5C4B78",
+      "transition": "cut",
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      },
+      "world": {
+        "environment": {
+          "kind": "desert",
+          "sky": "#5C4B78",
+          "ground": "#BB6040",
+          "fog": 0.022
+        },
+        "lights": {
+          "key": "#FFDBAE",
+          "position": [
+            -24,
+            17,
+            -21
+          ],
+          "power": 4,
+          "fill": 1.6
+        },
+        "camera": {
+          "yaw": 0,
+          "pitch": 0,
+          "zoom": 1,
+          "keys": [
+            {
+              "at": 0,
+              "eye": [
+                -1.65,
+                1.1,
+                7
+              ],
+              "target": [
+                0.55,
+                3.3,
+                -12
+              ],
+              "fov": 58
+            },
+            {
+              "at": 0.34,
+              "eye": [
+                1.15,
+                1.65,
+                -6
+              ],
+              "target": [
+                0,
+                2.9,
+                -27
+              ],
+              "fov": 60
+            },
+            {
+              "at": 0.68,
+              "eye": [
+                -0.87,
+                3.35,
+                -18
+              ],
+              "target": [
+                0,
+                4.6,
+                -37
+              ],
+              "fov": 54
+            },
+            {
+              "at": 1,
+              "eye": [
+                0.6,
+                6,
+                -26
+              ],
+              "target": [
+                0,
+                5,
+                -37
+              ],
+              "fov": 51
+            }
+          ]
+        },
+        "objects": [
+          {
+            "name": "Sun gate",
+            "geometry": {
+              "kind": "portal",
+              "size": [
+                1,
+                1,
+                1
+              ]
+            },
+            "material": {
+              "color": "#FAB453",
+              "roughness": 0.55,
+              "metalness": 0.7,
+              "texture": "plain"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  0,
+                  5,
+                  -37
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  0,
+                  5,
+                  -37
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  47
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 1 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                5.221940621268946,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -4.4,
+                  2.610970310634473,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -4.4,
+                  2.610970310634473,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 1 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                7.578059378731055,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  4.4,
+                  3.7890296893655275,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  4.4,
+                  3.7890296893655275,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 2 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                7.578059378731055,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -4.550000000000001,
+                  3.7890296893655275,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -4.550000000000001,
+                  3.7890296893655275,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 2 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.597568011283815,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  4.550000000000001,
+                  3.2987840056419073,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  4.550000000000001,
+                  3.2987840056419073,
+                  -4
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 3 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.597568011283815,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -4.7,
+                  3.2987840056419073,
+                  -8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -4.7,
+                  3.2987840056419073,
+                  -8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 3 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                5.057506015471606,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  4.7,
+                  2.528753007735803,
+                  -8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  4.7,
+                  2.528753007735803,
+                  -8
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 4 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                5.057506015471606,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -4.8500000000000005,
+                  2.528753007735803,
+                  -12
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -4.8500000000000005,
+                  2.528753007735803,
+                  -12
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 4 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                7.319781238206305,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  4.8500000000000005,
+                  3.6598906191031526,
+                  -12
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  4.8500000000000005,
+                  3.6598906191031526,
+                  -12
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 5 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                7.319781238206305,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -5,
+                  3.6598906191031526,
+                  -16
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -5,
+                  3.6598906191031526,
+                  -16
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 5 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.97696587933846,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  5,
+                  3.48848293966923,
+                  -16
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  5,
+                  3.48848293966923,
+                  -16
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 6 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.97696587933846,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -5.15,
+                  3.48848293966923,
+                  -20
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -5.15,
+                  3.48848293966923,
+                  -20
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 6 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                5.000013710829015,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  5.15,
+                  2.5000068554145076,
+                  -20
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  5.15,
+                  2.5000068554145076,
+                  -20
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 7 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                5.000013710829015,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -5.300000000000001,
+                  2.5000068554145076,
+                  -24
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -5.300000000000001,
+                  2.5000068554145076,
+                  -24
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 7 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.988233851557298,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  5.300000000000001,
+                  3.494116925778649,
+                  -24
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  5.300000000000001,
+                  3.494116925778649,
+                  -24
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 8 L",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                6.988233851557298,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  -5.45,
+                  3.494116925778649,
+                  -28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  -5.45,
+                  3.494116925778649,
+                  -28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          },
+          {
+            "name": "Spire 8 R",
+            "geometry": {
+              "kind": "pillar",
+              "size": [
+                1.48,
+                7.310402976219963,
+                1.72
+              ]
+            },
+            "material": {
+              "color": "#A95037",
+              "roughness": 0.55,
+              "metalness": 0.1,
+              "texture": "stone"
+            },
+            "keys": [
+              {
+                "at": 0,
+                "position": [
+                  5.45,
+                  3.6552014881099817,
+                  -28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              },
+              {
+                "at": 1,
+                "position": [
+                  5.45,
+                  3.6552014881099817,
+                  -28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": 1
+              }
+            ]
+          }
+        ]
+      },
+      "layers": [
+        {
+          "kind": "type",
+          "text": "THE SUN GATE",
+          "from": {
+            "x": 76,
+            "y": 595,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 595,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#FFEED0",
+          "face": "serif",
+          "start": 20,
+          "end": 130,
+          "size": 44,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "text": "D U S K    /    0 1",
+          "from": {
+            "x": 78,
+            "y": 643,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 78,
+            "y": 643,
+            "scale": 1,
+            "angle": 0
+          },
+          "color": "#FFEED0",
+          "face": "label",
+          "start": 28,
+          "end": 130,
+          "size": 15,
+          "align": "left",
+          "enter": "fade",
+          "values": []
+        }
+      ]
+    }
+  ]
+}

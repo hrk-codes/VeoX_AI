@@ -5,16 +5,17 @@ import type {FastifyInstance} from 'fastify';
 import {parseComposition} from '../../rendering/composition.ts';
 import {HyperFramesRenderer} from '../../rendering/hyperframes.ts';
 import {planFilm} from '../creative/film.ts';
+import {planWorld} from '../creative/world.ts';
 import {BriefError} from '../creative/fixture.ts';
 import {validateFilm} from '../../rendering/film.ts';
 
 // Keep standalone studies independent from project revisions and their approvals.
 export function registerStudy(app: FastifyInstance) {
   let running = false;
-  app.post<{Body:{prompt:string}}>('/api/films/plan',{schema:{body:{
-    type:'object',additionalProperties:false,required:['prompt'],properties:{prompt:{type:'string',minLength:1,maxLength:1600}},
+  app.post<{Body:{prompt:string;three?:boolean}}>('/api/films/plan',{schema:{body:{
+    type:'object',additionalProperties:false,required:['prompt'],properties:{prompt:{type:'string',minLength:1,maxLength:1600},three:{type:'boolean'}},
   }}},async(request,reply)=>{
-    try { return await planFilm(request.body.prompt); }
+    try { return request.body.three?planWorld(request.body.prompt):await planFilm(request.body.prompt); }
     catch(error) { return reply.code(422).send({error:error instanceof BriefError?error.message:'Try a shorter direction with plain text.'}); }
   });
   app.post('/api/films/render',{bodyLimit:196608},async(request,reply)=>{
@@ -27,7 +28,7 @@ export function registerStudy(app: FastifyInstance) {
     running=true;
     let directory:string|undefined;
     try {
-      directory=await mkdtemp(join(tmpdir(),'veox-2d-'));
+      directory=await mkdtemp(join(tmpdir(),'veox-film-'));
       const result=await new HyperFramesRenderer().renderFilm(request.body,join(directory,'film.mp4'),controller.signal);
       return reply.type('video/mp4').send(await readFile(result.output));
     } catch {

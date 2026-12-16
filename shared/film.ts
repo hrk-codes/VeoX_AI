@@ -10,6 +10,7 @@ export type Layer = {
   enter:'none'|'rise'|'pop'|'letters'|'fade'; values:number[];
 };
 export type Shot = {
+  world?:import('./world.ts').World;
   name:string; frames:number; background:string; transition:typeof transitions[number];
   camera:{from:Pose; to:Pose}; layers:Layer[];
 };
