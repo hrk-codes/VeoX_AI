@@ -127,6 +127,16 @@ Rechecked the local pinned trees on 16 December 2026. In HyperFrames `3b13ee8c26
 
 No package changes. The installed direct tools include HyperFrames Core 0.10.45, Playwright Core 1.66.0 and Ajv 8.20.0. The exported [metrics](docs/stage-08/moon-metrics.json) record Chrome 158.0.8127.109 and FFmpeg 9.1. The same local license and distribution boundaries apply.
 
+## Stage 10 · Provider interfaces reviewed on 16 December 2026
+
+No new npm dependencies. The API uses Node 24 fetch and FormData. [Cloudflare setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) documents account and token requirements. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) lists the free allowance. [FLUX.2 Klein 4B](https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/) and the [multipart sample](https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/) support generating and editing with a small binary reference. The [model card](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) lists Apache 2.0 for the weights. Hosted usage and output rights require separate review.
+
+Google describes [Gemini TTS](https://aistudio.google.com/docs/speech-generation) using v1beta interactions. The adapter requests audio with Kore and disables stored interaction state. [Standard pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash-lite-tts) lists free-tier access to Gemini 3.8 Flash-Lite TTS. [Additional terms](https://aistudio.google.com/docs/terms) include age, region and data restrictions. Free-tier inputs may be used for product improvement. No production SaaS clearance is implied.
+
+The [simulated transport test](tests/media.test.ts) checks request and response handling with local test data. It cannot validate account access, deployed model behavior, quality or charges. The local path uses Windows System.Speech and FFmpeg 9.1. Review redistribution rights before external use.
+
+The [live asset report](docs/stage-10/cloud/report.json) confirms the configured Gemini model returned five WAV clips and Cloudflare returned two images. One extra Gemini request was rate-limited. [Both attempts](docs/stage-10/cloud/verification.json) are included in the count. The provider outputs established access on the configured accounts and the observed usage. Neither provided an invoice amount.
+
 ## Stage 09 · Three.js in the film renderer
 
 The installed [three 0.187.0](https://registry.npmjs.org/three/0.187.0) matches the [r187 release](https://github.com/mrdoob/three.js/tree/7e89746a687bb88271253698fa108b1dd59825d0). The [lockfile](package-lock.json) pins the npm integrity digest. Both [capture reports](docs/stage-09) record revision 187. The research checkout described above is a separate development snapshot.

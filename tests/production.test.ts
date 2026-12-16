@@ -100,6 +100,15 @@ test('Chrome interrupts a live render, reloads, resumes and plays the verified e
     const hashes = await decodeHashes(file);
     for (const start of [0,60,120]) assert.ok(new Set(hashes.slice(start,start+60)).size>45);
     console.log('Chrome played through end. Verified download',info,digest);
+    const mix=origin+'/api/media/mix';
+    const input={source:{projectId:done.projectId,runId:done.id},
+      track:{lines:done.clips.map(()=>''),voice:'none',captions:false,music:true,effects:true,artwork:'',edit:'',freeOnly:false}};
+    assert.equal((await other.request.post(mix,{headers,data:input})).status(),404);
+    await page.locator('.mix-toggle').click();
+    await page.locator('.soundtrack select').selectOption('none');
+    await button('Create narrated copy').click();
+    await page.getByLabel('Narrated preview').waitFor();
+    assert.deepEqual((await current()).candidate,done.candidate);
     await page.setViewportSize({width:390,height:844});
     assert.equal(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth),true);
     assert.deepEqual(errors,[]);

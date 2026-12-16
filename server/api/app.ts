@@ -10,6 +10,7 @@ import {registerReview} from './review.ts';
 import {registerProduction} from './production.ts';
 import {ProductionError} from '../jobs/production.ts';
 import {registerStudy} from './study.ts';
+import {registerMixes} from './mixes.ts';
 import {registerCreative} from './creative.ts';
 
 const missing = {error: 'Project or asset not found.'};
@@ -105,7 +106,9 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
     }
   });
 
-  registerStudy(app);
+  const renderLock={running:false};
+  registerStudy(app,renderLock);
+  registerMixes(app,config,pool,storage,renderLock);
   registerProduction(app,pool,storage,config.sessionSecret);
   registerReview(app,pool,storage,config.sessionSecret);
   registerCreative(app, config, pool);

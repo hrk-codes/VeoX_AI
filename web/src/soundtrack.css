@@ -1,0 +1,15 @@
+.soundtrack {margin:4px 0;min-width:0;font-size:13px}
+.soundtrack .mix-toggle {display:flex;width:100%;justify-content:space-between;padding:12px 15px;background:#20272b;color:var(--mint);border:1px solid #334541}
+.soundtrack fieldset {min-width:0;display:grid;gap:14px;margin:8px 0;border:1px solid var(--line);border-radius:9px;padding:16px;max-height:none}
+.mix-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mix-grid>div,.mix-result {display:grid;align-content:start;gap:10px;min-width:0}
+.mix-grid h3 {font-size:14px}
+.mix-grid label {display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.soundtrack select,.soundtrack input:not([type=checkbox]) {background:#101215;color:white;border:1px solid #3a3e47;border-radius:6px;min-width:0;width:100%;padding:8px}
+.soundtrack label.mix-check {display:flex;align-items:center;gap:8px;font-size:13px;color:#e1e6ed;cursor:pointer}
+.soundtrack .mix-check input[type=checkbox] {width:16px;height:16px;accent-color:var(--mint);flex:none}
+.mix-foot,.mix-links {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mix-links {justify-content:start;gap:16px;color:var(--mint)}
+.mix-links a:hover {text-decoration:underline}
+.soundtrack .mix-result video {display:block;width:100%;max-height:55vh;background:black;border-radius:8px;aspect-ratio:16/9}
+@media(max-width:650px){.mix-grid{grid-template-columns:minmax(0,1fr)}.soundtrack fieldset{padding:10px}}

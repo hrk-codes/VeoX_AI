@@ -1,5 +1,11 @@
 # VeoX AI
 
+**Stage 10 ready for review** · [Play the Cloudflare and Gemini film](docs/stage-10/cloud/firefly.mp4) · [Provider setup, flowchart and verification](docs/STAGE_10.md) · [Local narrated sample](docs/stage-10/firefly.mp4)
+
+Run `npm.cmd run verify:media` to verify the delivered video offline, including audio, timestamps and captions.
+
+Open **Soundtrack & AI visuals** under a film or a completed storyboard export. Select a voice, edit each narration line and choose music, effects or subtitles. Create a separate mix and save its video, captions and usage report. Local testing requires Windows Zira and FFmpeg. Run `npm.cmd run media:status` to check provider settings without printing secrets. Credentials alone do not start generation.
+
 Open **3D studio** in the header or **Projects → Open 3D studio** on a phone. Drag the preview to orbit a model, select **2D layers** to edit titles, then **Render MP4**. Download JSON before closing to keep the editable data. This local editor requires WebGL 2 and uses a limited English planner.
 
 [Stage 09 walkthrough and flowchart](docs/STAGE_09.md) · [Form 35](docs/stage-09/product.mp4) · [The Sun Gate](docs/stage-09/journey.mp4)

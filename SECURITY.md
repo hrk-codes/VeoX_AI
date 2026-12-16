@@ -1,4 +1,10 @@
-# Security · Local workspace through Stage 09
+# Security · Local workspace through Stage 10
+
+The optional mix endpoint requires the existing mutation header and origin checks. Only completed current productions are eligible for storyboard mixing. The API checks ownership and run identity before reading the source and again before returning the copy. Standalone film inputs use the existing schema. Source video, API keys and project identifiers are excluded from cloud request bodies.
+
+Keep credentials in the ignored local `.env`. No client-side key or `VITE_` prefix. Cloudflare receives an image prompt and, for an edit, the generated reference and edit direction. Google receives selected narration lines. Use non-sensitive inputs only. Per-mix confirmation is required. It cannot detect whether the provider account has billing enabled. Confirm free-only account settings before sending. No automatic retry or redirect. Cancellation cannot undo a request already sent.
+
+Provider media and hash metadata persist in the private local asset directory. Project caches live under the project directory. Standalone caches are scoped by browser owner, and CLI examples use `.local/stage-10/cache`. No automatic expiry. Keep those private. The downloaded report includes caption text. Mixes are local development features. Before hosting, review authorization, quotas, media decoder isolation and retention.
 
 The 3D studio shares the standalone film routes, request limits and render lock. Only the 3D path enables WebGL in capture. It submits typed values for built-in geometry, lighting, texture names and keyframes. The server rejects unknown properties, external texture URLs and script fields. Only trusted local code is bundled. The preview runs in the editor, while export runs offline in the isolated Chrome frame. A GPU driver and WebGL implementation are part of the trusted environment. Schema limits reduce load but do not guarantee a memory budget. No external API keys are needed.
 

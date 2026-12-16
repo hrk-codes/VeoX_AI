@@ -5,6 +5,8 @@ import {paintFilm} from '../../shared/paint.js';
 import {worldDirections} from '../../shared/world.ts';
 import type {Stage} from '../../shared/world-render.js';
 import {WorldControls} from './WorldControls.tsx';
+import {Soundtrack} from './Soundtrack.tsx';
+import {defaultLines} from '../../shared/media.ts';
 import {request} from './api.ts';
 import {Icon} from './Icon.tsx';
 import './film.css';
@@ -112,7 +114,7 @@ export function FilmEditor({busy,lock,three=false}:{busy:boolean;lock:(on:boolea
     <div className="film-presets">
       {Object.values(three?worldDirections:directions).map((value,i)=><button key={value} disabled={disabled}
         aria-pressed={prompt===value} onClick={()=>load(value)}>{three?['Form 35','The Sun Gate'][i]:templates[i]}</button>)}
-      <small>Development fixture · Silent video</small>
+      <small>Development fixture · Silent base</small>
     </div>
     <div className="film-prompt">
       <input aria-label={three?'3D direction':'2D direction'} value={prompt} maxLength={1600} disabled={disabled}
@@ -213,16 +215,18 @@ export function FilmEditor({busy,lock,three=false}:{busy:boolean;lock:(on:boolea
         </>}
       </fieldset>
     </div>}
+    {film&&<Soundtrack key={planId} source={{film}} lines={defaultLines(film)}
+      disabled={disabled||playing} lock={lock} frames={film.scenes.map(s=>s.frames)}/>}
     {film&&<footer>
       <small>{film.width} × {film.height} · 30 fps · {film.frames} frames<br/>Keep edits with a JSON download before closing.</small>
       <div className="film-actions">
         <a className="button" download="composition.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(film,null,2))}>Download JSON</a>
-        {busy?<button className="button" onClick={()=>abort.current?.abort()}>Cancel render</button>:
+        {busy?(abort.current?<button className="button" onClick={()=>abort.current?.abort()}>Cancel render</button>:null):
           video?<a className="button primary" download="film.mp4" href={video}>Download MP4</a>:
           <button className="button primary" disabled={loading||film.scenes.some(s=>s.layers.some(l=>l.kind==='type'&&!l.text.trim()))}
             onClick={render}><Icon name="export" size={16}/>Render MP4</button>}
       </div>
     </footer>}
-    {busy&&<p role="status">Rendering locally with HyperFrames and FFmpeg. Keep this window open.</p>}
+    {busy&&abort.current&&<p role="status">Rendering locally with HyperFrames and FFmpeg. Keep this window open.</p>}
   </section>;
 }

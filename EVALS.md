@@ -1,5 +1,9 @@
 # Stage 05 · Prompt adherence
 
+## Stage 10 · Narration and asset checks
+
+Compare the [local sample](docs/stage-10/firefly.mp4) with the [live generation](docs/stage-10/cloud/firefly.mp4). Five timed speech sources matched the decoded mix at the scheduled offsets. The [verification record](docs/stage-10/cloud/verification.json) includes the correlation per line. The generated character keeps its pose, palette and setting between the two pictures. The animated character has different proportions and a scarf. Judge voice delivery and continuity during creative review. The [media suite](tests/media.test.ts) tests failures using a simulated transport. [Chrome](tests/media-browser.test.ts) exercises a separate local ten-second edit.
+
 **15 December 2026** · [Test log](docs/stage-05-terminal.txt) · [Studio walkthrough](docs/STAGE_05.md)
 
 The default planner is a **development fixture**. Its four curated treatments and keyword rules make these deterministic regression checks. They do not measure a language model’s creative quality or generalization. The fixture was selected because this workspace had no configured model. No cloud service, new model download or payment was involved.

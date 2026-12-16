@@ -79,3 +79,11 @@ Reuse HyperFrames Core, Canvas 2D, Playwright and FFmpeg. The three examples use
 On 16 December 2026 the owner requested the next stage after Stage 08 and asked to continue it. The supplied Stage 09 brief specifies Three.js. Use version 0.187.0 inside the existing film timeline, HyperFrames capture and FFmpeg export. Retain the MIT notice. The two local demos use original procedural models, screen-space titles and the current 720p film format. This leaves saved projects, review locks, hosting and renderer selection unchanged.
 
 The question about free API keys is a request for guidance. Provider selection, sharing inputs outside this machine, spending and Stage 10 remain pending. No keys or accounts were configured.
+
+## D12 · Stage 10 provider selection
+
+On 16 December 2026 the owner explicitly requested Stage 10 and chose “Cloudflare Free images and edits + Gemini free-tier narration”. The scope covers image directions, a generated reference for the closing edit and selected script lines for speech. It grants no paid usage, public distribution, model training, voice cloning or hosting change. Cloud actions require a free-plan confirmation per mix. The local CLI sample was tested with Windows speech and original procedural audio. This separate offline check makes no claim about either provider's results.
+
+Use FLUX.2 Klein 4B for generation and reference editing and Gemini 3.8 Flash-Lite TTS with the prebuilt Kore voice. Preserve the current timeline and keep source renders immutable. Use FFmpeg for still motion, sound and container assembly. A separate hosted generative video model and commercial release remain undecided. [Provider evidence](UPSTREAM_SOURCES.md) · [Manual checks](docs/STAGE_10.md)
+
+On 16 December 2026 the owner confirmed billing disabled and explicitly requested completion using real generation. This authorized the Stage 10 demonstration with the two selected providers. Both returned usable assets. The 429 during generation prompted a local limit of four uncached voice requests per 62 seconds per process. This is a precaution and does not define a provider quota. No automatic retries, charges or distribution were authorized.

@@ -1,0 +1,135 @@
+
+> veox-ai@0.2.0 render:media
+> node scripts/media.ts cloud --confirm-free
+
+Configured locally (presence only) { windows: true, cloudflare: true, gemini: true }
+{
+  action: 'reuse',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  elapsedMs: 2
+}
+{
+  action: 'reuse',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  elapsedMs: 1
+}
+{
+  action: 'reuse',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  elapsedMs: 1
+}
+{
+  action: 'reuse',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  elapsedMs: 2
+}
+{
+  action: 'request',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  external: true
+}
+{
+  action: 'generated',
+  kind: 'speech',
+  model: 'gemini-3.8-flash-lite-tts',
+  elapsedMs: 2765
+}
+{
+  action: 'request',
+  kind: 'text-to-image',
+  model: '@cf/black-forest-labs/flux-2-klein-4b',
+  external: true
+}
+{
+  action: 'generated',
+  kind: 'text-to-image',
+  model: '@cf/black-forest-labs/flux-2-klein-4b',
+  elapsedMs: 6612
+}
+{
+  action: 'request',
+  kind: 'image-edit',
+  model: '@cf/black-forest-labs/flux-2-klein-4b',
+  external: true
+}
+{
+  action: 'generated',
+  kind: 'image-edit',
+  model: '@cf/black-forest-labs/flux-2-klein-4b',
+  elapsedMs: 5489
+}
+Captured 1/600 frames
+Captured 60/600 frames
+Captured 120/600 frames
+Captured 180/600 frames
+Captured 240/600 frames
+Captured 300/600 frames
+Captured 360/600 frames
+Captured 420/600 frames
+Captured 480/600 frames
+Captured 540/600 frames
+Captured 600/600 frames
+{
+  width: 1280,
+  height: 720,
+  fps: 30,
+  decodedFrames: 780,
+  durationSeconds: 26,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 25.966667,
+  bytes: 8288220
+} {
+  codec_name: 'aac',
+  sample_rate: '48000',
+  channels: 2,
+  duration: '26.000000'
+} [
+  {
+    line: 'Pip followed the last light of summer.',
+    shot: 1,
+    startMs: 3220,
+    endMs: 6169,
+    originalMs: 2949,
+    tempo: 1
+  },
+  {
+    line: 'Then the path went dark.',
+    shot: 2,
+    startMs: 7220,
+    endMs: 8822,
+    originalMs: 1602,
+    tempo: 1
+  },
+  {
+    line: 'He blinked a little hello.',
+    shot: 3,
+    startMs: 11220,
+    endMs: 13016,
+    originalMs: 1796,
+    tempo: 1
+  },
+  {
+    line: 'Across the reeds, a light blinked back.',
+    shot: 4,
+    startMs: 15220,
+    endMs: 18145,
+    originalMs: 2925,
+    tempo: 1
+  },
+  {
+    line: 'Home was a hundred little hellos.',
+    shot: 5,
+    startMs: 19220,
+    endMs: 22670,
+    originalMs: 3450,
+    tempo: 1
+  }
+] Chrome ended true External calls 3 Billed USD null Time ms 93115
+Saved to D:\VeoX AI\.local\stage-10\cloud

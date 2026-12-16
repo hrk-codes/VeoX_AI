@@ -1,6 +1,6 @@
 # VeoX AI · Start here
 
-**Stages 01–09 · 16 December 2026**
+**Stages 01–10 delivered for review · 16 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
@@ -8,7 +8,9 @@ The goal is a production tool where a person can describe a video by text or voi
 
 The local studio turns submitted text or corrected English voice transcripts into new storyboard projects. Planning uses a labeled development fixture. Transcription runs locally on Windows by explicit request. The creative specification, timing and usage persist in PostgreSQL and the worker’s private JSON manifest. Motion Study remains available as a separate rendering sample. The studio now generates 960 × 540 illustrated PNGs in offline Chrome. Scene edits, feedback, versions and approvals persist by scene ID. Opening an existing storyboard generates missing previews. Export now runs silent 960 × 540 storyboard production with explicit manual, assisted or autonomous permissions. The worker tracks checkpoints, bounded retries, cancellation and recovery by revision. The production panel shows live updates and verified playback.
 
-Open **2D studio** for layered animation or **3D studio** for an editable product, landscape or basic shape. Both use local rules, a common 1280 × 720 film timeline and silent MP4 export. The 3D preview requires WebGL 2. Save a JSON copy before closing either editor. These standalone films do not modify saved storyboards or their approval history. Stop at Stage 09 for visual review. No external keys are required.
+Open **2D studio** for layered animation or **3D studio** for an editable product, landscape or basic shape. Both use local rules, a common 1280 × 720 film timeline and silent base export. The 3D preview requires WebGL 2. Save a JSON copy before closing either editor. These standalone films do not modify saved storyboards or their approval history.
+
+Stage 10 adds an optional soundtrack and illustrated opening and closing shots to a separate copy. The owner chose Cloudflare Free for artwork and Gemini Free for narration. Both providers produced live assets for the [26-second hybrid film](docs/stage-10/cloud/firefly.mp4). See [the walkthrough](docs/STAGE_10.md) and use `npm.cmd run verify:media` for an offline check. Further hosted exports need their own free-plan confirmation.
 
 | If you want to… | Open |
 |---|---|

@@ -1,0 +1,241 @@
+{
+  "source": "005fa790127c840eff7a4bc6ffb579174d55c218c896085f8505524120ebbf77",
+  "sha256": "94e96fe4aee1481e02568eb11e1df21079b1e2582a611d4a8f2106fef207c771",
+  "visual": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 780,
+    "durationSeconds": 26,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 25.966667,
+    "bytes": 8288220
+  },
+  "sound": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "26.000000"
+  },
+  "cuts": [
+    0,
+    90,
+    210,
+    330,
+    450,
+    570,
+    690
+  ],
+  "cues": [
+    {
+      "line": "Pip followed the last light of summer.",
+      "shot": 1,
+      "startMs": 3220,
+      "endMs": 6169,
+      "originalMs": 2949,
+      "tempo": 1
+    },
+    {
+      "line": "Then the path went dark.",
+      "shot": 2,
+      "startMs": 7220,
+      "endMs": 8822,
+      "originalMs": 1602,
+      "tempo": 1
+    },
+    {
+      "line": "He blinked a little hello.",
+      "shot": 3,
+      "startMs": 11220,
+      "endMs": 13016,
+      "originalMs": 1796,
+      "tempo": 1
+    },
+    {
+      "line": "Across the reeds, a light blinked back.",
+      "shot": 4,
+      "startMs": 15220,
+      "endMs": 18145,
+      "originalMs": 2925,
+      "tempo": 1
+    },
+    {
+      "line": "Home was a hundred little hellos.",
+      "shot": 5,
+      "startMs": 19220,
+      "endMs": 22670,
+      "originalMs": 3450,
+      "tempo": 1
+    }
+  ],
+  "captions": true,
+  "requests": [
+    {
+      "kind": "speech",
+      "model": "gemini-3.8-flash-lite-tts",
+      "rights": "Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.",
+      "sourceHash": "e85074b894e409c9b514795aa467faa6d87fc9d497cc0e5476fa19e210babc73",
+      "sha256": "3b7e5fc665c30266685a7801cf851b0eecf2745927ad5de5303c41216d82a827",
+      "created": "2026-12-16T10:03:37.461Z",
+      "usage": {
+        "characters": 38,
+        "total_tokens": 83,
+        "total_input_tokens": 9,
+        "total_output_tokens": 74
+      },
+      "reused": true,
+      "elapsedMs": 2,
+      "external": true
+    },
+    {
+      "kind": "speech",
+      "model": "gemini-3.8-flash-lite-tts",
+      "rights": "Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.",
+      "sourceHash": "c2b211bf9d7826fc1ac2d0f7d50b7c725b6da2b87c7d30ec9b12a93f289f9837",
+      "sha256": "1fe3231db3887c8572dfa237a409270cf5d1badb2617e8aa5dae05d14b1e895f",
+      "created": "2026-12-16T10:03:39.769Z",
+      "usage": {
+        "characters": 24,
+        "total_tokens": 48,
+        "total_input_tokens": 7,
+        "total_output_tokens": 41
+      },
+      "reused": true,
+      "elapsedMs": 1,
+      "external": true
+    },
+    {
+      "kind": "speech",
+      "model": "gemini-3.8-flash-lite-tts",
+      "rights": "Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.",
+      "sourceHash": "65896d35350057f37848c2497f89c27308406f63abd52fac1aca2b8eca933331",
+      "sha256": "a45c750ee6a2aa69e2e735b560c835e6d3b2a48df90686be0b335005c5c8b2e5",
+      "created": "2026-12-16T10:03:42.278Z",
+      "usage": {
+        "characters": 26,
+        "total_tokens": 52,
+        "total_input_tokens": 7,
+        "total_output_tokens": 45
+      },
+      "reused": true,
+      "elapsedMs": 1,
+      "external": true
+    },
+    {
+      "kind": "speech",
+      "model": "gemini-3.8-flash-lite-tts",
+      "rights": "Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.",
+      "sourceHash": "4b43a5f7a09c1fa73d9548685ac7a68d923a4c1f9dab4cf7188bd43a99ff5cc3",
+      "sha256": "dd2235158900ce2fba4d524de6abc1b787408cd1b20b14919621f7f93c9e4c0b",
+      "created": "2026-12-16T10:03:44.899Z",
+      "usage": {
+        "characters": 39,
+        "total_tokens": 84,
+        "total_input_tokens": 10,
+        "total_output_tokens": 74
+      },
+      "reused": true,
+      "elapsedMs": 2,
+      "external": true
+    },
+    {
+      "kind": "speech",
+      "model": "gemini-3.8-flash-lite-tts",
+      "rights": "Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.",
+      "sourceHash": "b7a5397d058383c0571d718d324657504936089bad0b6af27be916c97e51bde2",
+      "sha256": "34a3e625d246d664132ae9510aec0f7b9b721dc83859d4b08fa5e1c37398f137",
+      "created": "2026-12-16T10:04:56.846Z",
+      "usage": {
+        "characters": 33,
+        "total_tokens": 96,
+        "total_input_tokens": 9,
+        "total_output_tokens": 87
+      },
+      "reused": false,
+      "elapsedMs": 2765,
+      "external": true
+    },
+    {
+      "kind": "text-to-image",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "rights": "FLUX.2 klein 4B weights Apache-2.0. Cloudflare terms apply. Review output and reference rights.",
+      "sourceHash": "c58e94bd8959cd35df0c8b031ddd3287a03f49a511c962511d5903b2668a6cd8",
+      "sha256": "1cf3b011c797d45ddc74f06f07778cbb8c264beed71e296c416131cdf5db03b8",
+      "created": "2026-12-16T10:05:03.539Z",
+      "usage": {
+        "images": 1,
+        "referenceImages": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "reused": false,
+      "elapsedMs": 6612,
+      "external": true
+    },
+    {
+      "kind": "image-edit",
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "rights": "FLUX.2 klein 4B weights Apache-2.0. Cloudflare terms apply. Review output and reference rights.",
+      "sourceHash": "6271da999b803ad4a7215fe7d2c0ac2d7df28b6c2677ce47c7c7f6d4e0bff700",
+      "sha256": "30fbce590c31f41e431efc6c3e7d90af82d997020c3853dd436b6d1bcda42321",
+      "created": "2026-12-16T10:05:11.545Z",
+      "usage": {
+        "images": 1,
+        "referenceImages": 1,
+        "width": 1280,
+        "height": 720
+      },
+      "referenceHash": "1cf3b011c797d45ddc74f06f07778cbb8c264beed71e296c416131cdf5db03b8",
+      "reused": false,
+      "elapsedMs": 5489,
+      "external": true
+    }
+  ],
+  "externalRequests": 3,
+  "estimatedUSD": 0,
+  "billedUSD": null,
+  "costBasis": "Free plan confirmed by operator. Verify quota and actual billing on the provider dashboards.",
+  "music": true,
+  "effects": true,
+  "scoreRights": "Original VeoX procedural audio",
+  "elapsedMs": 93115,
+  "playback": {
+    "duration": 26,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.312,
+        "luma": 50.04327417695477
+      },
+      {
+        "time": 2.08,
+        "luma": 51.84426440329203
+      },
+      {
+        "time": 9.542,
+        "luma": 56.588284465019896
+      },
+      {
+        "time": 12.48,
+        "luma": 60.829025205760466
+      },
+      {
+        "time": 18.122,
+        "luma": 55.7080761316861
+      },
+      {
+        "time": 21.32,
+        "luma": 72.52887088477331
+      },
+      {
+        "time": 25.48,
+        "luma": 50.797325102880734
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  }
+}

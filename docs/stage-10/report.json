@@ -1,0 +1,189 @@
+{
+  "source": "005fa790127c840eff7a4bc6ffb579174d55c218c896085f8505524120ebbf77",
+  "sha256": "4003790e8219bf2d4068a67620e84ce90b73a8bc1e5cebec535b595101995fef",
+  "visual": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 600,
+    "durationSeconds": 20,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 19.966667,
+    "bytes": 6069170
+  },
+  "sound": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "20.000000"
+  },
+  "cuts": [
+    0,
+    120,
+    240,
+    360,
+    480
+  ],
+  "cues": [
+    {
+      "line": "Pip followed the last light of summer.",
+      "shot": 1,
+      "startMs": 220,
+      "endMs": 2923,
+      "originalMs": 2703,
+      "tempo": 1
+    },
+    {
+      "line": "Then the path went dark.",
+      "shot": 2,
+      "startMs": 4220,
+      "endMs": 6313,
+      "originalMs": 2093,
+      "tempo": 1
+    },
+    {
+      "line": "He blinked a little hello.",
+      "shot": 3,
+      "startMs": 8220,
+      "endMs": 10283,
+      "originalMs": 2063,
+      "tempo": 1
+    },
+    {
+      "line": "Across the reeds, a light blinked back.",
+      "shot": 4,
+      "startMs": 12220,
+      "endMs": 15553,
+      "originalMs": 3333,
+      "tempo": 1
+    },
+    {
+      "line": "Home was a hundred little hellos.",
+      "shot": 5,
+      "startMs": 16220,
+      "endMs": 18863,
+      "originalMs": 2643,
+      "tempo": 1
+    }
+  ],
+  "captions": true,
+  "requests": [
+    {
+      "kind": "speech",
+      "model": "Microsoft Zira Desktop",
+      "rights": "Windows installed voice. Local development review only. Check rights before distribution.",
+      "sourceHash": "59a517235a5031bfef83268d99f7532255c870f6ed7217db495988dda84a604c",
+      "sha256": "e3ccf740965e2a0b52b5caabdfc0bc8b0ed7b061898e16f98a7cf6747a5d376d",
+      "created": "2026-12-16T09:51:14.724Z",
+      "usage": {
+        "characters": 38
+      },
+      "reused": false,
+      "elapsedMs": 1694,
+      "external": false
+    },
+    {
+      "kind": "speech",
+      "model": "Microsoft Zira Desktop",
+      "rights": "Windows installed voice. Local development review only. Check rights before distribution.",
+      "sourceHash": "fad3796f2baa393e1f337aafed1b273e0e89f44c89d17168dff172f35a462047",
+      "sha256": "ffbbcab09bc2e024f08d3d0753e8f06f951c2832b2b97a743c60a885fc0f1f70",
+      "created": "2026-12-16T09:51:15.542Z",
+      "usage": {
+        "characters": 24
+      },
+      "reused": false,
+      "elapsedMs": 606,
+      "external": false
+    },
+    {
+      "kind": "speech",
+      "model": "Microsoft Zira Desktop",
+      "rights": "Windows installed voice. Local development review only. Check rights before distribution.",
+      "sourceHash": "db33ac03d71c636aab7c4c8e878c1ea882e10789fdab32b8d77e5bd96f064f84",
+      "sha256": "34a2ddfa693e4ac23868a2eded17201fe8930c92d8e7e241884fcec00c3d27a8",
+      "created": "2026-12-16T09:51:16.277Z",
+      "usage": {
+        "characters": 26
+      },
+      "reused": false,
+      "elapsedMs": 625,
+      "external": false
+    },
+    {
+      "kind": "speech",
+      "model": "Microsoft Zira Desktop",
+      "rights": "Windows installed voice. Local development review only. Check rights before distribution.",
+      "sourceHash": "75e005f160a2512201eafd1cb9bd7ebfcdd8c318414550d0b6607494bf6c1278",
+      "sha256": "313f63e9005cca87b77bda275ddd7001728f6571a3d3f503ab243f69e3b1f5f9",
+      "created": "2026-12-16T09:51:17.040Z",
+      "usage": {
+        "characters": 39
+      },
+      "reused": false,
+      "elapsedMs": 647,
+      "external": false
+    },
+    {
+      "kind": "speech",
+      "model": "Microsoft Zira Desktop",
+      "rights": "Windows installed voice. Local development review only. Check rights before distribution.",
+      "sourceHash": "61a76d13d3b82b6bd0fa6fcdb509e9769973aae3a3dd437bba4d3425398b448c",
+      "sha256": "6ff2dcfd7c5b090f40355ed0454dc247481a96106df3ab4a411a35bc7fce5bf7",
+      "created": "2026-12-16T09:51:20.202Z",
+      "usage": {
+        "characters": 33
+      },
+      "reused": false,
+      "elapsedMs": 549,
+      "external": false
+    }
+  ],
+  "externalRequests": 0,
+  "estimatedUSD": 0,
+  "billedUSD": 0,
+  "costBasis": "No external requests.",
+  "music": true,
+  "effects": true,
+  "scoreRights": "Original VeoX procedural audio",
+  "elapsedMs": 70129,
+  "playback": {
+    "duration": 20,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.24,
+        "luma": 86.45852623456732
+      },
+      {
+        "time": 1.6,
+        "luma": 87.57844650205689
+      },
+      {
+        "time": 7.34,
+        "luma": 56.83198302469067
+      },
+      {
+        "time": 9.6,
+        "luma": 59.2531507201635
+      },
+      {
+        "time": 13.94,
+        "luma": 57.00520833333265
+      },
+      {
+        "time": 16.399999,
+        "luma": 67.76774691357964
+      },
+      {
+        "time": 19.6,
+        "luma": 69.59805812757159
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  }
+}

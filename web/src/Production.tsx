@@ -5,6 +5,7 @@ import type {Project} from '../../shared/projects.ts';
 import {request} from './api.ts';
 import {Icon} from './Icon.tsx';
 import './production.css';
+import {Soundtrack} from './Soundtrack.tsx';
 
 const descriptions = {
   manual:'Choose scene motion, approve the composition and review playback before export.',
@@ -106,6 +107,9 @@ export function ProductionPanel({project,online}:{project:Project;online:boolean
           <time dateTime={at}>{new Date(at).toTimeString().slice(0,8)}</time>{text}</li>).reverse()}</ol>
       </div>
     </div>}
+    {run?.state==='complete'&&run.revision===revision&&<Soundtrack key={run.id}
+      source={{projectId:id,runId:run.id}} frames={run.clips.map(c=>c.frames)}
+      lines={run.clips.map((clip,i)=>project.creative?.storyboard.scenes[i]?.narration??clip.title)}/>}
     {error && <p role="alert">{error}</p>}
     {view?.previous.map(p=><a key={p.id} className="choice" href={moviePath({projectId:id,id:p.id})}
       download={'veox-r'+p.revision+'.mp4'}>Download revision {p.revision} MP4</a>)}

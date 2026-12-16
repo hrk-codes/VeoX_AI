@@ -1,6 +1,18 @@
 # Progress · 16 December 2026
 
-**Stage 09 delivered for visual review.**
+**Stage 10 delivered for creative review.**
+
+## Stage 10 · Multimedia and generative intelligence
+
+[Setup and flowchart](docs/STAGE_10.md) · [Local narrated test](docs/stage-10/firefly.mp4) · [Usage and timing](docs/stage-10/report.json) · [Build and test results](docs/stage-10/verification.txt)
+
+**Live generation, 16 December 2026.** The owner confirmed billing was disabled and requested real generation. Removed a pasted label from the local account ID and restarted the idle server. Gemini returned four WAV clips before a 429. The resumed export reused all four and generated the fifth line. Cloudflare generated an opening and a reference-based ending. The [hybrid MP4](docs/stage-10/cloud/firefly.mp4) passed 780 distinct frames, timestamp, subtitle, voice placement and playback checks. The seven successful assets included 363 reported Gemini tokens and two generated images. Free-plan estimate $0. No independent invoice total was available.
+
+Added per-process speech pacing and a regression test. The [post-generation build, five media tests, browser mix and offline verification](docs/stage-10/cloud/tests.txt) passed. [Compare the seven shots](docs/stage-10/cloud/frames.png). The character design differs between the generated illustrations and the scarf-wearing animated character.
+
+Implemented an optional separate mix for the 2D editor, 3D editor and completed storyboard productions. Verified local narration, original music and effects, five embedded and downloadable subtitle cues, 600 decoded frames, 20 seconds of stereo audio and Chrome playback. The local demo made zero cloud requests. The build passed with the existing Three.js chunk warning. All 26 tests across nine suites passed. Simulated provider responses exercised the request formats, reference editing, camera motion, rate-limit failure and cache reuse. Production checks included denial to another browser and preservation of the completed source.
+
+Local credentials remain in the ignored environment. No spending or Stage 11 work was authorized.
 
 ## Stage 09 · 3D video production
 
@@ -101,4 +113,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stage 10 would add provider choices, generated assets, audio, subtitles and usage reporting. Await visual review and separate authorization. No hosted provider or spending is approved.
+Stop for creative review. Stage 11 optimization and evaluation require separate authorization.

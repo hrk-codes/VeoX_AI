@@ -1,12 +1,18 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 09 adds Three.js to the film timeline.**
+**Status · Stage 10 adds an optional multimedia export verified with live Cloudflare and Gemini output.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+### Stage 10 · Multimedia export
+
+The [soundtrack panel](web/src/Soundtrack.tsx) submits the film data or a completed project run ID with a separate [track specification](shared/media.ts). The [API](server/api/mixes.ts) checks permissions, active revision, consent and limits, then creates a private temporary folder. It shares the study render lock. A mix is a separate request and leaves the durable workflow and release approvals unchanged.
+
+The [coordinator](server/media/produce.ts) uses [image and voice adapters](server/media/providers.ts), [camera motion and encoding](server/media/video.ts) and [score and caption functions](server/media/audio.ts). Asset keys include kind, model, input and reference digest. Completed assets retain origin, review notes, usage and SHA-256. A 30 fps timeline maps each frame to 1,600 stereo sample positions at 48 kHz. Capture runs offline. Network calls belong to the API process. Results return as an MP4, optional WebVTT and JSON in a multipart response. Browser downloads remain separate from the source plan. [Walkthrough](docs/STAGE_10.md)
 
 ### Stage 09 · Hybrid film
 

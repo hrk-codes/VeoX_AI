@@ -1,5 +1,9 @@
 # VeoX AI · Studio design
 
+**Stage 10 · 16 December 2026** · [Soundtrack panel](docs/stage-10/studio.png)
+
+Expand Soundtrack & AI visuals below the scene strip or a completed storyboard. Scene numbers and durations connect the narration fields to the playhead. Optional image directions show the time added. Review the cloud disclosure before rendering. The separate playback area keeps the original export accessible.
+
 **Stage 09 · 16 December 2026** · [Product](docs/stage-09/studio.png) · [Orbit and finish edit](docs/stage-09/edited.png) · [Landscape](docs/stage-09/journey-studio.png)
 
 Drag on the picture for direct camera control. Orbit and elevation sliders provide the same adjustments by keyboard. The inspector separates 3D scene settings from 2D titles. Both follow the selected shot. Reset view clears orbit, elevation and zoom while keeping the camera path. Selecting a new plan resets object and key selection.

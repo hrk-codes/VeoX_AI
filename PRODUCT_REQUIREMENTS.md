@@ -34,6 +34,8 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 - **Stage 08** delivers editable 2D primitives, validated prompt-driven composition data, camera and character movement, animated charts, typography, transitions and three distinct 30-second MP4s. Inspect [films, timing and visual limitations](docs/STAGE_08.md) before authorizing the next stage.
 - **Stage 09** delivers validated objects, materials, textures, lighting, cameras, transforms, animation keys and environments. Verify editable WebGL depth, timed 2D overlays, an exported colour change, a product showcase and a continuous camera move. [Examples, measured performance and limits](docs/STAGE_09.md)
 
+- **Stage 10** delivers editable speech per scene, generated artwork and reference editing, local motion, music, effects, caption synchronization, private asset reuse and provider usage reports. Compare the local and cloud films. Hosted costs remain estimates without provider billing records. [Scope, choices and test steps](docs/STAGE_10.md)
+
 ## Open product decisions
 
 Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. Fixture usage does not establish production costs, throughput, quality scores or service levels.

@@ -10,8 +10,7 @@ import {BriefError} from '../creative/fixture.ts';
 import {validateFilm} from '../../rendering/film.ts';
 
 // Keep standalone studies independent from project revisions and their approvals.
-export function registerStudy(app: FastifyInstance) {
-  let running = false;
+export function registerStudy(app: FastifyInstance, lock={running:false}) {
   app.post<{Body:{prompt:string;three?:boolean}}>('/api/films/plan',{schema:{body:{
     type:'object',additionalProperties:false,required:['prompt'],properties:{prompt:{type:'string',minLength:1,maxLength:1600},three:{type:'boolean'}},
   }}},async(request,reply)=>{
@@ -21,11 +20,11 @@ export function registerStudy(app: FastifyInstance) {
   app.post('/api/films/render',{bodyLimit:196608},async(request,reply)=>{
     try { validateFilm(request.body); }
     catch { return reply.code(422).send({error:'Check layer text, timing, colors and scene lengths.'}); }
-    if (running) return reply.code(409).send({error:'Another study is rendering. Try again shortly.'});
+    if (lock.running) return reply.code(409).send({error:'Another study is rendering. Try again shortly.'});
     const controller = new AbortController();
     const abort=()=>controller.abort();
     reply.raw.once('close',abort);
-    running=true;
+    lock.running=true;
     let directory:string|undefined;
     try {
       directory=await mkdtemp(join(tmpdir(),'veox-film-'));
@@ -35,7 +34,7 @@ export function registerStudy(app: FastifyInstance) {
       return reply.code(500).send({error:'Could not render this composition. Check Chrome and FFmpeg.'});
     } finally {
       reply.raw.off('close',abort);
-      running=false;
+      lock.running=false;
       if(directory)await rm(directory,{recursive:true,force:true,maxRetries:2});
     }
   });
@@ -44,8 +43,8 @@ export function registerStudy(app: FastifyInstance) {
     if (request.body !== undefined || Object.keys(request.query as object).length) {
       return reply.code(400).send({error: 'The motion study accepts no inputs.'});
     }
-    if (running) return reply.code(409).send({error: 'A local render is already in progress.'});
-    running = true;
+    if (lock.running) return reply.code(409).send({error: 'A local render is already in progress.'});
+    lock.running = true;
     let directory: string | undefined;
     try {
       const source = new URL('../../rendering/fixtures/stage-03.json', import.meta.url);
@@ -57,7 +56,7 @@ export function registerStudy(app: FastifyInstance) {
       request.log.error({errorType: (error as Error).name}, 'Study render failed.');
       return reply.code(500).send({error: 'Render failed. Check Chrome and FFmpeg with npm run render:proof.'});
     } finally {
-      running = false;
+      lock.running = false;
       if (directory) await rm(directory, {recursive: true, force: true, maxRetries: 2});
     }
   });

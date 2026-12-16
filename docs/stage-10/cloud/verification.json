@@ -1,0 +1,73 @@
+{
+  "sha256": "94e96fe4aee1481e02568eb11e1df21079b1e2582a611d4a8f2106fef207c771",
+  "inspection": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 780,
+    "durationSeconds": 26,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 25.966667,
+    "bytes": 8288220
+  },
+  "decodedUniqueByShot": [
+    90,
+    120,
+    120,
+    120,
+    120,
+    120,
+    90
+  ],
+  "distinctFrames": 780,
+  "captionsMatch": true,
+  "peakDb": -2.8,
+  "meanDb": -18.9,
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "26.000000"
+  },
+  "gemini": {
+    "success": 5,
+    "rateLimited": 1,
+    "inputTokens": 42,
+    "outputTokens": 321,
+    "totalTokens": 363
+  },
+  "cloudflare": {
+    "created": 1,
+    "edited": 1,
+    "referenceSize": [
+      480,
+      270
+    ],
+    "outputSize": [
+      1280,
+      720
+    ]
+  },
+  "callsByAttempt": [
+    {
+      "speech": 4,
+      "rejected429": 1
+    },
+    {
+      "cachedSpeech": 4,
+      "speech": 1,
+      "images": 2
+    }
+  ],
+  "estimatedUsd": 0,
+  "billedUsd": null,
+  "speechCorrelationByCue": [
+    0.9954,
+    0.9931,
+    0.9971,
+    0.9941,
+    0.9959
+  ]
+}
