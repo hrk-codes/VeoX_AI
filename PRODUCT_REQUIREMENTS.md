@@ -36,6 +36,10 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 
 - **Stage 10** delivers editable speech per scene, generated artwork and reference editing, local motion, music, effects, caption synchronization, private asset reuse and provider usage reports. Compare the local and cloud films. Hosted costs remain estimates without provider billing records. [Scope, choices and test steps](docs/STAGE_10.md)
 
+## Stage 11 · Cost and quality acceptance
+
+An edit must preserve locked artwork and unchanged decoded shot frames. Use only verified matching prior segments and keep the original review, cancellation, lease and release rules. A feedback-only revision can reuse every range. A mix can set a hard limit on hosted requests, including zero. Separate observed token usage, external cost estimates, unknown invoices and local work. Provide an offline benchmark, private workspace totals and human review with no automatic creative score. [Acceptance checks](EVALS.md) · [Cost scope](COST_MODEL.md)
+
 ## Open product decisions
 
 Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. Fixture usage does not establish production costs, throughput, quality scores or service levels.

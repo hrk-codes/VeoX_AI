@@ -10,13 +10,14 @@ export type Track = {
   artwork:string;
   edit:string;
   freeOnly:boolean;
+  maxRequests?:number;
 };
 export type Availability={cloudflare:boolean;gemini:boolean;windows:boolean};
 export type Cue={line:string;shot:number;startMs:number;endMs:number;originalMs:number;tempo:number};
 export const openingFrames=90;
 export const usesCloud=(t:Track)=>Boolean(t.artwork.trim())||t.voice==='gemini';
 export const maximumRequests=(t:Track)=>Number(!!t.artwork.trim())+Number(!!t.edit.trim())+
-  (t.voice==='gemini'?t.lines.filter(l=>l.trim()).length:0);
+  (t.voice==='gemini'?new Set(t.lines.map(l=>l.trim()).filter(Boolean)).size:0);
 
 export function defaultLines(film:Film) {
   const examples:Record<string,string[]>={

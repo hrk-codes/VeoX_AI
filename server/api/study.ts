@@ -8,9 +8,12 @@ import {planFilm} from '../creative/film.ts';
 import {planWorld} from '../creative/world.ts';
 import {BriefError} from '../creative/fixture.ts';
 import {validateFilm} from '../../rendering/film.ts';
+import {silentBase} from '../media/base.ts';
+import type {Config} from '../config.ts';
+import {browserOwner} from './session.ts';
 
 // Keep standalone studies independent from project revisions and their approvals.
-export function registerStudy(app: FastifyInstance, lock={running:false}) {
+export function registerStudy(app: FastifyInstance,config:Config, lock={running:false}) {
   app.post<{Body:{prompt:string;three?:boolean}}>('/api/films/plan',{schema:{body:{
     type:'object',additionalProperties:false,required:['prompt'],properties:{prompt:{type:'string',minLength:1,maxLength:1600},three:{type:'boolean'}},
   }}},async(request,reply)=>{
@@ -28,8 +31,10 @@ export function registerStudy(app: FastifyInstance, lock={running:false}) {
     let directory:string|undefined;
     try {
       directory=await mkdtemp(join(tmpdir(),'veox-film-'));
-      const result=await new HyperFramesRenderer().renderFilm(request.body,join(directory,'film.mp4'),controller.signal);
-      return reply.type('video/mp4').send(await readFile(result.output));
+      const output=join(directory,'film.mp4');
+      const owner=browserOwner(request,reply,config.sessionSecret);
+      const hit=await silentBase(request.body,output,controller.signal,join(config.assetRoot,'mixes',owner));
+      return reply.header('X-VeoX-Cache',hit?'hit':'miss').type('video/mp4').send(await readFile(output));
     } catch {
       return reply.code(500).send({error:'Could not render this composition. Check Chrome and FFmpeg.'});
     } finally {

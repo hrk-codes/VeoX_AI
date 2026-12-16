@@ -491,8 +491,22 @@ for (const mode of ['manual','assisted']) {
     console.log(mode,finished.events.map(e=>e.text));
     await post(scene,{action:'feedback',feedback:'Keep this framing.',revision:2});
     assert.deepEqual((await view()).previous,[{id:finished.id,revision:2}]);
+    const stats=async()=> (await app.inject({url:'/api/evaluations',headers})).json();
+    assert.equal((await stats()).completed,1);
+    assert.equal((await app.inject('/api/evaluations')).json().runs,0);
+    if(mode==='assisted'){
+      await writeFile(join(directory,'assets',finished.projectId,finished.segments[0].file.id+'.mp4'),'damaged');
+      assert.equal((await start('autonomous',3)).statusCode,200);
+      for(let i=0;i<7;i++)await step();
+      const fixed=(await view()).run!;
+      assert.equal(fixed.state,'complete');
+      assert.equal(fixed.segments[0].reused,false);
+      assert.notEqual(fixed.segments[0].file.id,finished.segments[0].file.id);
+      assert.equal((await stats()).completed,2);
+    }
     assert.equal((await app.inject({url,headers})).statusCode,200);
     assert.equal((await app.inject({method:'DELETE',url:path,headers})).statusCode,204);
+    assert.equal((await stats()).runs,0);
     assert.equal((await app.inject({url,headers})).statusCode,404);
   });
 }

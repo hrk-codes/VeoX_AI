@@ -14,7 +14,8 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 08 · Advanced 2D | Delivered for creative review | Play the three films, edit a layer, verify timing and export |
 | 09 · 3D production | Delivered for visual review | Orbit a model, edit a shot and verify two hybrid videos |
 | 10 · Multimedia and generative intelligence | Delivered for creative review | Local mix, Cloudflare images and edits, Gemini narration, timed captions and cost evidence |
-| 11 · Optimization, cost intelligence and evaluations | Awaiting authorization | Review measured performance, quality and generation costs |
+| 11 · Optimization, cost intelligence and evaluations | Delivered for review | Verify one-scene regeneration, cost limits, cache integrity, dashboard and evaluation evidence |
+| 12 · Production-grade SaaS | Awaiting authorization | Review hosting, authentication, retention and operating requirements before deployment work |
 
 ## Stage 01 · Review package
 
@@ -74,6 +75,10 @@ On 16 December 2026 the owner asked for the next stage after Stage 08. [Review t
 ## Stage 10 · Multimedia and generative intelligence
 
 The owner authorized Stage 10 on 16 December 2026 and selected free-tier Cloudflare images and edits plus Gemini narration. [Review the live demonstration and reproduce the checks](docs/STAGE_10.md). Stop for creative review. Paid generation and Stage 11 remain outside this stage.
+
+## Stage 11 · Optimization, cost intelligence and evaluations
+
+Authorized on 16 December 2026. [Compare the two renders](docs/STAGE_11.md) and verify the [measurement limits](COST_MODEL.md). Stop for human review before Stage 12.
 
 ## Standing teaching format
 

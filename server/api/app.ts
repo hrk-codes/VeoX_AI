@@ -107,7 +107,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   const renderLock={running:false};
-  registerStudy(app,renderLock);
+  registerStudy(app,config,renderLock);
   registerMixes(app,config,pool,storage,renderLock);
   registerProduction(app,pool,storage,config.sessionSecret);
   registerReview(app,pool,storage,config.sessionSecret);

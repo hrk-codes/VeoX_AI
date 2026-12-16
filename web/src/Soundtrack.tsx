@@ -88,7 +88,12 @@ export function Soundtrack({source,lines,frames,disabled,lock}:Props){
         {cloud&&<>
           <p>{remoteImages?'Cloudflare receives image directions and the generated reference for edits. ':''}
           {track.voice==='gemini'?'Google receives narration lines. Free-tier content may improve Google products. ':''}
-          Up to {maximumRequests(track)} requests. Use only non-sensitive inputs.</p>
+          Up to {maximumRequests(track)} unique requests before cache checks. Use only non-sensitive inputs.</p>
+          <label>Cloud request limit for this mix
+            <input type="number" min="0" max="14" step="1" value={track.maxRequests??maximumRequests(track)}
+              onChange={e=>change({maxRequests:Math.min(14,Math.max(0,Math.trunc(Number(e.target.value))))})}/>
+          </label>
+          <small>Set 0 for cache only. If the mix needs more requests, it stops before sending any.</small>
           <label className="mix-check"><input type="checkbox" checked={confirmed===key}
             onChange={e=>confirm(e.target.checked?key:'')}/>I confirm free plans with billing off and approve these requests for this mix.</label>
         </>}

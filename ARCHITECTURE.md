@@ -1,6 +1,14 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 10 adds an optional multimedia export verified with live Cloudflare and Gemini output.**
+**Status · Stage 11 adds local incremental rendering, request budgeting and evaluations.**
+
+## Revision reuse and measurement
+
+Each production is still owned by one project revision. The [worker](server/jobs/produce.ts) looks up a matching segment from a completed earlier revision of the same active project and owner. The [key](rendering/cache.ts) covers the PNG digest, effective motion, local offset, length, output profile and renderer identity. Renderer identity fingerprints the capture and template sources, runtime, browser installation metadata and encoder version once per process. Restart the worker and API after tool or code updates. Extend the key if clip rendering ever reads neighbours or global time.
+
+Every hit rechecks byte count and SHA-256. The same lease and revision transaction commits hits and misses. Reuse shares an immutable project file reference, so independent deletion of segment files would be unsafe. Project cleanup is the unit of deletion. Existing payloads lack keys and remain usable. The worker still joins the ranges and verifies every frame before release. No new schema or service.
+
+The [standalone cache](server/media/base.ts) fingerprints compiled film HTML and runtime, including the Three.js bundle when used. An atomic private file holds the latest silent master with input and output hashes. The [mix](server/media/produce.ts) preflights verified hosted misses and applies a second limit at generation. [Owner metrics](server/api/evaluations.ts) and the [recorded demonstration](web/public/stage-11/) have separate data sources. See [flowchart](docs/STAGE_11.md).
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 

@@ -1,4 +1,8 @@
-# Security · Local workspace through Stage 10
+# Security · Local workspace through Stage 11
+
+Segment reuse never crosses project or owner boundaries. An old segment requires a completed source revision, matching dependencies and verified bytes. The lease and approval gates remain active. Keep local cache metadata and files private and trusted. Digests detect accidental damage but cannot defend against a writer who replaces both.
+
+The most recent standalone silent master persists under the private owner mix cache or CLI cache until replacement or manual cleanup. The public dashboard assets contain only the fixed water-cycle fixture. `GET /api/evaluations` returns counters for the signed browser owner. Session mix counters expire on API restart or eviction. Review notes stay in browser local storage until cleared, independently of project storage. Avoid sensitive review text. The per-mix request ceiling complements explicit consent and cannot enforce a provider account budget.
 
 The optional mix endpoint requires the existing mutation header and origin checks. Only completed current productions are eligible for storyboard mixing. The API checks ownership and run identity before reading the source and again before returning the copy. Standalone film inputs use the existing schema. Source video, API keys and project identifiers are excluded from cloud request bodies.
 

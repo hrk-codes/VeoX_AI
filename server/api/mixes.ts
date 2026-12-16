@@ -13,8 +13,10 @@ import {productionView,ProductionError} from '../jobs/production.ts';
 import {availability,MediaError,providers} from '../media/providers.ts';
 import {produceMedia} from '../media/produce.ts';
 import {browserOwner} from './session.ts';
+import {registerEvaluations} from './evaluations.ts';
 
 export function registerMixes(app:FastifyInstance,config:Config,pool:Pool,storage:LocalStorage,lock:{running:boolean}){
+  const trackMix=registerEvaluations(app,pool,config.sessionSecret);
   app.get('/api/media/providers',async()=>availability());
   app.post<{Body:{source:Source;track:Track}}>('/api/media/mix',{bodyLimit:212992,schema:{body:{
     type:'object',required:['source','track'],additionalProperties:false,properties:{
@@ -32,6 +34,8 @@ export function registerMixes(app:FastifyInstance,config:Config,pool:Pool,storag
     const cancel=()=>controller.abort();
     reply.raw.once('close',cancel);
     lock.running=true;
+    const meter=trackMix(owner);
+    let completed=false,baseHit=false;
     let dir:string|undefined;
     try{
       async function current(projectId:string,runId:string){
@@ -52,20 +56,24 @@ export function registerMixes(app:FastifyInstance,config:Config,pool:Pool,storag
       dir=await mkdtemp(join(tmpdir(),'veox-mix-'));
       const cache='film' in source?join(config.assetRoot,'mixes',owner):join(config.assetRoot,source.projectId,'mixes');
       const result=await produceMedia({source:input,track,dir,cache,ready:availability(),providers:providers(),
-        signal:controller.signal,log:event=>req.log.info(event,'media')});
+        signal:controller.signal,log:event=>{meter.asset(event);req.log.info(event,'media');}});
+      baseHit=result.report.baseReused;
       if('projectId' in source)await current(source.projectId,source.runId);
       const data=new FormData();
       data.append('video',new Blob([new Uint8Array(await readFile(result.file))],{type:'video/mp4'}),'mix.mp4');
       data.append('report',JSON.stringify(result.report));
       if(result.vtt)data.append('captions',result.vtt);
       const payload=new Response(data);
-      return reply.type(payload.headers.get('content-type')!).send(Buffer.from(await payload.arrayBuffer()));
+      const response=Buffer.from(await payload.arrayBuffer());
+      completed=true;
+      return reply.type(payload.headers.get('content-type')!).send(response);
     }catch(error){
       if(error instanceof MediaError)return reply.code(422).send({error:error.message});
       if(error instanceof ProductionError)throw error;
       if(!controller.signal.aborted)req.log.error({type:(error as Error).name},'media mix failed');
       return reply.code(500).send({error:'Mix failed. Check FFmpeg, Chrome and the local output folder.'});
     }finally{
+      meter.finish(completed,baseHit);
       lock.running=false;
       reply.raw.off('close',cancel);
       if(dir)await rm(dir,{recursive:true,force:true,maxRetries:3});

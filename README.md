@@ -1,6 +1,10 @@
 # VeoX AI
 
-**Stage 10 ready for review** · [Play the Cloudflare and Gemini film](docs/stage-10/cloud/firefly.mp4) · [Provider setup, flowchart and verification](docs/STAGE_10.md) · [Local narrated sample](docs/stage-10/firefly.mp4)
+**Stage 11 ready for review** · [Walkthrough and flowchart](docs/STAGE_11.md) · [Dashboard](docs/stage-11/dashboard.png) · [Costs](COST_MODEL.md) · [Evaluations](EVALS.md)
+
+Open **Settings → Costs & performance** for the measured example, your workspace counters and creative review. Run `npm.cmd run eval:production` offline to verify the evidence or `npm.cmd run bench:production` with PostgreSQL running to repeat the experiment. No new environment settings or dependencies since Stage 10.
+
+**Stage 10** · [Play the Cloudflare and Gemini film](docs/stage-10/cloud/firefly.mp4) · [Provider setup, flowchart and verification](docs/STAGE_10.md) · [Local narrated sample](docs/stage-10/firefly.mp4)
 
 Run `npm.cmd run verify:media` to verify the delivered video offline, including audio, timestamps and captions.
 

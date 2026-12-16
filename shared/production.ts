@@ -10,7 +10,7 @@ export type Clip = {
   sceneId:string; title:string; start:number; frames:number; image:Artifact;
   effect:'rise'|'cloud'|'rain'|'steam'|'field'|'glow';
 };
-export type Segment = {start:number; frames:number; file:Artifact};
+export type Segment = {start:number; frames:number; file:Artifact; key?:string; reused?:boolean; renderMs?:number};
 export type Production = {
   id:string; projectId:string; revision:number; mode:Mode; budgetUSD:0;
   phase:Phase; state:RunState; sequence:number; attempt:number;

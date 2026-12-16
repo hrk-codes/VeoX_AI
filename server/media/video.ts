@@ -3,7 +3,7 @@ import {promisify} from 'node:util';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {mediaTool,minimalEnvironment} from '../../rendering/tools.ts';
-import {HyperFramesRenderer} from '../../rendering/hyperframes.ts';
+import {silentBase} from './base.ts';
 import type {Film} from '../../shared/film.ts';
 import {openingFrames} from '../../shared/media.ts';
 import {MediaError} from './providers.ts';
@@ -23,14 +23,12 @@ export async function converter(dir:string,signal:AbortSignal):Promise<Convert>{
   };
 }
 export interface Motion {
-  textPlanToVideo(film:Film,output:string,signal:AbortSignal):Promise<void>;
+  textPlanToVideo(film:Film,output:string,signal:AbortSignal,cache:string):Promise<boolean>;
   imageToVideo(image:string,name:string,width:number,height:number,reverse:boolean):Promise<void>;
 }
 export function motion(convert:Convert):Motion{
   return {
-    async textPlanToVideo(film,output,signal){
-      await new HyperFramesRenderer().renderFilm(film,output,signal);
-    },
+    textPlanToVideo:silentBase,
     async imageToVideo(image,name,width,height,reverse){
       const zoom=reverse?'1.09-0.09*on/89':'1+0.09*on/89';
       const filter='scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,'+

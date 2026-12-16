@@ -6,6 +6,7 @@ import {api} from './api.ts';
 import {Icon} from './Icon.tsx';
 import {Studio} from './Studio.tsx';
 import {FilmEditor} from './FilmEditor.tsx';
+import {Evaluations} from './Evaluations.tsx';
 import {Voice} from './Assistant.tsx';
 import {ProductionPanel} from './Production.tsx';
 import {Brief, PromptForm, UsageLine} from './Creative.tsx';
@@ -203,7 +204,7 @@ export function App() {
       <div className="tools">
         <button className="button film-launch" onClick={()=>openModal('film')}><Icon name="motion" size={16}/>2D studio</button>
         <button className="button film-launch" onClick={()=>openModal('world')}><Icon name="cube" size={16}/>3D studio</button>
-        <button className="cost" title="Provider costs" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>${cost}</button>
+        <button className="cost" title="Costs & performance" aria-label="Provider costs" onClick={() => openModal('cost')}><Icon name="coin" size={16}/>${cost}</button>
         <span className="divider"/>
         <button className="activity" title="Production activity" aria-label="Production activity" onClick={() => openModal('activity')}>
           <Icon name="activity"/><i className={rendering ? 'pulse' : online && !loadError && !renderError ? 'online' : ''}/>
@@ -246,9 +247,8 @@ export function App() {
     {modal === 'brief' && selected?.creative && <Modal heading="Creative brief" busy={false} onClose={close}>
       <Brief spec={selected.creative}/>
     </Modal>}
-    {modal === 'cost' && <Modal heading="Provider costs" busy={false} onClose={close}>
-      <p>${cost} in external charges across saved storyboards. Local hardware and power costs are excluded.</p>
-      {plans.map((plan,i) => <div key={i}><h4>{plan.storyboard.brief.title}</h4><UsageLine usage={plan.usage}/></div>)}
+    {modal === 'cost' && <Modal heading="Costs & performance" busy={false} onClose={close}>
+      <Evaluations plans={plans}/>
     </Modal>}
     {modal === 'activity' && <Modal heading="Production activity" busy={false} onClose={close}>
       <p>Database {health?.database ?? 'checking'}</p><p>Worker {health?.worker ?? 'checking'}</p>
@@ -266,7 +266,7 @@ export function App() {
       </select></label>
       <h4>Shortcuts</h4><p>Space plays or pauses. Use ← and → to step one frame. The clock shows minutes, seconds and frames.</p>
       <h4>Local session</h4><p>Text drafts and playback settings clear on reload. Saved projects stay in this browser profile.</p>
-      <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Provider costs <small>${cost}</small></button>
+      <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Costs &amp; performance <small>${cost}</small></button>
     </Modal>}
     {modal === 'export' && <Modal heading={selected?.creative ? 'Production & export' : selected ? 'Export project' : 'Export Motion Study'} busy={false} onClose={close}>
       {selected ? <>

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {defaultTrack} from '../shared/media.ts';
 import {availability,providers,voicePacer} from '../server/media/providers.ts';
 import {produceMedia,validateTrack} from '../server/media/produce.ts';
@@ -31,6 +31,7 @@ test('private configuration, cloud consent, timing and line bounds',()=>{
   assert.throws(()=>validateTrack(t,[90],availability({})),/unavailable/);
   assert.throws(()=>validateTrack({...t,edit:'blue'},[90],ready),/opening/);
   assert.throws(()=>validateTrack({...t,secret:'extra'},[90],ready));
+  for(const maxRequests of [15,-1,0.5,'0'])assert.throws(()=>validateTrack({...t,maxRequests},[90],ready));
   assert.throws(()=>validateTrack(t,[90,90],ready));
   assert.throws(()=>validateTrack({...t,lines:['x'.repeat(181)]},[90],ready));
   assert.throws(()=>validateTrack(t,[1801],ready));
@@ -85,7 +86,10 @@ test('simulated provider REST responses flow through real image animation, timin
     const job={dir,cache:join(dir,'cache'),ready,providers:providers(mock,transport),signal,
       source:{sourceId:'test',bytes:await readFile('docs/stage-07-demo.mp4'),lengths:[60,60,60],width:960,height:540},
       track:{...defaultTrack(['Test.','','Test.']),artwork:'a firefly',edit:'at sunset',voice:'gemini' as const,freeOnly:true}};
-    const {file,report}=await produceMedia(job);
+    await assert.rejects(produceMedia({...job,track:{...job.track,maxRequests:2}}),/Reserve 3/);
+    assert.equal(sent.length,0);
+    const {file,report}=await produceMedia({...job,track:{...job.track,maxRequests:3}});
+    assert.equal(report.reportedTokens,30);
     assert.deepEqual(sent,['voice','create','edit']);
     assert.equal(report.requests[1].reused,true);
     assert.equal(report.requests[3].referenceHash,report.requests[2].sha256);
@@ -98,7 +102,12 @@ test('simulated provider REST responses flow through real image animation, timin
     const {stdout}=await runTool(ff,['-v','error','-i',file,'-map','0:s','-f','webvtt','pipe:1']);
     assert.match(stdout,/03\.160/);
     assert.match(stdout,/Test\./);
-    assert.equal((await produceMedia(job)).report.externalRequests,0);
+    const warm=await produceMedia({...job,track:{...job.track,maxRequests:0}});
+    assert.equal(warm.report.externalRequests,0);
+    assert.equal(warm.report.reportedTokens,0);
+    await assert.rejects(produceMedia({...job,track:{...job.track,maxRequests:0,edit:'change'}}),/Reserve 1/);
+    await writeFile(join(job.cache,report.requests[0].sourceHash,'asset.bin'),'corrupt');
+    await assert.rejects(produceMedia(job),/integrity/);
     assert.equal(sent.length,3);
   }finally{await rm(dir,{recursive:true,force:true});}
 });

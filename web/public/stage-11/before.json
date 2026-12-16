@@ -1,0 +1,102 @@
+{
+  "startDate": "2026-12-16T10:19:25.167Z",
+  "input": {
+    "source": "text",
+    "prompt": "Explain the water cycle to children in 6 seconds. Blue and gold paper cutouts. No narration."
+  },
+  "planner": {
+    "provider": "fixture",
+    "model": "development-fixture-v1",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "costUSD": 0,
+    "elapsedMs": 4
+  },
+  "changed": [
+    false,
+    true,
+    false
+  ],
+  "rounds": [
+    {
+      "name": "original",
+      "elapsedMs": 19922,
+      "phases": {
+        "previews": 1140,
+        "assets": 20,
+        "composition": 4,
+        "rendering": 17814,
+        "assembly": 263,
+        "verification": 662,
+        "export": 14
+      },
+      "nodeCpuMs": 2547,
+      "frames": 180,
+      "rendered": 180,
+      "reusedFrames": 0,
+      "reused": [
+        false,
+        false,
+        false
+      ],
+      "bytes": 736460,
+      "unique": 180,
+      "sha256": "bc1e6fdbcd5f5927d8ab8b30cc09b5f30d8b97730a2cbe747bf6145c69fb9b5a",
+      "segments": [
+        "bc63103b4d524dbbd9df5c60b14d35a8bf406d804e8be7cdb93998700026a48e",
+        "0c1a455900559e633ffc72bc1c859370045f5c4d32e40adf3eefde0f3be9a92a",
+        "d64c46ab679d0ee33eedf0a7245e365bb599a21ed5e484c2518d8d65a3848a15"
+      ],
+      "previews": [
+        "764b0893180b11f3469bce756676df6cecb048456e4b3d850ced0dcc66775d61",
+        "bdbccb71578c64be23d3d6dfac73db3767cd4c9b3a1a649370f77334e2af519a",
+        "2e32901e929f03828e9e7720c4176b641fe3684769c77b9f821284eae8edcc31"
+      ],
+      "sceneHashes": [
+        "331e86073ec092f65460b36bd6472bbe2b88ff48fcaf8973cadc8cd335bcef86",
+        "8556e052f2e37c4da478608a52c62e19e36bcd9dcf76932fd0faaa3c064b618f",
+        "9adf90e23356f337dc24e8947efb072c14231eb9a6e7c278230f0aeb022ba3de"
+      ]
+    },
+    {
+      "name": "edited",
+      "elapsedMs": 17933,
+      "phases": {
+        "previews": 869,
+        "assets": 21,
+        "composition": 4,
+        "rendering": 16124,
+        "assembly": 262,
+        "verification": 645,
+        "export": 7
+      },
+      "nodeCpuMs": 2250,
+      "frames": 180,
+      "rendered": 180,
+      "reusedFrames": 0,
+      "reused": [
+        false,
+        false,
+        false
+      ],
+      "bytes": 741209,
+      "unique": 180,
+      "sha256": "3f52369a15859f70acfd50aa77e972c08cf487e38d209221a3057354002c71b1",
+      "segments": [
+        "bc63103b4d524dbbd9df5c60b14d35a8bf406d804e8be7cdb93998700026a48e",
+        "eec4856600c8c739681dcc3634f6f976a8e9ae80d57705988fcc187238dbfad4",
+        "d64c46ab679d0ee33eedf0a7245e365bb599a21ed5e484c2518d8d65a3848a15"
+      ],
+      "previews": [
+        "764b0893180b11f3469bce756676df6cecb048456e4b3d850ced0dcc66775d61",
+        "bb0aa38e205b574d1788e46d74b14f602f7e11ed1b3549e2cb597ff4a52b21c8",
+        "2e32901e929f03828e9e7720c4176b641fe3684769c77b9f821284eae8edcc31"
+      ],
+      "sceneHashes": [
+        "331e86073ec092f65460b36bd6472bbe2b88ff48fcaf8973cadc8cd335bcef86",
+        "e07de4ef2c5b3eeecf2538786413f49d13550beae13e9ee1eb1fcc8de94fdaa0",
+        "9adf90e23356f337dc24e8947efb072c14231eb9a6e7c278230f0aeb022ba3de"
+      ]
+    }
+  ]
+}

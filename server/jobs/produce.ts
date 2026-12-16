@@ -6,7 +6,8 @@ import type {Pool} from 'pg';
 import {HyperFramesRenderer} from '../../rendering/hyperframes.ts';
 import {mediaTool, runTool} from '../../rendering/tools.ts';
 import {inspectVideo} from '../../rendering/verify.ts';
-import type {Artifact, Clip, Production} from '../../shared/production.ts';
+import type {Artifact, Clip, Production, Segment} from '../../shared/production.ts';
+import {rendererIdentity,segmentKey} from '../../rendering/cache.ts';
 import {videoProfile} from '../../shared/production.ts';
 import {transaction} from '../db/pool.ts';
 import {findProject} from '../projects/repository.ts';
@@ -51,7 +52,26 @@ function effect(text:string):Clip['effect'] {
   return 'glow';
 }
 
-type Result = {message:string; media?:{id:string; bytes:Buffer; frames?:number}};
+type Result = {message:string; media?:Buffer; segment?:Omit<Segment,'file'> & {file?:Artifact}};
+
+async function lookup(pool:Pool,storage:LocalStorage,owner:string,run:Production,key:string,frames:number){
+  const {rows}=await pool.query<{part:Segment}>(`
+    SELECT part FROM productions r JOIN projects p ON p.id=r.project_id
+    CROSS JOIN LATERAL jsonb_array_elements(r.payload->'segments') AS s(part)
+    WHERE r.project_id=$1 AND p.owner_id=$2 AND p.deleted_at IS NULL AND r.revision<$3
+      AND r.payload->>'state'='complete' AND part->>'key'=$4
+    ORDER BY r.revision DESC LIMIT 1`,[run.projectId,owner,run.revision,key]);
+  const prior=rows[0]?.part;
+  if(prior?.frames!==frames)return;
+  try{
+    await storage.read(run.projectId,prior.file,'mp4');
+    return prior.file;
+  }catch(error){
+    if((error as NodeJS.ErrnoException).code!=='ENOENT' && !(error instanceof Error &&
+      error.message==='Stored asset failed integrity verification.'))throw error;
+    // A cache miss may cost local work, never an external request.
+  }
+}
 
 async function advance(pool:Pool, storage:LocalStorage, owner:string, run:Production,
   signal:AbortSignal, progress:(n:number)=>Promise<void>):Promise<Result> {
@@ -105,10 +125,15 @@ async function advance(pool:Pool, storage:LocalStorage, owner:string, run:Produc
       const clip = run.clips.find(c=>c.start<=run.progress && run.progress<c.start+c.frames)!;
       const offset = run.progress-clip.start;
       const frames = Math.min(240,clip.frames-offset);
+      const key=segmentKey(await rendererIdentity(),clip,offset,frames,run.motion);
+      const segment={start:run.progress,frames,key};
+      const prior=await lookup(pool,storage,owner,run,key,frames);
+      if(prior)return {message:'Reused frames '+(run.progress+1)+'–'+(run.progress+frames),
+        segment:{...segment,file:prior,reused:true,renderMs:0}};
       const picture = await storage.read(id,clip.image,'png');
-      await new HyperFramesRenderer().renderClip(clip,picture,offset,frames,run.motion,file,signal,progress);
+      const rendered=await new HyperFramesRenderer().renderClip(clip,picture,offset,frames,run.motion,file,signal,progress);
       return {message:'Saved frames '+(run.progress+1)+'–'+(run.progress+frames),
-        media:{id:randomUUID(),bytes:await readFile(file),frames}};
+        segment:{...segment,reused:false,renderMs:Math.round(rendered.elapsedMs)},media:await readFile(file)};
     }
     if (run.phase==='assembly') {
       let list = '';
@@ -122,7 +147,7 @@ async function advance(pool:Pool, storage:LocalStorage, owner:string, run:Produc
       await runTool(await mediaTool('ffmpeg'),['-nostdin','-v','error','-xerror','-f','concat','-safe','1','-i',
         playlist,'-c','copy','-video_track_timescale','30','-movflags','+faststart',file]);
       run.phase='verification';
-      return {message:'Assembled video · segments '+run.segments.length,media:{id:randomUUID(),bytes:await readFile(file)}};
+      return {message:'Assembled video · segments '+run.segments.length,media:await readFile(file)};
     }
     if (run.phase!=='verification') throw new Error('Unknown stage');
     await writeFile(file,await storage.read(id,run.candidate!,'mp4'));
@@ -174,15 +199,18 @@ export async function runProductionStep(pool:Pool, storage:LocalStorage, shutdow
         return before;
       }
       signal.throwIfAborted();
+      let file=result.segment?.file;
       if (result.media) {
-        const {id,bytes,frames} = result.media;
-        const meta = await storage.save(run.projectId,id,bytes,'mp4');
-        const file = {id,sha256:meta.sha256,size_bytes:meta.size};
-        if (frames) {
-          run.segments.push({start:run.progress,frames,file});
-          run.progress += frames;
-          if (run.progress===run.total) run.phase='assembly';
-        } else run.candidate=file;
+        const id=randomUUID();
+        const meta = await storage.save(run.projectId,id,result.media,'mp4');
+        file = {id,sha256:meta.sha256,size_bytes:meta.size};
+      }
+      if (result.segment && file) {
+        run.segments.push({...result.segment,file});
+        run.progress += result.segment.frames;
+        if (run.progress===run.total) run.phase='assembly';
+      } else if(file) {
+        run.candidate=file;
       }
       run.attempt = 0;
       await saveRun(client,run,run.checkpoint?'waiting':run.phase==='complete'?'complete':'queued',result.message);
