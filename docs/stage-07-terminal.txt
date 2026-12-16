@@ -1,0 +1,355 @@
+> veox-ai@0.2.0 build
+> npm run typecheck && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/assets/mark-BTED05o2.svg               0.14 kB │ gzip:  0.14 kB
+dist/web/index.html                             0.51 kB │ gzip:  0.33 kB
+dist/web/assets/stage-03-demo-Bk9MFLqA.mp4  2,797.97 kB
+dist/web/assets/index-Di-lHRNA.css             23.29 kB │ gzip:  6.31 kB
+dist/web/assets/index-BOceQjZj.js             277.56 kB │ gzip: 86.36 kB
+
+✓ built in 112ms
+
+
+> veox-ai@0.2.0 test
+> node --test --test-concurrency=1 tests/foundation.test.ts
+
+✔ study renderer rejects missing headers, other origins and custom inputs before launch (220.8597ms)
+✔ migrations are repeatable and health detects a fresh or stale worker (28.7781ms)
+✔ project and scene survive reconnect, manifest is verified, and deletion removes files and rows (105.2994ms)
+✔ a new API process retrieves the project written before restart (1690.7054ms)
+✔ invalid project data and cross-origin mutations are blocked before writes (32.7456ms)
+✔ separate browser identities cannot read, list, download or delete another project (57.7039ms)
+✔ only one worker can claim a job and an expired lease cannot publish after reassignment (80.7143ms)
+✔ a real storage failure rolls back publication and retries after backoff (48.5872ms)
+✔ persistently failing jobs stop after three tries and leave no published asset (48.1661ms)
+✔ deleting with a live lease cancels publication and cleans the domain records (43.05ms)
+✔ a changed manifest fails integrity checks (44.9873ms)
+✔ creative request persists a new owned plan and verified manifest, then deletes both (86.2278ms)
+✔ review preserves scene identities, checks ownership and rejects stale, invalid and unpreviewed decisions (62.7362ms)
+✔ bad prompts, oversize audio and invalid PCM cause no project writes (29.0231ms)
+✔ concurrent submissions plan once and bind the request to the original owner and prompt (40.2667ms)
+✔ production rejects excess spending, unapproved or rejected scenes, stale revisions and unauthorized controls (61.8871ms)
+manual [
+  'Saved text brief · scenes 1 · revision 2',
+  'All scenes approved · manual review · $0 limit',
+  'Started previews · attempt 1/3',
+  'Previews ready · 1 total · 1 reused',
+  'Started assets · attempt 1/3',
+  'Source images verified · choose scene motion',
+  'Cancelled by owner · verified checkpoints retained',
+  'Resumed by owner · saved segments 0',
+  'Owner chose still frames',
+  'Started composition · attempt 1/3',
+  'Composed at 30 fps · 15 f · still',
+  'Owner approved the composition for rendering',
+  'Started rendering · attempt 1/3',
+  'Saved frames 1–15',
+  'Started assembly · attempt 1/3',
+  'Assembled video · segments 1',
+  'Started verification · attempt 1/3',
+  'Verified timestamps · frames decoded 15',
+  'Owner approved local export',
+  'Started export · attempt 1/3',
+  'Local MP4 ready · $0 external charges'
+]
+✔ manual production preserves approval checkpoints through cancellation and releases verified video (2513.86ms)
+assisted [
+  'Saved text brief · scenes 1 · revision 2',
+  'All scenes approved · assisted review · $0 limit',
+  'Started previews · attempt 1/3',
+  'Previews ready · 1 total · 1 reused',
+  'Started assets · attempt 1/3',
+  'Source images verified · choose scene motion',
+  'Cancelled by owner · verified checkpoints retained',
+  'Resumed by owner · saved segments 0',
+  'Owner chose animated details',
+  'Started composition · attempt 1/3',
+  'Composed at 30 fps · 15 f · animated',
+  'Started rendering · attempt 1/3',
+  'Saved frames 1–15',
+  'Started assembly · attempt 1/3',
+  'Assembled video · segments 1',
+  'Started verification · attempt 1/3',
+  'Verified timestamps · frames decoded 15',
+  'Started export · attempt 1/3',
+  'Local MP4 ready · $0 external charges'
+]
+✔ assisted production preserves approval checkpoints through cancellation and releases verified video (2487.2904ms)
+Production step failed 9278223d-b8aa-40db-83d0-819a2d468317 assets Error ENOENT
+Production step failed 9278223d-b8aa-40db-83d0-819a2d468317 assets Error ENOENT
+Production step failed 9278223d-b8aa-40db-83d0-819a2d468317 assets Error ENOENT
+Crash and missing file recovery [
+  'Saved text brief · scenes 1 · revision 1',
+  'Authorized local motion for this storyboard only · $0 limit',
+  'Started previews · attempt 1/3',
+  'Recovered expired worker lease · 0 frames saved',
+  'Started previews · attempt 2/3',
+  'Previews ready · 1 total · 0 reused',
+  'Started assets · attempt 1/3',
+  'assets failed · retry in 2s',
+  'Started assets · attempt 2/3',
+  'assets failed · retry in 4s',
+  'Started assets · attempt 3/3',
+  'assets failed · check local files, Chrome and FFmpeg before resuming',
+  'Resumed by owner · saved segments 0',
+  'Started assets · attempt 1/3',
+  'Source images verified · authorized motion selected',
+  'Started composition · attempt 1/3',
+  'Composed at 30 fps · 15 f · animated',
+  'Started rendering · attempt 1/3',
+  'Saved frames 1–15',
+  'Started assembly · attempt 1/3',
+  'Assembled video · segments 1',
+  'Started verification · attempt 1/3',
+  'Verified timestamps · frames decoded 15',
+  'Started export · attempt 1/3',
+  'Local MP4 ready · $0 external charges'
+]
+✔ a killed worker is reclaimed and a missing PNG exhausts three attempts before owner recovery (20425.5276ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28763.5564
+
+
+> veox-ai@0.2.0 test:dev
+> node --test tests/dev.test.ts
+
+✔ startup distinguishes free ports, partial services and a healthy studio (51.4775ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.8338
+
+
+> veox-ai@0.2.0 test:creative
+> node --test tests/creative.test.ts
+
+✔ custom request preserves frame totals and adjusts timing, subject, style, color and sound (6.1495ms)
+✔ incorrect timeline, malformed colors, missing assets, extra fields and untrusted usage fail validation (1.2109ms)
+✔ local adapter contract reads supplied token counters and fails closed on malformed model output (20.8023ms)
+✔ duration and scene count limits are enforced before model use (2.0656ms)
+Windows Speech, synthetic input: Create a video about the water cycle for children
+✔ installed Windows Speech recognizes a synthetic English instruction without a microphone (1003.4219ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1239.3334
+
+
+> veox-ai@0.2.0 eval:creative
+> node scripts/eval-creative.ts
+
+{"label":"Educational","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":2,"title":"A Drop’s Journey","frames":450,"scenes":["Into the air","A cloud takes shape","Back to the lake"],"starts":[0,150,300]}
+{"label":"Emotional","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":0,"title":"In Her Handwriting","frames":720,"scenes":["The blue envelope","A familiar table","A new page"],"starts":[0,240,480]}
+{"label":"Commercial","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":0,"title":"Before the Rush","frames":360,"scenes":["First light","The pour","Out the door"],"starts":[0,120,240]}
+{"label":"Technical","validated":true,"provider":"fixture","model":"development-fixture-v1","inputTokens":0,"outputTokens":0,"costUSD":0,"elapsedMs":0,"title":"Inside an Electric Motor","frames":540,"scenes":["Expose the assembly","Trace the field","Follow the shaft"],"starts":[0,180,360]}
+PASS 4 development fixtures. No language model invoked. JSON in .local/stage-05.
+
+
+> veox-ai@0.2.0 test:render
+> node --test tests/rendering.test.ts
+
+✔ the Stage 03 fixture describes a continuous 10-second composition (1.4295ms)
+✔ missing, overlapping or unsupported timing fails before opening a browser (0.4551ms)
+✔ the composition schema rejects executable fields and markup (0.2036ms)
+✔ the adapter compiles local text and exact script hashes with outbound requests denied (8.0458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.4887
+
+
+> veox-ai@0.2.0 test:voice
+> node --test tests/voice.test.ts
+
+Synthetic speech recognized: Create a video about the water cycle for children
+✔ Windows synthetic voice through Chrome recording and correction into a 360-frame project (9585.2175ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10016.0845
+
+
+> veox-ai@0.2.0 test:review
+> node --test tests/review.test.ts
+
+Approve scene rev 2 versions [ 1, 1, 1 ] decisions [ 'approved', 'pending', 'pending' ] generated [ false, false, false ]
+Approve scene rev 3 versions [ 1, 1, 1 ] decisions [ 'approved', 'pending', 'approved' ] generated [ false, false, false ]
+Save changes rev 4 versions [ 1, 2, 1 ] decisions [ 'approved', 'pending', 'approved' ] generated [ false, true, false ]
+Scene 1 before 764b0893180b11f3469bce756676df6cecb048456e4b3d850ced0dcc66775d61 after 764b0893180b11f3469bce756676df6cecb048456e4b3d850ced0dcc66775d61
+Scene 2 before bdbccb71578c64be23d3d6dfac73db3767cd4c9b3a1a649370f77334e2af519a after 628768481c5f78ca6aec545af13ba027289492104c4135a834a30e96e83969ac
+Scene 3 before 2e32901e929f03828e9e7720c4176b641fe3684769c77b9f821284eae8edcc31 after 2e32901e929f03828e9e7720c4176b641fe3684769c77b9f821284eae8edcc31
+Reject scene rev 5 versions [ 1, 2, 1 ] decisions [ 'approved', 'rejected', 'approved' ] generated [ false, false, false ]
+Regenerate preview rev 6 versions [ 1, 3, 1 ] decisions [ 'approved', 'pending', 'approved' ] generated [ false, true, false ]
+Save feedback rev 7 versions [ 1, 3, 1 ] decisions [ 'approved', 'pending', 'approved' ] generated [ false, false, false ]
+Approve scene rev 8 versions [ 1, 3, 1 ] decisions [ 'approved', 'approved', 'approved' ] generated [ false, false, false ]
+Unlock scene rev 9 versions [ 1, 3, 1 ] decisions [ 'approved', 'pending', 'approved' ] generated [ false, false, false ]
+✔ Chrome edits only the middle preview and enforces scene decisions across reloads (10089.8824ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10654.7001
+
+
+> veox-ai@0.2.0 test:browser
+> node --test tests/browser.test.ts
+
+✔ Chrome creates, reopens, downloads and deletes a project through the local UI (5512.1026ms)
+✔ studio plays the shipped MP4 and synchronizes scene selection, seeking, drafts and downloads (4325.8048ms)
+✔ voice prompt records synthetic audio, plays locally and discards it (3631.8597ms)
+✔ sample stays usable on API failure and retries can restore project access (1432.2354ms)
+✔ storyboards open as saved projects, follow the timeline, export and preserve corrected text (9878.1273ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25422.1189
+
+
+> veox-ai@0.2.0 test:studio-render
+> node --test tests/studio-render.test.ts
+
+{
+  width: 1920,
+  height: 1080,
+  fps: 30,
+  decodedFrames: 300,
+  durationSeconds: 10,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 9.966667,
+  bytes: 2797896
+} SHA-256 cfc50c7d12be8c8dc656738ce1a048d57a47ade20992c6eeaa69c422ac3245a3
+Matches tracked MP4 on this machine: false
+✔ Export renders the trusted study through Fastify, downloads it and plays the result (44200.1892ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44599.4939
+
+
+> veox-ai@0.2.0 test:production
+> node --test --test-concurrency=1 tests/production.test.ts
+
+Interrupted during rendering at 75 frames. Retained {
+  file: {
+    id: 'a69445d1-9074-4767-a846-dcb5a16824a4',
+    sha256: 'bc63103b4d524dbbd9df5c60b14d35a8bf406d804e8be7cdb93998700026a48e',
+    size_bytes: 242402
+  },
+  start: 0,
+  frames: 60
+}
+2026-12-16T04:28:39.610Z Saved text brief · scenes 3 · revision 1
+2026-12-16T04:28:39.610Z Authorized local motion for this storyboard only · $0 limit
+2026-12-16T04:28:39.643Z Started previews · attempt 1/3
+2026-12-16T04:28:40.512Z Previews ready · 3 total · 3 reused
+2026-12-16T04:28:40.515Z Started assets · attempt 1/3
+2026-12-16T04:28:40.526Z Source images verified · authorized motion selected
+2026-12-16T04:28:40.530Z Started composition · attempt 1/3
+2026-12-16T04:28:40.534Z Composed at 30 fps · 180 f · animated
+2026-12-16T04:28:40.539Z Started rendering · attempt 1/3
+2026-12-16T04:28:44.316Z Saved frames 1–60
+2026-12-16T04:28:44.320Z Started rendering · attempt 1/3
+2026-12-16T04:28:46.099Z Cancelled by owner · verified checkpoints retained
+2026-12-16T04:28:46.629Z Resumed by owner · saved segments 1
+2026-12-16T04:28:46.839Z Started rendering · attempt 1/3
+2026-12-16T04:28:51.178Z Saved frames 61–120
+2026-12-16T04:28:51.181Z Started rendering · attempt 1/3
+2026-12-16T04:28:55.401Z Saved frames 121–180
+2026-12-16T04:28:55.408Z Started assembly · attempt 1/3
+2026-12-16T04:28:55.621Z Assembled video · segments 3
+2026-12-16T04:28:55.626Z Started verification · attempt 1/3
+2026-12-16T04:28:56.118Z Verified timestamps · frames decoded 180
+2026-12-16T04:28:56.122Z Started export · attempt 1/3
+2026-12-16T04:28:56.127Z Local MP4 ready · $0 external charges
+Chrome played through end. Verified download {
+  width: 960,
+  height: 540,
+  fps: 30,
+  decodedFrames: 180,
+  durationSeconds: 6,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 5.966667,
+  bytes: 736460
+} bc1e6fdbcd5f5927d8ab8b30cc09b5f30d8b97730a2cbe747bf6145c69fb9b5a
+✔ Chrome interrupts a live render, reloads, resumes and plays the verified export (25320.6876ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25664.3031
+
+Additional local HTTP check · 8.033 seconds in one scene · 241 frames
+[
+  'Saved text brief · scenes 1 · revision 1',
+  'Authorized local motion for this storyboard only · $0 limit'
+]
+[ 'Started previews · attempt 1/3' ]
+[
+  'Previews ready · 1 total · 0 reused',
+  'Started assets · attempt 1/3',
+  'Source images verified · authorized motion selected',
+  'Started composition · attempt 1/3',
+  'Composed at 30 fps · 241 f · animated',
+  'Started rendering · attempt 1/3'
+]
+[ 'Saved frames 1–240', 'Started rendering · attempt 1/3' ]
+[ 'Saved frames 241–241', 'Started assembly · attempt 1/3' ]
+[
+  'Assembled video · segments 2',
+  'Started verification · attempt 1/3'
+]
+[
+  'Verified timestamps · frames decoded 241',
+  'Started export · attempt 1/3',
+  'Local MP4 ready · $0 external charges'
+]
+cleanup 204

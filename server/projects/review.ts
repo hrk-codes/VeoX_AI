@@ -8,6 +8,7 @@ import type {HistoryEntry, Preview, Review, SceneChange} from '../../shared/revi
 import {assertSpecification, timelineFor} from '../creative/schema.ts';
 import {transaction} from '../db/pool.ts';
 import type {LocalStorage} from '../storage/local.ts';
+import {invalidateProduction} from '../jobs/production.ts';
 import {findProject} from './repository.ts';
 
 export class ReviewError extends Error {
@@ -40,8 +41,15 @@ async function assetFor(client: PoolClient, project: string, scene: string, key:
 }
 
 export async function previews(pool: Pool, storage: LocalStorage, owner: string, id: string, revision: number) {
-  // Read the immutable inputs before launching Chrome. Recheck under the project lock before publishing.
-  const project = await findProject(pool, owner, id);
+  // API and worker can request the same previews concurrently. Elect one renderer per project.
+  return transaction(pool, async client => {
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))',[id]);
+    return buildPreviews(client,storage,owner,id,revision);
+  });
+}
+
+async function buildPreviews(client:PoolClient, storage:LocalStorage, owner:string, id:string, revision:number) {
+  const project = await findProject(client, owner, id);
   if (!project?.creative) throw missing();
   if (project.revision !== revision) throw stale();
   const scenes = project.creative.storyboard.scenes;
@@ -50,33 +58,31 @@ export async function previews(pool: Pool, storage: LocalStorage, owner: string,
     const key = spec.review?.approval?.key ?? pictureKey(input);
     return {id, input, key, approval: spec.review?.approval};
   });
-  const known = await pool.query('SELECT scene_id, dependency_key FROM scene_previews WHERE project_id=$1 AND dependency_key=ANY($2)', [id,shots.map(shot=>shot.key)]);
+  const known = await client.query('SELECT scene_id, dependency_key FROM scene_previews WHERE project_id=$1 AND dependency_key=ANY($2)', [id,shots.map(shot=>shot.key)]);
   const needed = shots.filter(shot => !known.rows.some(row => row.scene_id === shot.id && row.dependency_key === shot.key));
   if (needed.some(shot => shot.approval)) throw new ReviewError(409, 'An approved image is missing. Check local storage.');
   const images = needed.length ? await renderPictures(needed.map(shot => shot.input)) : [];
-  return transaction(pool, async client => {
-    await current(client,owner,id,revision);
-    const results: Preview[] = [];
-    for (const shot of shots) {
-      const saved = await assetFor(client,id,shot.id,shot.key);
-      let assetId: string;
-      let digest: string;
-      if (saved) {
-        if (shot.approval && saved.sha256 !== shot.approval.digest) throw new ReviewError(409,'Approved image has changed.');
-        assetId = saved.id;
-        digest = saved.sha256;
-      } else {
-        const bytes = images[needed.indexOf(shot)];
-        assetId = randomUUID();
-        const metadata = await storage.save(id,assetId,bytes,'png');
-        digest = metadata.sha256;
-        await client.query(`INSERT INTO scene_previews(project_id,scene_id,dependency_key,id,sha256,size_bytes)
-          VALUES ($1,$2,$3,$4,$5,$6)`, [id,shot.id,shot.key,assetId,digest,bytes.length]);
-      }
-      results.push({id:shot.id, key:shot.key, digest, generated:!saved, image:'/api/projects/'+id+'/previews/'+assetId});
+  await current(client,owner,id,revision);
+  const results: Preview[] = [];
+  for (const shot of shots) {
+    const saved = await assetFor(client,id,shot.id,shot.key);
+    let assetId: string;
+    let digest: string;
+    if (saved) {
+      if (shot.approval && saved.sha256 !== shot.approval.digest) throw new ReviewError(409,'Approved image has changed.');
+      assetId = saved.id;
+      digest = saved.sha256;
+    } else {
+      const bytes = images[needed.indexOf(shot)];
+      assetId = randomUUID();
+      const metadata = await storage.save(id,assetId,bytes,'png');
+      digest = metadata.sha256;
+      await client.query(`INSERT INTO scene_previews(project_id,scene_id,dependency_key,id,sha256,size_bytes)
+        VALUES ($1,$2,$3,$4,$5,$6)`, [id,shot.id,shot.key,assetId,digest,bytes.length]);
     }
-    return results;
-  });
+    results.push({id:shot.id, key:shot.key, digest, generated:!saved, image:'/api/projects/'+id+'/previews/'+assetId});
+  }
+  return results;
 }
 
 export function changeScene(pool: Pool, storage: LocalStorage, owner: string, id: string, sceneId: string, change: SceneChange) {
@@ -136,6 +142,7 @@ export function changeScene(pool: Pool, storage: LocalStorage, owner: string, id
       await client.query(`INSERT INTO scene_revisions(project_id,revision,scene_id,position,name,start_frame,frame_count,spec)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [id,revision,scene.id,position,name,clip.startFrame,clip.frameCount,spec]);
     }
+    await invalidateProduction(client,id,project.revision);
     await client.query('UPDATE projects SET current_revision=$2 WHERE id=$1',[id,revision]);
     await client.query("INSERT INTO jobs(id,project_id,revision,kind) VALUES ($1,$2,$3,'project_manifest')",[randomUUID(),id,revision]);
     const saved = await findProject(client,owner,id);

@@ -6,6 +6,7 @@ import {api} from './api.ts';
 import {Icon} from './Icon.tsx';
 import {Studio} from './Studio.tsx';
 import {Voice} from './Assistant.tsx';
+import {ProductionPanel} from './Production.tsx';
 import {Brief, PromptForm, UsageLine} from './Creative.tsx';
 import type {Instruction} from '../../shared/creative.ts';
 import type {Draft} from './Assistant.tsx';
@@ -141,13 +142,14 @@ export function App() {
     openModal('plan');
   }
 
-  async function generate(input: Instruction) {
+  async function generate(input: Instruction,requestId?:string) {
     setBusy(true);
     setError('');
     try {
-      const project = await api.storyboard(input);
-      setProjects(rows => [project, ...rows]);
+      const project = await api.storyboard(input,requestId);
+      setProjects(rows => [project, ...rows.filter(p=>p.id!==project.id)]);
       select(project.id);
+      if (requestId) openModal('export');
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Planning failed.');
     } finally { setBusy(false); }
@@ -258,11 +260,11 @@ export function App() {
       <h4>Local session</h4><p>Text drafts and playback settings clear on reload. Saved projects stay in this browser profile.</p>
       <button className="choice" onClick={() => openModal('cost')}><Icon name="coin"/>Provider costs <small>${cost}</small></button>
     </Modal>}
-    {modal === 'export' && <Modal heading={selected ? 'Export project' : 'Export Motion Study'} busy={false} onClose={close}>
+    {modal === 'export' && <Modal heading={selected?.creative ? 'Production & export' : selected ? 'Export project' : 'Export Motion Study'} busy={false} onClose={close}>
       {selected ? <>
-        <p>Revision {selected.revision} · {statusLabel[selected.manifest.status]}</p>
-        <p>Download the saved timeline. Rendering custom projects is pending.</p>
-        {selected.manifest.assetId && <a className="button primary" href={'/api/projects/' + selected.id + '/manifest'}>Download JSON</a>}
+        {selected.creative && <ProductionPanel key={selected.id+'/'+selected.revision} project={selected} online={online}/>}
+        <div className="row"><p>Revision {selected.revision} · {statusLabel[selected.manifest.status]}</p>
+        {selected.manifest.assetId && <a className="button" href={'/api/projects/' + selected.id + '/manifest'}>Download JSON</a>}</div>
       </> : <>
         <p>MP4 · H.264 · 1920 × 1080 · 30 fps · 10 s</p>
         <a className="button primary" href={videoUrl} download="veox-motion-study.mp4"><Icon name="download"/>
@@ -288,7 +290,7 @@ export function App() {
       </form>
     </Modal>}
     {modal === 'delete' && selected && <Modal heading="Delete project?" busy={busy} onClose={() => setModal(undefined)}>
-      <p className="confirm-copy">This removes <strong>{selected.name}</strong>, its scenes and its generated manifest.</p>
+      <p className="confirm-copy">This removes <strong>{selected.name}</strong>, its scenes, previews, local videos and manifest.</p>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="modal-actions">
         <button autoFocus type="button" className="button quiet" disabled={busy} onClick={() => setModal(undefined)}>Cancel</button>

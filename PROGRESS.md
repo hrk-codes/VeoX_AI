@@ -1,6 +1,16 @@
 # Progress · 16 December 2026
 
-**Stage 06 delivered for creative review.**
+**Stage 07 delivered for review.**
+
+## Stage 07 · Autonomous production orchestration
+
+[Walkthrough](docs/STAGE_07.md) · [Live progress](docs/stage-07-live.png) · [Verified playback](docs/stage-07-playback.png) · [MP4](docs/stage-07-demo.mp4) · [Terminal evidence](docs/stage-07-terminal.txt)
+
+The studio supports manual, assisted and explicitly authorized autonomous production. Migration 004 applied once and the second run reported current. Chrome interrupted a 180-frame run in the second scene. Reload and resume preserved the first 60 frames with the same file ID and digest. Chrome played the result through the end. The download matched storage and passed full decode. A separate 241-frame scene crossed the segment boundary and passed verification.
+
+In a disposable schema, a separate worker was killed while holding a lease. Recovery after expiry succeeded. A deliberately missing PNG caused three failed attempts. Restoring the original bytes and resuming completed the export. Checks also covered stale controls, scene decisions, request deduplication, private video access and deletion. While the new panel was being written, Vite reported a missing component import. The finished source built and served successfully after restart.
+
+This is a silent illustrated video workflow with the development planner. The user controls scope after this review.
 
 ## Stage 06 · Progressive visualization
 

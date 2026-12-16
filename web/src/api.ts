@@ -3,7 +3,7 @@ import type {Instruction, Usage} from '../../shared/creative.ts';
 
 import type {Preview, SceneChange, HistoryEntry} from '../../shared/review.ts';
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
+export async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch('/api' + path, options);
   if (response.status === 204) return undefined as T;
   const data = await response.json();
@@ -20,9 +20,9 @@ export const api = {
   }),
   history: (id: string, sceneId: string) => request<HistoryEntry[]>('/projects/'+id+'/scenes/'+sceneId+'/history'),
   creative: () => request<Pick<Usage, 'provider' | 'model'> & {speech: string}>('/creative'),
-  storyboard: (instruction: Instruction) => request<Project>('/storyboards', {
+  storyboard: (instruction: Instruction, requestId?:string) => request<Project>('/storyboards', {
     method: 'POST', headers: {'Content-Type': 'application/json', 'X-VeoX-Request': '1'},
-    body: JSON.stringify(instruction),
+    body: JSON.stringify({...instruction, production:requestId ? {requestId,budgetUSD:0,authorizeMotion:true} : undefined}),
   }),
   transcribe: async (url: string) => {
     const audio = await (await fetch(url)).arrayBuffer();

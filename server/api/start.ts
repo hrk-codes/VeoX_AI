@@ -19,6 +19,7 @@ try {
   await pool.query('SELECT 1 FROM worker_heartbeat LIMIT 1');
   await pool.query('SELECT creative_spec FROM project_revisions LIMIT 0');
   await pool.query('SELECT dependency_key FROM scene_previews LIMIT 0');
+  await pool.query('SELECT payload FROM productions LIMIT 0');
   await app.listen({host: localHost, port: config.apiPort});
   process.send?.('ready');
 } catch (error) {

@@ -1,0 +1,32 @@
+dialog:has(.production-grid) { width: min(978px, 95vw); }
+.production { border-block: 1px solid var(--line); padding: 17px 0; margin-bottom: 10px; }
+.production h3 { overflow-wrap: anywhere; }
+.production .row { gap: 12px; }
+.production .row small { flex: none; }
+.production-grid { display:grid; grid-template-columns: minmax(0, 1.7fr) minmax(286px,1fr); gap:24px; margin-top:18px; }
+.production video, .production-picture { display:grid; place-items:center; width:100%; aspect-ratio:16/9; border-radius:9px; background:var(--base); }
+div.production-picture { padding: 12%; color:var(--muted); text-align:center; }
+.shot-strip { display:flex; gap:10px; overflow-x:auto; padding:12px 0 4px; }
+.shot-strip > div { flex:1; min-width:110px; }
+.shot-strip img { width:100%; display:block; border-radius:5px; border-bottom:3px solid var(--line); }
+.shot-strip strong { font-size:13px; display:block; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.shot-strip .done img { border-color:var(--mint); }
+.shot-strip .current img { border-color:#f0be6f; }
+.run-mode, .mode-picker button { text-transform:capitalize; }
+.run-mode { color:var(--mint); }
+.production progress { width:100%; height:9px; accent-color:var(--mint); margin:13px 0 6px; }
+.run-actions { margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+.run-log { padding:0; margin:0; list-style:none; max-height:211px; overflow-y:auto; }
+.run-log li { display:flex; gap:12px; font-size:12px; padding:8px 5px 8px 0; border-top:1px solid var(--line); }
+.run-log time { color:var(--muted); font-variant-numeric:tabular-nums; }
+.mode-picker { display:flex; padding:3px; border-radius:8px; background:var(--base); }
+.mode-picker button { padding:9px 0; flex:1; font-size:13px; }
+.mode-picker button[aria-pressed=true] { color:var(--mint); background:#233632; }
+dialog label.permit { display:flex; align-items:flex-start; gap:10px; margin:16px 0; font-size:13px; cursor:pointer; }
+dialog .permit input { width:16px; height:16px; accent-color:var(--mint); margin:2px 0 0; flex:none; }
+.permit small { display:block; margin-top:3px; line-height:1.55; }
+@media(max-width:740px) {
+  .production-grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  dialog:has(.production) { padding:15px; }
+  .production + .row { flex-wrap:wrap; }
+}

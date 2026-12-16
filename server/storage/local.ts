@@ -21,7 +21,7 @@ export class LocalStorage {
     this.root = root;
   }
 
-  async save(projectId: string, assetId: string, bytes: Buffer, format: 'json' | 'png' = 'json') {
+  async save(projectId: string, assetId: string, bytes: Buffer, format: 'json' | 'png' | 'mp4' = 'json') {
     const directory = join(this.root, checkId(projectId));
     const destination = join(directory, checkId(assetId) + '.' + format);
     const candidate = join(directory, randomUUID() + '.tmp');
@@ -36,7 +36,7 @@ export class LocalStorage {
     return {size: bytes.length, sha256: sha256(bytes)};
   }
 
-  async read(projectId: string, asset: {id: string; size_bytes: number; sha256: string}, format: 'json' | 'png' = 'json') {
+  async read(projectId: string, asset: {id: string; size_bytes: number; sha256: string}, format: 'json' | 'png' | 'mp4' = 'json') {
     const path = join(this.root, checkId(projectId), checkId(asset.id) + '.' + format);
     const bytes = await readFile(path);
     if (bytes.length !== asset.size_bytes || sha256(bytes) !== asset.sha256) {

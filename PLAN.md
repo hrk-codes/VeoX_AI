@@ -10,7 +10,7 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 04 · Professional creative workspace | Complete | Inspect the sample, timeline, assistant drafts, assets, saved projects and export in Chrome |
 | 05 · Creative intelligence | Implemented with development fixture | Review structured storyboards, transcripts, evaluations and usage |
 | 06 · Progressive visualization | Delivered for creative review | Review selective edits, preview generation, versioning and approvals |
-| 07 · Production orchestration | Future | Verify authorized workflows, checkpoints, retries and recovery |
+| 07 · Production orchestration | Delivered for review | Verify authorized workflows, checkpoints, retries and recovery |
 
 ## Stage 01 · Review package
 
@@ -53,7 +53,11 @@ The owner requested the next stage on 15 December 2026. Follow the [walkthrough]
 
 ## Stage 06 · Progressive visualization and human control
 
-On 16 December 2026 the owner requested one next step after assessing Stages 04–07. Stage 06 adds local illustrated previews, single-scene edits, revision history, feedback and approval locks. [Compare the PNGs and verify the workflow](docs/STAGE_06.md). Stop here for creative review. Stage 07 requires separate authorization.
+On 16 December 2026 the owner requested one next step after assessing Stages 04–07. Stage 06 adds local illustrated previews, single-scene edits, revision history, feedback and approval locks. [Compare the PNGs and verify the workflow](docs/STAGE_06.md).
+
+## Stage 07 · Autonomous production orchestration
+
+On 16 December 2026 the owner requested the next stage and continued the interrupted work. [Inspect the studio, real export and recovery tests](docs/STAGE_07.md). The local worker serves three execution modes and validates a silent MP4. The supplied sequence ends at Stage 07. Stop for review. The owner controls any further scope.
 
 ## Standing teaching format
 

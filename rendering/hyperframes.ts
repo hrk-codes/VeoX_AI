@@ -11,7 +11,9 @@ import type {Browser, CDPSession} from 'playwright-core';
 import type {Composition, Renderer, RenderResult, Sample} from './composition.ts';
 import {parseComposition} from './composition.ts';
 import {assertIsolation, isolatedContext, launchRenderBrowser, loadDocument} from './isolation.ts';
-import {compileHyperFrames} from './template.ts';
+import {videoProfile} from '../shared/production.ts';
+import type {Clip} from '../shared/production.ts';
+import {compileClip, compileHyperFrames} from './template.ts';
 import {mediaTool, minimalEnvironment, runTool} from './tools.ts';
 
 declare global {
@@ -45,13 +47,14 @@ async function sampleResources(cdp: CDPSession, frame: number): Promise<Sample> 
   return sample;
 }
 
-function encoderProcess(spec: Composition, tool: string, scratch: string, candidate: string) {
+function encoderProcess(spec: {fps:number}, tool: string, scratch: string, candidate: string, segment:boolean) {
   const child = spawn(tool, [
     '-hide_banner', '-loglevel', 'info', '-benchmark', '-nostdin', '-n',
     '-f', 'image2pipe', '-framerate', String(spec.fps), '-c:v', 'png', '-i', 'pipe:0',
     '-an', '-c:v', 'libx264', '-threads', '4', '-preset', 'fast', '-crf', '18',
     '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
     '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    ...(segment ? ['-bf','0','-video_track_timescale','30'] : []),
     '-movflags', '+faststart', candidate,
   ], {windowsHide: true, stdio: ['pipe', 'ignore', 'pipe'], cwd: scratch, env: minimalEnvironment(scratch)});
   let diagnostic = '';
@@ -70,6 +73,18 @@ function encoderProcess(spec: Composition, tool: string, scratch: string, candid
 export class HyperFramesRenderer implements Renderer {
   async render(composition: Composition, output: string): Promise<RenderResult> {
     const spec = parseComposition(composition);
+    return this.capture(spec,await compileHyperFrames(spec),output);
+  }
+
+  async renderClip(clip:Clip, picture:Buffer, offset:number, frames:number, motion:boolean, output:string,
+    signal:AbortSignal, progress:(count:number)=>Promise<void>) {
+    const html = await compileClip(clip,picture,offset,frames,motion);
+    return this.capture({...videoProfile,frames},html,output,signal,progress);
+  }
+
+  private async capture(spec:Pick<Composition,'width'|'height'|'fps'|'frames'>, html:string, output:string,
+    signal?:AbortSignal, progress?:(count:number)=>Promise<void>):Promise<RenderResult> {
+    signal?.throwIfAborted();
     const destination = resolve(output);
     if (!basename(destination).endsWith('.mp4')) throw new Error('Expected an .mp4 output path.');
     await mkdir(dirname(destination), {recursive: true});
@@ -81,16 +96,20 @@ export class HyperFramesRenderer implements Renderer {
     let encoder: ReturnType<typeof encoderProcess> | undefined;
     let timedOut = false;
     const started = performance.now();
-    const deadline = setTimeout(() => {
-      timedOut = true;
+    const interrupt = () => {
       encoder?.child.kill();
       void browser?.close().catch(() => {});
+    };
+    signal?.addEventListener('abort',interrupt,{once:true});
+    const deadline = setTimeout(() => {
+      timedOut = true;
+      interrupt();
     }, 180000);
     try {
       const ffmpeg = await mediaTool('ffmpeg');
       const version = (await runTool(ffmpeg, ['-version'])).stdout.split(/\r?\n/)[0];
-      const html = await compileHyperFrames(spec);
       browser = await launchRenderBrowser(scratch);
+      signal?.throwIfAborted();
       const context = await isolatedContext(browser, spec.width, spec.height);
       const isolationChecks = await assertIsolation(context, scratch);
       const {page, entry} = await loadDocument(context, html);
@@ -101,15 +120,17 @@ export class HyperFramesRenderer implements Renderer {
       const frame = page.frame({name: 'render'});
       assert.ok(frame);
       await frame.waitForFunction(() => window.__renderReady === true && typeof window.__player?.renderSeek === 'function');
+      if (progress) await frame.waitForFunction(() => document.documentElement.dataset.loaded === 'yes');
       await frame.evaluate(() => document.fonts.ready.then(() => true));
 
       const cdp = await browser.newBrowserCDPSession();
       const versionInfo = await cdp.send('Browser.getVersion') as {product: string};
       const resources: Sample[] = [];
       const captureHash = createHash('sha256');
-      encoder = encoderProcess(spec, ffmpeg, scratch, candidate);
+      encoder = encoderProcess(spec, ffmpeg, scratch, candidate, !!progress);
       let captureMs = 0;
       for (let i = 0; i < spec.frames; i++) {
+        signal?.throwIfAborted();
         if (timedOut) throw new Error('Render deadline exceeded.');
         const next = performance.now();
         const capture: {painted: number; data: string} = await frame.evaluate(async ({index, fps}) => {
@@ -129,7 +150,9 @@ export class HyperFramesRenderer implements Renderer {
           encoder.finished.then(() => { throw new Error('Encoder exited before capture completed.'); }),
         ]);
         captureMs += performance.now() - next;
-        if (i === 0 || (i + 1) % (spec.fps * 2) === 0 || i + 1 === spec.frames) {
+        if (progress) {
+          if ((i+1)%15===0 || i+1===spec.frames) await progress(i+1);
+        } else if (i === 0 || (i + 1) % (spec.fps * 2) === 0 || i + 1 === spec.frames) {
           resources.push(await sampleResources(cdp, i));
           console.log('Captured ' + (i + 1) + '/' + spec.frames + ' frames');
         }
@@ -145,6 +168,7 @@ export class HyperFramesRenderer implements Renderer {
         elapsedMs: performance.now() - started, captureMs, encoder: version, encodeStats,
         resources, outputBytes, captureSha256: captureHash.digest('hex'), isolationChecks};
     } finally {
+      signal?.removeEventListener('abort',interrupt);
       clearTimeout(deadline);
       if (encoder?.child.exitCode === null && encoder.child.signalCode === null) encoder.child.kill();
       await browser?.close().catch(() => {});

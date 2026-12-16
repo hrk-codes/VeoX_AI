@@ -7,6 +7,8 @@ import {createProject, deleteProject, findManifest, findProject, listProjects} f
 import {LocalStorage, uuidPattern} from '../storage/local.ts';
 import {browserOwner} from './session.ts';
 import {registerReview} from './review.ts';
+import {registerProduction} from './production.ts';
+import {ProductionError} from '../jobs/production.ts';
 import {registerStudy} from './study.ts';
 import {registerCreative} from './creative.ts';
 
@@ -40,6 +42,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   app.setErrorHandler((error, request, reply) => {
+    if (error instanceof ProductionError) return reply.code(error.status).send({error:error.message});
     const problem = error as {validation?: unknown; statusCode?: number; code?: string; name?: string};
     if (problem.validation) return reply.code(400).send({error: 'Check the project fields and try again.'});
     if (problem.statusCode && problem.statusCode >= 400 && problem.statusCode < 500) {
@@ -103,6 +106,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   registerStudy(app);
+  registerProduction(app,pool,storage,config.sessionSecret);
   registerReview(app,pool,storage,config.sessionSecret);
   registerCreative(app, config, pool);
   return app;

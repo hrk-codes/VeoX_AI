@@ -3,6 +3,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {readConfig} from '../config.ts';
 import {openPool} from '../db/pool.ts';
 import {LocalStorage} from '../storage/local.ts';
+import {runProductionStep} from './produce.ts';
 import {heartbeat, runNextJob} from './queue.ts';
 
 const config = readConfig();
@@ -20,8 +21,26 @@ pool.on('error', error => log('Idle PostgreSQL connection failed.', {code: (erro
 process.once('SIGINT', () => controller.abort());
 process.once('SIGTERM', () => controller.abort());
 
+async function produce() {
+  while (!controller.signal.aborted) {
+    try {
+      const run = await runProductionStep(pool,storage,controller.signal);
+      if (run) {
+        log('Production checkpoint.',{run:run.id,phase:run.phase,state:run.state,event:run.events.at(-1)?.text});
+        continue;
+      }
+    } catch (error) {
+      log('Production loop failed.',{code:(error as NodeJS.ErrnoException).code},'error');
+    }
+    await sleep(450,undefined,{signal:controller.signal}).catch(()=>undefined);
+  }
+}
+
+let producing:Promise<void>|undefined;
 try {
+  await pool.query('SELECT payload FROM productions LIMIT 0');
   await heartbeat(pool, workerId);
+  producing = produce();
   log('Worker running.');
   process.send?.('ready');
   let nextHeartbeat = Date.now() + 2000;
@@ -42,6 +61,8 @@ try {
   log('Worker startup failed. Check the database and migrations.', {code: (error as NodeJS.ErrnoException).code}, 'error');
   process.exitCode = 1;
 } finally {
+  controller.abort();
+  await producing;
   await pool.query('DELETE FROM worker_heartbeat WHERE id = $1', [workerId]).catch(() => undefined);
   await pool.end();
 }

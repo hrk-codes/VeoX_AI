@@ -1,12 +1,22 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 06 adds private illustrated previews and versioned scene decisions.**
+**Status · Stage 07 connects revision-scoped production to a local video export.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+### Stage 07 production
+
+[Workflow, source and checks](docs/STAGE_07.md) · [Database migration](server/db/migrations/004_production.sql) · [Run contract](shared/production.ts)
+
+The [API](server/api/production.ts) derives the owner from the session. A new automatic submission uses a request UUID and a transaction advisory lock before planning. Its authorized run, project, revision and manifest job commit together. Existing storyboards use a project row lock to start one run per revision. A run records the mode, $0 budget, state, phase, progress, review checkpoint, event sequence and artifact references. A new revision or deletion revokes unfinished work under the project lock. Prior completed videos remain available until deletion.
+
+[Production controls](server/jobs/production.ts) require the run ID and revision. Approvals and resumes check the exact sequence. Cancel can catch a moving worker but cannot cross a later resume. [The worker](server/jobs/produce.ts) claims a queued or expired row using SKIP LOCKED, works outside the claim transaction and renews a ten-second lease every second. To commit, it locks the current project then checks the token and expiry under the run lock. Each successful phase or segment resets the attempt count. A failure delays retry by two then four seconds. A third failure requires owner intervention. Expired attempts also count.
+
+The worker uses the verified scene PNGs as visual assets. HyperFrames seeks a trusted Canvas template at 30 fps with optional procedural accents. Each independent segment spans up to 240 frames within one scene. The media tool validates the segment before storage. Assembly verifies stored bytes and joins with stream copy. Verification inspects all frame timestamps and decodes the MP4. Export checks its digest. The studio receives event snapshots over an authenticated server-sent event stream, with a new database read every half second while open. Video requests support HTTP byte ranges. The worker buffers files locally, including the entire movie for verification and delivery.
 
 ### Stage 06 scene review
 
@@ -24,7 +34,7 @@ flowchart LR
     I --> B
 ```
 
-[Review API](server/api/review.ts) accepts the selected project revision and derives the owner from its cookie. The [preview service](server/projects/review.ts) computes keys for visual dependencies and renders missing images together outside the database lock. It rechecks the revision under the project lock before indexing files. The existing storage layer verifies size and SHA-256 before serving PNG bytes. An interrupted write may leave an unreferenced private file until project cleanup. The [template](rendering/template/preview.js) runs in a sandboxed offline frame.
+[Review API](server/api/review.ts) accepts the selected project revision and derives the owner from its cookie. The [preview service](server/projects/review.ts) computes keys for visual dependencies and uses a project-specific advisory lock to coalesce duplicate batches before taking a project row lock. It rechecks the revision under the project lock before indexing files. The existing storage layer verifies size and SHA-256 before serving PNG bytes. An interrupted write may leave an unreferenced private file until project cleanup. The [template](rendering/template/preview.js) runs in a sandboxed offline frame.
 
 A scene action locks the project row and compares the expected revision. Each success copies a complete revision, keeps the scene UUIDs, rebuilds the timeline as needed and queues the current manifest. Scene versions advance for edits and explicit regeneration. Approval binds the scene revision to a visual key and verified digest. Its scope excludes absolute placement. A feedback note can coexist with an approval. The browser can inspect older versions and images. [Workflow and exclusions](docs/STAGE_06.md)
 
@@ -44,7 +54,7 @@ A scene action locks the project row and compares the expected revision. Each su
 
 The [studio](docs/STAGE_04.md) reads one of two sources. A saved project supplies revision metadata from the existing API. Motion Study supplies a trusted composition and the tracked Stage 03 MP4 through Vite. Both map to a frame-based view. The sample inspector shares palette values with the rendering template.
 
-An explicit, input-free `POST /api/study/render` invokes the existing renderer once in a temporary directory, verifies stream properties and sends an MP4. The browser replaces only its in-memory sample URL on success. No project record changes. This local request has no persistent queue, recovery or cancellation contract. The manifest worker remains separate. Stage 06 handles storyboard changes separately. Live model execution and production automation remain pending.
+An explicit, input-free `POST /api/study/render` invokes the existing renderer once in a temporary directory, verifies stream properties and sends an MP4. The browser replaces only its in-memory sample URL on success. No project record changes. This local request has no persistent queue, recovery or cancellation contract. The manifest worker remains separate. Stage 06 handles storyboard changes separately. Stage 07 runs storyboard production through its own durable workflow. The optional model adapter remains unverified with a live model.
 
 ### Earlier stages
 

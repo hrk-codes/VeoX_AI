@@ -14,6 +14,10 @@ import {readConfig, rootDir} from '../server/config.ts';
 import {migrate} from '../server/db/migrate.ts';
 import {openPool} from '../server/db/pool.ts';
 import {claimJob, finishJob, heartbeat, runNextJob} from '../server/jobs/queue.ts';
+import {fixture,plan} from '../server/creative/planner.ts';
+import {createStoryboard} from '../server/projects/repository.ts';
+import {runProductionStep} from '../server/jobs/produce.ts';
+import type {Production,ProductionView} from '../shared/production.ts';
 import {LocalStorage} from '../server/storage/local.ts';
 import type {Project} from '../shared/projects.ts';
 
@@ -58,7 +62,7 @@ before(async () => {
   assert.match(name.rows[0].name, /_test$/);
   await admin.query('CREATE SCHEMA ' + schema);
   schemaCreated = true;
-  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql']);
+  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql', '004_production.sql']);
   directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
   storage = new LocalStorage(join(directory, 'assets'));
   app = buildApp(config, db, storage);
@@ -388,4 +392,162 @@ test('bad prompts, oversize audio and invalid PCM cause no project writes', asyn
     assert.equal(res.statusCode,status);
   }
   assert.equal(await count('projects'),0);
+});
+
+test('concurrent submissions plan once and bind the request to the original owner and prompt',async ()=>{
+  const instruction = {prompt:'Explain the water cycle in 6 seconds.',source:'text'} as const;
+  const owner = randomUUID();
+  const key = randomUUID();
+  let plans = 0;
+  const generate = ()=>{
+    plans++;
+    return plan(instruction,fixture);
+  };
+  const submit = ()=>createStoryboard(db,owner,instruction,generate,key);
+  const [a,b] = await Promise.all([submit(),submit()]);
+  assert.equal(a.id,b.id);
+  await assert.rejects(createStoryboard(db,randomUUID(),instruction,generate,key),/already in use/);
+  await assert.rejects(createStoryboard(db,owner,{...instruction,prompt:'Different prompt'},generate,key),/already in use/);
+  assert.equal(plans,1);
+  assert.equal(await count('projects'),1);
+});
+
+const step = ()=>runProductionStep(db,storage,new AbortController().signal);
+async function productionCase() {
+  const {cookie} = await create();
+  const headers = {...mutation,cookie};
+  const post = (url:string,payload:object)=>app.inject({method:'POST',headers,url,payload});
+  const project = (await post('/api/storyboards',{prompt:'Show coffee in 1 scene for 0.5 seconds.',source:'text'})).json<Project>();
+  const path = '/api/projects/'+project.id;
+  const route = path+'/production';
+  const scene = path+'/scenes/'+project.scenes[0].id;
+  const start = (mode:string,revision=1,authorizeMotion=mode==='autonomous',budgetUSD=0)=>
+    post(route,{mode,revision,authorizeMotion,budgetUSD});
+  const control = (run:Production,action:string)=>
+    post(route+'/control',{action,runId:run.id,revision:run.revision,sequence:run.sequence});
+  const view = async ()=>(await app.inject({url:route,headers})).json<ProductionView>();
+  return {headers,project,path,route,scene,post,start,control,view};
+}
+
+test('production rejects excess spending, unapproved or rejected scenes, stale revisions and unauthorized controls',async ()=>{
+  const {post,start,scene,control,view,route} = await productionCase();
+  assert.equal((await start('manual')).statusCode,409);
+  assert.equal((await start('assisted')).statusCode,409);
+  assert.equal((await start('autonomous',1,false)).statusCode,422);
+  assert.equal((await start('autonomous',1,true,1)).statusCode,400);
+  assert.equal((await view()).run,null);
+  const runs = await Promise.all([start('autonomous'),start('autonomous')]);
+  const run = runs[0].json<Production>();
+  assert.ok(run.id);
+  assert.equal(run.id,runs[1].json().id);
+  assert.equal((await app.inject({url:route})).statusCode,404);
+  assert.equal((await app.inject({method:'POST',headers:mutation,url:route+'/control',
+    payload:{action:'cancel',runId:run.id,revision:1,sequence:run.sequence}})).statusCode,404);
+  assert.equal((await control(run,'release')).statusCode,409);
+  assert.equal((await post(scene,{action:'reject',revision:1})).statusCode,200);
+  assert.equal((await control(run,'resume')).statusCode,409);
+  assert.equal((await start('autonomous',2)).statusCode,409);
+  assert.equal((await view()).run,null);
+  assert.equal(await step(),undefined);
+  assert.equal((await db.query('SELECT payload FROM productions')).rows[0].payload.state,'cancelled');
+});
+
+for (const mode of ['manual','assisted']) {
+  test(mode+' production preserves approval checkpoints through cancellation and releases verified video',async ()=>{
+    const {post,start,path,scene,control,view,headers,route} = await productionCase();
+    const [preview] = (await post(path+'/previews',{revision:1})).json();
+    assert.equal((await post(scene,{action:'approve',digest:preview.digest,revision:1})).statusCode,200);
+    assert.equal((await start(mode,2)).statusCode,200);
+    await step();
+    const motion = (await step())!;
+    assert.equal(motion.checkpoint,'motion');
+    assert.equal(await step(),undefined);
+    const paused = (await control(motion,'cancel')).json<Production>();
+    const resumed = (await control(paused,'resume')).json<Production>();
+    assert.equal(resumed.checkpoint,'motion');
+    assert.equal((await control(motion,'animate')).statusCode,409);
+    assert.equal((await control(resumed,mode==='manual'?'hold':'animate')).statusCode,200);
+    const timeline = (await step())!;
+    assert.equal(timeline.motion,mode==='assisted');
+    if (mode==='manual') {
+      assert.equal(timeline.checkpoint,'render');
+      assert.equal(await step(),undefined);
+      assert.equal((await control(timeline,'confirm')).statusCode,200);
+    } else assert.equal(timeline.state,'queued');
+    const url = route+'/'+timeline.id+'/video';
+    assert.equal((await step())?.phase,'assembly');
+    assert.equal((await step())?.phase,'verification');
+    assert.equal((await app.inject({url,headers})).statusCode,404);
+    const checked = (await step())!;
+    assert.equal(checked.phase,'export');
+    if (mode==='manual') {
+      assert.equal(checked.checkpoint,'release');
+      assert.equal(await step(),undefined);
+      assert.equal((await app.inject({url,headers})).statusCode,200);
+      assert.equal((await control(checked,'release')).statusCode,200);
+    } else assert.equal(checked.state,'queued');
+    const finished = (await step())!;
+    assert.equal(finished.state,'complete');
+    console.log(mode,finished.events.map(e=>e.text));
+    await post(scene,{action:'feedback',feedback:'Keep this framing.',revision:2});
+    assert.deepEqual((await view()).previous,[{id:finished.id,revision:2}]);
+    assert.equal((await app.inject({url,headers})).statusCode,200);
+    assert.equal((await app.inject({method:'DELETE',url:path,headers})).statusCode,204);
+    assert.equal((await app.inject({url,headers})).statusCode,404);
+  });
+}
+
+test('a killed worker is reclaimed and a missing PNG exhausts three attempts before owner recovery', {timeout:60000},async ()=>{
+  const {start,project,view,control} = await productionCase();
+  await start('autonomous');
+  // Block preview generation while a separate worker acquires its real, time-limited lease.
+  const blocker = await db.connect();
+  await blocker.query('BEGIN');
+  await blocker.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))',[project.id]);
+  const child = spawn(process.execPath,['--input-type=module','-e',`
+    import {openPool} from './server/db/pool.ts';
+    import {LocalStorage} from './server/storage/local.ts';
+    import {runProductionStep} from './server/jobs/produce.ts';
+    const pool=openPool(process.env.TEST_SCOPE);
+    await runProductionStep(pool,new LocalStorage(process.env.TEST_FILES),new AbortController().signal);
+    await pool.end();
+  `],{cwd:rootDir,windowsHide:true,env:{...process.env,TEST_SCOPE:url,TEST_FILES:join(directory,'assets')}});
+  const stopped = once(child,'exit');
+  try {
+    const deadline = Date.now()+8000;
+    while ((await view()).run?.state!=='running') {
+      assert.ok(Date.now()<deadline && child.exitCode===null);
+      await delay(80);
+    }
+    assert.equal(await step(),undefined);
+  } finally {
+    child.kill();
+    await stopped;
+    await blocker.query('ROLLBACK');
+    blocker.release();
+  }
+  assert.equal(await step(),undefined);
+  await delay(10100);
+  const recovered = (await step())!;
+  assert.equal(recovered.phase,'assets');
+  assert.ok(recovered.events.some(e=>e.text.includes('Recovered expired worker lease')));
+  const image = recovered.clips[0].image;
+  const file = join(directory,'assets',project.id,image.id+'.png');
+  const bytes = await storage.read(project.id,image,'png');
+  await rm(file);
+  for (const attempt of [1,2,3]) {
+    const failure = (await step())!;
+    assert.equal(failure.attempt,attempt);
+    assert.equal(failure.state,attempt===3?'failed':'queued');
+    assert.equal(await step(),undefined);
+    if (attempt<3) await delay(2**attempt*1000+50);
+  }
+  const failed = (await view()).run!;
+  await writeFile(file,bytes);
+  assert.equal((await control(failed,'resume')).statusCode,200);
+  for (let i=0;i<6;i++) await step();
+  const finished = (await view()).run!;
+  console.log('Crash and missing file recovery',finished.events.map(e=>e.text));
+  assert.equal(finished.state,'complete');
+  assert.deepEqual(finished.clips,recovered.clips);
 });

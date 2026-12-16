@@ -1,4 +1,4 @@
-# Security · Local workspace through Stage 06
+# Security · Local workspace through Stage 07
 
 The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
 
@@ -27,6 +27,12 @@ The default fixture runs in the API. Setting `VEOX_LOCAL_MODEL` would send promp
 Scene edits, feedback and approval decisions persist in immutable project revisions. Feedback may appear in exported JSON. The API checks ownership, revision and lock state. Only the server derives scene versions, preview keys and decisions from allowed actions. A private PNG is served through an owner-checked route with byte-count and SHA-256 verification. Approval also requires the current image digest and a successful read. A locked scene needs an explicit unlock before another version. The local owner identity provides prototype-level attribution.
 
 The image template reads validated strings from a JSON data block, with script delimiters escaped. Canvas paints text directly in an isolated offline Chrome frame. Local preview calls have zero external charges. Scene approval grants no production spending or publishing authority.
+
+## Production permissions
+
+The automatic submission checkbox starts unchecked. Its grant covers the submitted storyboard only, including unreviewed scenes, local motion and a private silent video at a $0 external limit. Rejected scenes must be resolved. Approved artwork remains locked. Every new project revision needs a fresh production start. Controls check the current project, owner, run and sequence. The worker cannot commit with a revoked or expired token. Session ownership also gates progress streams, previews, previous exports and range requests. A manual review stream exposes playable bytes to its owner before the final export decision. The download control appears after release. This is a workflow checkpoint. The owner can copy playable bytes.
+
+Only UUID-based private assets, trusted template code and server-generated numeric segment names enter the compositor and concat list. Normal runs remove scratch directories. An abrupt shutdown can leave temporary files or private unreferenced files. Project deletion purges its storage directory. Files downloaded or copied out of the studio must be managed separately. Keep disk and memory available for both the segments and the final video.
 
 ## Render isolation
 

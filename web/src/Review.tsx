@@ -144,7 +144,7 @@ function ReviewDialog({panel,project,active,preview,close,saved}: {
           <p>{original.description}</p>
           <p>{original.durationFrames} frames · {original.camera}</p>
           <div className="estimate"><strong>Estimated external cost · $0.00</strong>
-            <p>Local preview and JSON export · $0.00. Full video production is unpriced and disabled. Hardware and electricity are excluded.</p>
+            <p>Local previews, silent video and JSON export · $0.00. Hardware and electricity are excluded.</p>
           </div>
           <p>Approval locks this scene’s content, duration and preview. Earlier edits may shift its start time.</p>
         </>}

@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import type {Composition} from './composition.ts';
+import type {Clip} from '../shared/production.ts';
 import {palette} from '../shared/palette.ts';
 
 const esc = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -15,6 +16,19 @@ export function privateDocument(script: string[], body: string, styles = '') {
   return '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' +
     esc(policy) + '"><style>' + styles + '</style></head><body>' + body +
     script.map(source => '<script>' + source + '</script>').join('') + '</body></html>';
+}
+
+export async function compileClip(clip:Clip, picture:Buffer, offset:number, frames:number, motion:boolean) {
+  const [script,runtime] = await Promise.all([
+    readFile(new URL('./template/clip.js',import.meta.url),'utf8'),
+    readFile(new URL(import.meta.resolve('@hyperframes/core/runtime')),'utf8'),
+  ]);
+  const info = {offset, effect:clip.effect, motion, image:picture.toString('base64')};
+  const body = '<main data-composition-id="scene" data-width="960" data-height="540" data-start="0" data-duration="'+
+    frames/30+'"><canvas id="artboard" width="960" height="540"></canvas></main>'+
+    '<script type="application/json" id="input">'+json(info)+'</script>';
+  return privateDocument([script,runtime].map(text=>text.replaceAll('\\r\\n','\\n')),body,
+    'body{margin:0;overflow:hidden}main,canvas{display:block}');
 }
 
 export async function compileHyperFrames(spec: Composition) {

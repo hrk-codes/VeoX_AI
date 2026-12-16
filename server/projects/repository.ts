@@ -1,8 +1,9 @@
 import {randomUUID} from 'node:crypto';
 import type {Pool, PoolClient} from 'pg';
 import type {Project, ProjectInput} from '../../shared/projects.ts';
-import type {Specification} from '../../shared/creative.ts';
+import type {Instruction, Specification} from '../../shared/creative.ts';
 import {assertSpecification} from '../creative/schema.ts';
+import {createRun, invalidateProduction, ProductionError} from '../jobs/production.ts';
 import {transaction} from '../db/pool.ts';
 
 type ProjectRow = Omit<Project, 'createdAt'> & {createdAt: Date};
@@ -46,39 +47,57 @@ export async function findProject(db: QuerySource, ownerId: string, projectId: s
 }
 
 export function createProject(db: Pool, ownerId: string, input: ProjectInput) {
-  return insertProject(db, ownerId, input.name.trim(), null,
-    [{name: input.sceneName.trim(), startFrame: 0, frameCount: input.frames}]);
+  return transaction(db,client=>insertProject(client,ownerId,input.name.trim(),null,
+    [{name:input.sceneName.trim(),startFrame:0,frameCount:input.frames}]));
 }
 
-export function createStoryboard(db: Pool, ownerId: string, creative: Specification) {
-  assertSpecification(creative);
-  const {storyboard, timeline} = creative;
-  return insertProject(db, ownerId, storyboard.brief.title, creative,
-    timeline.clips.map(clip => ({...clip, name: storyboard.scenes[clip.position].title})));
-}
-
-function insertProject(db: Pool, ownerId: string, name: string, creative: Specification | null,
-  scenes: {name: string; startFrame: number; frameCount: number}[]) {
-  return transaction(db, async client => {
-    const projectId = randomUUID();
-    await client.query('INSERT INTO projects(id, owner_id) VALUES ($1, $2)', [projectId, ownerId]);
-    await client.query(`
-      INSERT INTO project_revisions(project_id, revision, name, fps_num, fps_den, width, height, creative_spec)
-      VALUES ($1, 1, $2, 30, 1, 1920, 1080, $3)
-    `, [projectId, name, creative]);
-    for (const [position, scene] of scenes.entries()) {
-      await client.query(`
-        INSERT INTO scene_revisions(project_id, revision, scene_id, position, name, start_frame, frame_count, spec)
-        VALUES ($1, 1, $2, $3, $4, $5, $6, $7)
-      `, [projectId, randomUUID(), position, scene.name, scene.startFrame, scene.frameCount, {schemaVersion: 1, layers: []}]);
+export async function createStoryboard(db:Pool, ownerId:string, instruction:Instruction,
+  generate:()=>Promise<Specification>, requestId?:string) {
+  async function persist(client:PoolClient, creative:Specification) {
+    assertSpecification(creative);
+    const {storyboard,timeline} = creative;
+    return insertProject(client,ownerId,storyboard.brief.title,creative,
+      timeline.clips.map(clip=>({...clip,name:storyboard.scenes[clip.position].title})),requestId);
+  }
+  if (!requestId) {
+    const creative = await generate();
+    return transaction(db,client=>persist(client,creative));
+  }
+  // Serialize identical production submissions before invoking even a local model.
+  return transaction(db,async client=>{
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[requestId]);
+    const {rows} = await client.query('SELECT project_id FROM productions WHERE request_id=$1',[requestId]);
+    if (!rows.length) return persist(client,await generate());
+    const previous = await findProject(client,ownerId,rows[0].project_id);
+    if (!previous?.creative || previous.creative.instruction.prompt!==instruction.prompt ||
+        previous.creative.instruction.source!==instruction.source) {
+      throw new ProductionError(409,'This production request is already in use.');
     }
-    await client.query(`
-      INSERT INTO jobs(id, project_id, revision, kind) VALUES ($1, $2, 1, 'project_manifest')
-    `, [randomUUID(), projectId]);
-    const project = await findProject(client, ownerId, projectId);
-    if (!project) throw new Error('The created project could not be retrieved.');
-    return project;
+    return previous;
   });
+}
+
+async function insertProject(client:PoolClient, ownerId:string, name:string, creative:Specification|null,
+  scenes:{name:string; startFrame:number; frameCount:number}[], requestId?:string) {
+  const projectId = randomUUID();
+  await client.query('INSERT INTO projects(id, owner_id) VALUES ($1, $2)', [projectId, ownerId]);
+  await client.query(`
+    INSERT INTO project_revisions(project_id, revision, name, fps_num, fps_den, width, height, creative_spec)
+    VALUES ($1, 1, $2, 30, 1, 1920, 1080, $3)
+  `, [projectId, name, creative]);
+  for (const [position, scene] of scenes.entries()) {
+    await client.query(`
+      INSERT INTO scene_revisions(project_id, revision, scene_id, position, name, start_frame, frame_count, spec)
+      VALUES ($1, 1, $2, $3, $4, $5, $6, $7)
+    `, [projectId, randomUUID(), position, scene.name, scene.startFrame, scene.frameCount, {schemaVersion: 1, layers: []}]);
+  }
+  await client.query(`
+    INSERT INTO jobs(id, project_id, revision, kind) VALUES ($1, $2, 1, 'project_manifest')
+  `, [randomUUID(), projectId]);
+  const project = await findProject(client, ownerId, projectId);
+  if (!project) throw new Error('The created project could not be retrieved.');
+  if (requestId) await createRun(client,project,{mode:'autonomous',budgetUSD:0,authorizeMotion:true},requestId);
+  return project;
 }
 
 export function deleteProject(db: Pool, ownerId: string, projectId: string) {
@@ -88,6 +107,7 @@ export function deleteProject(db: Pool, ownerId: string, projectId: string) {
       WHERE owner_id = $1 AND id = $2 AND deleted_at IS NULL RETURNING current_revision
     `, [ownerId, projectId]);
     if (!rows[0]) return false;
+    await invalidateProduction(client,projectId,rows[0].current_revision);
     await client.query(`
       UPDATE jobs SET state = 'cancelled', lease_token = NULL, lease_until = NULL
       WHERE project_id = $1 AND state IN ('queued', 'running')

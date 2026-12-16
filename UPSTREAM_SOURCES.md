@@ -116,3 +116,7 @@ No permanent engine choice or commercial permission follows from this investigat
 ## Stage 06 · Illustrated previews
 
 The [local picture generator](rendering/previews.ts) reuses Playwright Core 1.66.0, the existing Chrome sandbox and the native Canvas 2D API. The trusted drawing code is project source. The observed Chrome build was 158.0.8127.108. This stage adds no npm dependencies or upstream artwork. The fixed video sample continues through HyperFrames Core 0.10.45 and FFmpeg 9.1.
+
+## Stage 07 · Production orchestration
+
+The OpenMontage investigation above informed the separation of durable approvals, reusable outputs and verification before release. VeoX implements those behaviors in its own [workflow controls](server/jobs/production.ts) and [worker](server/jobs/produce.ts). No upstream code or new dependencies were incorporated. The local path reuses HyperFrames Core 0.10.45, Playwright Core 1.66.0, Chrome, FFmpeg and ffprobe 9.1. The existing license findings and distribution limits still apply.

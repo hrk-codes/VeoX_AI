@@ -10,7 +10,7 @@ type Stream = {
 };
 type Frame = {best_effort_timestamp_time: string; duration_time?: string};
 
-export async function inspectVideo(file: string, spec: Composition) {
+export async function inspectVideo(file: string, spec: Pick<Composition,'width'|'height'|'fps'|'frames'>) {
   const ffprobe = await mediaTool('ffprobe');
   const fields = 'stream=codec_name,codec_type,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_read_frames' +
     ':format=duration,format_name,size:frame=best_effort_timestamp_time,duration_time';
