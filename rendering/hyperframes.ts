@@ -13,7 +13,8 @@ import {parseComposition} from './composition.ts';
 import {assertIsolation, isolatedContext, launchRenderBrowser, loadDocument} from './isolation.ts';
 import {videoProfile} from '../shared/production.ts';
 import type {Clip} from '../shared/production.ts';
-import {compileClip, compileHyperFrames} from './template.ts';
+import {compileClip, compileFilm, compileHyperFrames} from './template.ts';
+import {validateFilm} from './film.ts';
 import {mediaTool, minimalEnvironment, runTool} from './tools.ts';
 
 declare global {
@@ -71,6 +72,11 @@ function encoderProcess(spec: {fps:number}, tool: string, scratch: string, candi
 }
 
 export class HyperFramesRenderer implements Renderer {
+  async renderFilm(input:unknown, output:string, signal?:AbortSignal) {
+    validateFilm(input);
+    return this.capture(input,await compileFilm(input),output,signal);
+  }
+
   async render(composition: Composition, output: string): Promise<RenderResult> {
     const spec = parseComposition(composition);
     return this.capture(spec,await compileHyperFrames(spec),output);
@@ -104,7 +110,7 @@ export class HyperFramesRenderer implements Renderer {
     const deadline = setTimeout(() => {
       timedOut = true;
       interrupt();
-    }, 180000);
+    }, Math.max(180000,spec.frames*500));
     try {
       const ffmpeg = await mediaTool('ffmpeg');
       const version = (await runTool(ffmpeg, ['-version'])).stdout.split(/\r?\n/)[0];

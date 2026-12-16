@@ -1,4 +1,4 @@
-# Security · Local workspace through Stage 07
+# Security · Local workspace through Stage 08
 
 The development UI, API and managed PostgreSQL listen on loopback. Keep the development server on this machine. Production use requires user authentication, authorization, TLS, appropriate database roles, deployment hardening, operational monitoring and an approved data-retention policy.
 
@@ -36,7 +36,9 @@ Only UUID-based private assets, trusted template code and server-generated numer
 
 ## Render isolation
 
-The studio serves the tracked video, trusted fixture and parser alongside the app. The local render endpoint accepts an empty POST with the existing mutation header. It allows one fixed study at a time per API process. It accepts no project content, paths or scripts. Temporary render files are removed after a normal response or handled failure. An abrupt process exit may leave temporary files. Closing a tab does not cancel the server request.
+The 2D studio sends prompt text to `POST /api/films/plan` using local fixtures. `POST /api/films/render` accepts up to 192 KiB of structured data using the same origin and mutation header checks. Only built-in artwork, numeric transforms, plain text, colours and bounded data arrays are accepted. The server validates again before embedding escaped JSON next to trusted scripts. A request cannot supply paths, code or project identifiers. The fixed study and the 2D render share one concurrency guard per API process. Closing the connection signals cancellation of the 2D capture. No prompt, film or video is added to project storage. Downloaded copies are controlled by the user.
+
+The studio serves the tracked video, trusted fixture and parser alongside the app. The fixed Motion Study endpoint accepts an empty POST with the existing mutation header. It accepts no project content, paths or scripts. Temporary render files are removed after a normal response or handled failure. An abrupt process exit may leave temporary files. Closing a tab does not cancel the fixed study request.
 
 The rendering CLI uses an offline Chrome context, a fresh sandboxed frame, a Content Security Policy that authorizes known script hashes, and an explicit browser environment without app credentials. It rejects composition input outside the structured schema and checks that its isolated scripts cannot access a host file, reach the local network canary or issue outbound fetches. Those checks cover the local proof. A deployment that accepts executable or hostile uploads needs an independent OS or VM isolation review. [Stage 03 isolation](docs/STAGE_03.md)
 

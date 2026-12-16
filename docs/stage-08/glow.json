@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "title": "Little hellos",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 900,
+  "scenes": [
+    {
+      "name": "Dusk",
+      "frames": 180,
+      "background": "#192547",
+      "transition": "cut",
+      "layers": [
+        {
+          "kind": "valley",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 234,
+            "y": 403,
+            "scale": 0.65,
+            "angle": -8
+          },
+          "to": {
+            "x": 822,
+            "y": 369,
+            "scale": 0.78,
+            "angle": 7
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFF1CD",
+          "text": "Pip followed the last light of summer.",
+          "size": 44,
+          "face": "serif",
+          "align": "center",
+          "enter": "fade",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": -18,
+          "y": -6,
+          "scale": 1.065,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The empty marsh",
+      "frames": 180,
+      "background": "#14213D",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "valley",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            1
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 838,
+            "y": 351,
+            "scale": 1.36,
+            "angle": 8
+          },
+          "to": {
+            "x": 686,
+            "y": 415,
+            "scale": 1.14,
+            "angle": -4
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            1
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFF1CD",
+          "text": "Then the path went dark.",
+          "size": 44,
+          "face": "serif",
+          "align": "center",
+          "enter": "fade",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 9,
+          "y": -6,
+          "scale": 1.11,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "A small signal",
+      "frames": 180,
+      "background": "#141B38",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "valley",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            2
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 476,
+            "y": 381,
+            "scale": 1.68,
+            "angle": -6
+          },
+          "to": {
+            "x": 528,
+            "y": 363,
+            "scale": 1.93,
+            "angle": 2
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            2
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFF1CD",
+          "text": "He blinked a little hello.",
+          "size": 44,
+          "face": "serif",
+          "align": "center",
+          "enter": "fade",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": -10,
+          "scale": 1.045,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The answer",
+      "frames": 180,
+      "background": "#151C32",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "valley",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            3
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 225,
+            "y": 438,
+            "scale": 0.83,
+            "angle": -7
+          },
+          "to": {
+            "x": 565,
+            "y": 348,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            2
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 1074,
+            "y": 320,
+            "scale": 0.32,
+            "angle": 5
+          },
+          "to": {
+            "x": 795,
+            "y": 312,
+            "scale": 0.87,
+            "angle": -5
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            3
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFF1CD",
+          "text": "Across the reeds, a light blinked back.",
+          "size": 44,
+          "face": "serif",
+          "align": "center",
+          "enter": "fade",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "Home",
+      "frames": 180,
+      "background": "#151C32",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "valley",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            4
+          ]
+        },
+        {
+          "kind": "swarm",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 492,
+            "y": 430,
+            "scale": 0.9,
+            "angle": 2
+          },
+          "to": {
+            "x": 631,
+            "y": 309,
+            "scale": 0.58,
+            "angle": -4
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0
+          ]
+        },
+        {
+          "kind": "fly",
+          "from": {
+            "x": 808,
+            "y": 409,
+            "scale": 0.87,
+            "angle": -4
+          },
+          "to": {
+            "x": 740,
+            "y": 276,
+            "scale": 0.51,
+            "angle": 4
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            3
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 108,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFF1CD",
+          "text": "Home was a hundred little hellos.",
+          "size": 44,
+          "face": "serif",
+          "align": "center",
+          "enter": "fade",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": -9,
+          "scale": 1.12,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    }
+  ]
+}

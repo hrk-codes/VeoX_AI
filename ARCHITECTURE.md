@@ -1,12 +1,18 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 07 connects revision-scoped production to a local video export.**
+**Status · Stage 08 adds layered animation to the local studio.**
 
 The central design choice is to save the user's edit as structured, versioned data. An engine gets a temporary rendering input derived from that data. This lets someone change one scene, review the impact and reuse work even as rendering tools evolve.
 
 [Source evidence](UPSTREAM_SOURCES.md) · [Decision record](DECISIONS.md) · [Verification guide](research/CHECKS.md)
 
 ## Current stack and stage flow
+
+### Stage 08 · Advanced 2D
+
+The [2D editor](web/src/FilmEditor.tsx) opens an independent composition. [planFilm](server/creative/film.ts) maps a direction to editable structured layers. The [contract](shared/film.ts) uses integer frame intervals, local transforms, text and chart values. [Validation](rendering/film.ts) runs before preview data is returned and again at render time. A shared [drawing function](shared/paint.js) computes each pose from absolute time. The preview uses the browser clock. HyperFrames drives the same drawing code with explicit seeks inside the isolated capture process. The existing PNG pipe, H.264 encoder and stream inspector handle export.
+
+The two [standalone endpoints](server/api/study.ts) for planning and rendering never read a project ID. This protects earlier review decisions. The editor holds its own unsaved data until closed. Users can download a plan and render edits with the CLI. Standalone animations currently have no durable checkpoints. [Flow, examples and performance](docs/STAGE_08.md)
 
 ### Stage 07 production
 

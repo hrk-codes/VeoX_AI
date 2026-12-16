@@ -1,5 +1,9 @@
 # VeoX AI · Studio design
 
+**Stage 08 · 16 December 2026** · [2D editor](docs/stage-08/editor.png) · [Styles](web/src/film.css)
+
+The 2D studio uses the existing modal, mint selection state and dark surroundings. The canvas and scene strip share a time cursor. Selecting a scene displays its middle frame, where titles have settled. Pause to edit a layer. On narrow screens the inspector stacks below the canvas and the scene strip scrolls horizontally.
+
 **Stage 07 · 16 December 2026** · [Live progress](docs/stage-07-live.png) · [Playback](docs/stage-07-playback.png) · [Review](docs/stage-06-after.png) · [Scene editor](docs/stage-06-edit.png) · [Storyboard](docs/stage-05-educational.png) · [Mobile](docs/stage-05-mobile.png) · [Video](docs/stage-04-studio.png) · [Styles](web/src/styles.css)
 
 The picture has the most space. The two side panels answer “What do I want to change?” and “What am I looking at?” The storyboard names each scene. The timeline shows how much time it takes. Both views follow the same playhead.

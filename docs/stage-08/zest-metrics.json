@@ -1,0 +1,175 @@
+{
+  "prompt": "Make a 30-second bold citrus soda ad for ZEST. Use a yellow can, sliced oranges, bubbles and kinetic type.",
+  "info": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 900,
+    "durationSeconds": 30,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 29.966667,
+    "bytes": 10219098
+  },
+  "unique": 900,
+  "sha256": "f300eecda21601ce813b3b704bcfbf12643d4c938a61d31bb9d32c701fc0159c",
+  "playback": {
+    "duration": 30,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.36,
+        "luma": 126.37718621399185
+      },
+      {
+        "time": 2.4,
+        "luma": 129.41576646090755
+      },
+      {
+        "time": 11.01,
+        "luma": 156.4715149176997
+      },
+      {
+        "time": 14.399999,
+        "luma": 67.8364197530863
+      },
+      {
+        "time": 20.91,
+        "luma": 127.86265432098826
+      },
+      {
+        "time": 24.599999,
+        "luma": 161.4771090535022
+      },
+      {
+        "time": 29.4,
+        "luma": 156.6785622428013
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  },
+  "capturedFrames": 900,
+  "browser": "Chrome/158.0.8127.109",
+  "elapsedMs": 58966.1569,
+  "captureMs": 46719.58449999998,
+  "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodeStats": [
+    "frame=  855 fps= 17 q=24.0 size=    9216KiB time=00:00:28.43 bitrate=2655.3kbits/s speed=0.558x elapsed=0:00:50.99    ",
+    "frame=  863 fps= 17 q=24.0 size=    9472KiB time=00:00:28.70 bitrate=2703.7kbits/s speed=0.557x elapsed=0:00:51.51    ",
+    "frame=  900 fps= 17 q=-1.0 Lsize=    9980KiB time=00:00:29.93 bitrate=2731.2kbits/s speed=0.577x elapsed=0:00:51.91    ",
+    "bench: utime=21.625s stime=0.203s rtime=51.915s",
+    "bench: maxrss=256172KiB",
+    "[libx264 @ 0000023fb331c880] kb/s:2721.78"
+  ],
+  "resources": [
+    {
+      "frame": 0,
+      "nodeRssMiB": 140.21875,
+      "browserCpuSeconds": 2.082855,
+      "browserWorkingSetMiB": 438.67578125
+    },
+    {
+      "frame": 59,
+      "nodeRssMiB": 159.41796875,
+      "browserCpuSeconds": 4.263312,
+      "browserWorkingSetMiB": 499.1796875
+    },
+    {
+      "frame": 119,
+      "nodeRssMiB": 170.98046875,
+      "browserCpuSeconds": 6.296958999999999,
+      "browserWorkingSetMiB": 527.421875
+    },
+    {
+      "frame": 179,
+      "nodeRssMiB": 184.35546875,
+      "browserCpuSeconds": 8.188925,
+      "browserWorkingSetMiB": 484.3046875
+    },
+    {
+      "frame": 239,
+      "nodeRssMiB": 220.921875,
+      "browserCpuSeconds": 11.593872000000001,
+      "browserWorkingSetMiB": 489.6640625
+    },
+    {
+      "frame": 299,
+      "nodeRssMiB": 280.5546875,
+      "browserCpuSeconds": 15.168253000000002,
+      "browserWorkingSetMiB": 485.83984375
+    },
+    {
+      "frame": 359,
+      "nodeRssMiB": 333.4453125,
+      "browserCpuSeconds": 18.816238000000002,
+      "browserWorkingSetMiB": 492.0546875
+    },
+    {
+      "frame": 419,
+      "nodeRssMiB": 351.6171875,
+      "browserCpuSeconds": 20.84838,
+      "browserWorkingSetMiB": 491.35546875
+    },
+    {
+      "frame": 479,
+      "nodeRssMiB": 338.73046875,
+      "browserCpuSeconds": 23.078041,
+      "browserWorkingSetMiB": 498.3046875
+    },
+    {
+      "frame": 539,
+      "nodeRssMiB": 362.5625,
+      "browserCpuSeconds": 26.463387,
+      "browserWorkingSetMiB": 497.94140625
+    },
+    {
+      "frame": 599,
+      "nodeRssMiB": 409.19140625,
+      "browserCpuSeconds": 30.570378,
+      "browserWorkingSetMiB": 502.609375
+    },
+    {
+      "frame": 659,
+      "nodeRssMiB": 442.12109375,
+      "browserCpuSeconds": 35.139098000000004,
+      "browserWorkingSetMiB": 498.8203125
+    },
+    {
+      "frame": 719,
+      "nodeRssMiB": 513.41796875,
+      "browserCpuSeconds": 39.77606699999999,
+      "browserWorkingSetMiB": 504.28515625
+    },
+    {
+      "frame": 779,
+      "nodeRssMiB": 551.7421875,
+      "browserCpuSeconds": 43.987807999999994,
+      "browserWorkingSetMiB": 502.53125
+    },
+    {
+      "frame": 839,
+      "nodeRssMiB": 590.5078125,
+      "browserCpuSeconds": 47.794594,
+      "browserWorkingSetMiB": 501.55078125
+    },
+    {
+      "frame": 899,
+      "nodeRssMiB": 617.77734375,
+      "browserCpuSeconds": 51.677455,
+      "browserWorkingSetMiB": 507.2421875
+    }
+  ],
+  "outputBytes": 10219098,
+  "captureSha256": "fc7b74a5bc1e5df8867f0702d27f53b5cb65f964fe55a188ab796b2911350262",
+  "isolationChecks": [
+    "opaque browser origin",
+    "parent DOM denied",
+    "cookies and storage denied",
+    "no Node or OS environment API",
+    "host file denied",
+    "loopback and outbound fetch denied"
+  ]
+}

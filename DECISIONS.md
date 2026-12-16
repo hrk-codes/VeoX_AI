@@ -67,3 +67,9 @@ Implementation choices use existing offline Chrome, Canvas 2D, Playwright, Postg
 On 16 December 2026 the owner requested the next stage after Stage 06 and asked to continue building. This authorizes the supplied Stage 07 workflow and its local verification. Scope ends at review. There was no new authorization for a renderer change, model selection, external service, spending, hosting, licensing change or publication.
 
 Implementation choices retain PostgreSQL, private files and the existing HyperFrames, Chrome and FFmpeg pipeline. A storyboard revision gets one production run. Manual and assisted modes require approval of every scene and a motion decision. Manual mode also requires composition and export approval. An explicit autonomous grant covers illustrated motion on one storyboard at a $0 external limit. Approval never transfers to a revised production. The first delivery uses silent 960 × 540 video, preserving the existing illustrated preview resolution. Sound directions stay in the plan. [Workflow and checks](docs/STAGE_07.md)
+
+## D10 · Stage 08 advanced 2D production
+
+On 16 December 2026 the owner requested the next build and supplied the Stage 08 brief. This authorizes three 30-second films and local engine work through creative review. The later supplied prompts do not authorize another stage.
+
+Reuse HyperFrames Core, Canvas 2D, Playwright and FFmpeg. The three examples use original procedural art, 1280 × 720 at 30 fps and no audio. The editor works with independent compositions and file downloads so existing project revisions and locks keep their meaning. This is a reversible local implementation choice. No new renderer, external service, spend, hosting, dependency or redistribution commitment was made.

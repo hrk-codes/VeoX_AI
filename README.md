@@ -1,5 +1,9 @@
 # VeoX AI
 
+Open **2D studio** from the header, or **Projects → Open 2D studio** on a phone. Pick a film, select a scene and layer, and preview the changes. **Render MP4** produces a local silent 1280 × 720 video. **Download JSON** keeps a copy of your editable composition. Closing the editor discards its in-memory edits.
+
+[Stage 08 walkthrough](docs/STAGE_08.md) · [Moon phases](docs/stage-08/moon.mp4) · [ZEST](docs/stage-08/zest.mp4) · [Little hellos](docs/stage-08/glow.mp4)
+
 Choose **New storyboard → Educational → Create storyboard** to turn a prompt into a saved scene plan. You can also transcribe a short recording locally and correct the text first. The default planner is a labeled development fixture. Open a scene card to edit its direction, save a PNG, regenerate, or approve it. **History** shows prior versions and feedback. Use **Export** for JSON or a local, silent MP4. Manual and assisted production require approved previews. For a new project, **Produce automatically → Create video** explicitly authorizes illustrated motion and export for that storyboard at a $0 external limit.
 
 [Stage 07 production and recovery walkthrough](docs/STAGE_07.md) · [Play the verified export](docs/stage-07-demo.mp4) · [See live progress](docs/stage-07-live.png)
@@ -43,7 +47,7 @@ If your terminal reports that `pwsh` is unrecognized, run `.\scripts\postgres.ps
 
 If PowerShell reports that script execution is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in the current terminal and retry. This setting applies only to that terminal's PowerShell process.
 
-Stages 01–07 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
+Stages 01–08 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
 
 On this workspace the database and environment are already initialized. Use the same browser profile and URL to retrieve its projects. A different browser profile starts a separate workspace.
 

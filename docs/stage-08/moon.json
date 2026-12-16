@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "title": "Moon phases",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 900,
+  "scenes": [
+    {
+      "name": "The changing Moon",
+      "frames": 180,
+      "background": "#0C1533",
+      "transition": "cut",
+      "layers": [
+        {
+          "kind": "stars",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "LUNAR NOTES     /     01",
+          "size": 20,
+          "face": "label",
+          "align": "left",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "moon",
+          "from": {
+            "x": 951,
+            "y": 356,
+            "scale": 1.13,
+            "angle": -18
+          },
+          "to": {
+            "x": 921,
+            "y": 355,
+            "scale": 1.28,
+            "angle": -10
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0.18,
+            0.38
+          ]
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 70,
+            "y": 260,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 70,
+            "y": 260,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "Moon",
+          "size": 135,
+          "face": "display",
+          "align": "left",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 70,
+            "y": 389,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 70,
+            "y": 389,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 7,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "phases",
+          "size": 135,
+          "face": "display",
+          "align": "left",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 531,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 531,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 22,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "Why does the Moon",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 575,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 575,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 29,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "seem to change shape?",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": -9,
+          "y": 0,
+          "scale": 1.035,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "Sunlight",
+      "frames": 180,
+      "background": "#0C1533",
+      "transition": "sweep",
+      "layers": [
+        {
+          "kind": "stars",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "LUNAR NOTES     /     02",
+          "size": 20,
+          "face": "label",
+          "align": "left",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "sunlight",
+          "from": {
+            "x": 908,
+            "y": 356,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 880,
+            "y": 356,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 74,
+            "y": 258,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 74,
+            "y": 258,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "One half",
+          "size": 100,
+          "face": "display",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 74,
+            "y": 358,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 74,
+            "y": 358,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 8,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "is sunlit.",
+          "size": 100,
+          "face": "display",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 488,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 488,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 24,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "The Moon reflects sunlight.",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 534,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 534,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 32,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "The other half faces away.",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The view from Earth",
+      "frames": 180,
+      "background": "#0C1533",
+      "transition": "iris",
+      "layers": [
+        {
+          "kind": "stars",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "LUNAR NOTES     /     03",
+          "size": 20,
+          "face": "label",
+          "align": "left",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "orbit",
+          "from": {
+            "x": 911,
+            "y": 357,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 911,
+            "y": 357,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 72,
+            "y": 222,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 72,
+            "y": 222,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "Our view",
+          "size": 92,
+          "face": "display",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 72,
+            "y": 319,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 72,
+            "y": 319,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 6,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "changes.",
+          "size": 92,
+          "face": "display",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 441,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 441,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 18,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "As the Moon orbits Earth,",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 486,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 486,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 24,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "we see different amounts",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 531,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 531,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 30,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "of its sunlit half.",
+          "size": 34,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "Four phases",
+      "frames": 180,
+      "background": "#0C1533",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "stars",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "LUNAR NOTES     /     04",
+          "size": 20,
+          "face": "label",
+          "align": "left",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 185,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 185,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "Four views of one Moon",
+          "size": 76,
+          "face": "display",
+          "align": "center",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "phases",
+          "from": {
+            "x": 640,
+            "y": 389,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 389,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 621,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 621,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 37,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "The bright part grows, then shrinks.",
+          "size": 36,
+          "face": "body",
+          "align": "center",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The lunar cycle",
+      "frames": 180,
+      "background": "#0C1533",
+      "transition": "dissolve",
+      "layers": [
+        {
+          "kind": "stars",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 80,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "LUNAR NOTES     /     05",
+          "size": 20,
+          "face": "label",
+          "align": "left",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 74,
+            "y": 176,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 74,
+            "y": 176,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "About 29.5 days",
+          "size": 88,
+          "face": "display",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 76,
+            "y": 262,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 76,
+            "y": 262,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 9,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "from one new moon to the next.",
+          "size": 39,
+          "face": "body",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "plot",
+          "from": {
+            "x": 140,
+            "y": 555,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 140,
+            "y": 555,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFCE52",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0,
+            3.8,
+            14.6,
+            30.9,
+            50,
+            69.1,
+            85.4,
+            96.2,
+            100,
+            96.2,
+            85.4,
+            69.1,
+            50,
+            30.9,
+            14.6,
+            3.8,
+            0
+          ]
+        },
+        {
+          "kind": "moon",
+          "from": {
+            "x": 1095,
+            "y": 172,
+            "scale": 0.5,
+            "angle": 0
+          },
+          "to": {
+            "x": 1095,
+            "y": 172,
+            "scale": 0.5,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": [
+            0,
+            1
+          ]
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    }
+  ]
+}

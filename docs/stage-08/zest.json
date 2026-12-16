@@ -1,0 +1,840 @@
+{
+  "version": 1,
+  "title": "ZEST",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 900,
+  "scenes": [
+    {
+      "name": "Crack of citrus",
+      "frames": 180,
+      "background": "#EA351A",
+      "transition": "cut",
+      "layers": [
+        {
+          "kind": "burst",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 349,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 349,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFDA22",
+          "text": "ZEST",
+          "size": 399,
+          "face": "brand",
+          "align": "center",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "slice",
+          "from": {
+            "x": 76,
+            "y": 14,
+            "scale": 0.68,
+            "angle": 32
+          },
+          "to": {
+            "x": 111,
+            "y": -14,
+            "scale": 0.68,
+            "angle": 104
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "slice",
+          "from": {
+            "x": 1211,
+            "y": 730,
+            "scale": 0.92,
+            "angle": -44
+          },
+          "to": {
+            "x": 1146,
+            "y": 702,
+            "scale": 0.92,
+            "angle": 28
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "fizz",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 598,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 598,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 22,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "SPARKLING ORANGE",
+          "size": 32,
+          "face": "label",
+          "align": "center",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1.06,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The peel",
+      "frames": 180,
+      "background": "#FFDA22",
+      "transition": "iris",
+      "layers": [
+        {
+          "kind": "slice",
+          "from": {
+            "x": 1094,
+            "y": 345,
+            "scale": 2.27,
+            "angle": -20
+          },
+          "to": {
+            "x": 1010,
+            "y": 317,
+            "scale": 2.27,
+            "angle": 52
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "slice",
+          "from": {
+            "x": 805,
+            "y": 666,
+            "scale": 0.91,
+            "angle": 5
+          },
+          "to": {
+            "x": 840,
+            "y": 638,
+            "scale": 0.91,
+            "angle": 77
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 68,
+            "y": 237,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 68,
+            "y": 237,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#39132C",
+          "text": "REAL",
+          "size": 174,
+          "face": "brand",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 68,
+            "y": 413,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 68,
+            "y": 413,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 6,
+          "end": 180,
+          "color": "#EA351A",
+          "text": "ZING.",
+          "size": 174,
+          "face": "brand",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 80,
+            "y": 560,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 80,
+            "y": 560,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 20,
+          "end": 180,
+          "color": "#39132C",
+          "text": "A twist of orange.",
+          "size": 48,
+          "face": "italic",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "fizz",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "Carbonation",
+      "frames": 180,
+      "background": "#39132C",
+      "transition": "sweep",
+      "layers": [
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 202,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 202,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFDA22",
+          "text": "POP!",
+          "size": 230,
+          "face": "brand",
+          "align": "center",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 400,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 400,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 13,
+          "end": 180,
+          "color": "#EA351A",
+          "text": "POP!",
+          "size": 230,
+          "face": "brand",
+          "align": "center",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 598,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 598,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 26,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "POP!",
+          "size": 230,
+          "face": "brand",
+          "align": "center",
+          "enter": "letters",
+          "values": []
+        },
+        {
+          "kind": "can",
+          "from": {
+            "x": 422,
+            "y": 1050,
+            "scale": 1.34,
+            "angle": 39
+          },
+          "to": {
+            "x": 967,
+            "y": 280,
+            "scale": 1.45,
+            "angle": -18
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "fizz",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The close-up",
+      "frames": 180,
+      "background": "#EA351A",
+      "transition": "cut",
+      "layers": [
+        {
+          "kind": "slice",
+          "from": {
+            "x": 132,
+            "y": 680,
+            "scale": 1.42,
+            "angle": -10
+          },
+          "to": {
+            "x": 220,
+            "y": 652,
+            "scale": 1.42,
+            "angle": 62
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "fizz",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "can",
+          "from": {
+            "x": 870,
+            "y": 620,
+            "scale": 2.05,
+            "angle": 19
+          },
+          "to": {
+            "x": 907,
+            "y": 190,
+            "scale": 2.05,
+            "angle": 7
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 65,
+            "y": 150,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 65,
+            "y": 150,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "ICE",
+          "size": 130,
+          "face": "brand",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 65,
+            "y": 280,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 65,
+            "y": 280,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 9,
+          "end": 180,
+          "color": "#FFDA22",
+          "text": "COLD.",
+          "size": 130,
+          "face": "brand",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    },
+    {
+      "name": "The pack shot",
+      "frames": 180,
+      "background": "#FFDA22",
+      "transition": "iris",
+      "layers": [
+        {
+          "kind": "burst",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FA990D",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "slice",
+          "from": {
+            "x": 91,
+            "y": 62,
+            "scale": 0.9,
+            "angle": -32
+          },
+          "to": {
+            "x": 137,
+            "y": 34,
+            "scale": 0.9,
+            "angle": 40
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "slice",
+          "from": {
+            "x": 1192,
+            "y": 710,
+            "scale": 1.15,
+            "angle": -8
+          },
+          "to": {
+            "x": 1134,
+            "y": 682,
+            "scale": 1.15,
+            "angle": 64
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "fizz",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "can",
+          "from": {
+            "x": 636,
+            "y": 344,
+            "scale": 1.04,
+            "angle": -12
+          },
+          "to": {
+            "x": 650,
+            "y": 337,
+            "scale": 1.14,
+            "angle": 6
+          },
+          "start": 0,
+          "end": 180,
+          "color": "#FFF6DA",
+          "text": "",
+          "size": 32,
+          "face": "body",
+          "align": "center",
+          "enter": "none",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 64,
+            "y": 341,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 64,
+            "y": 341,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 10,
+          "end": 180,
+          "color": "#39132C",
+          "text": "STAY",
+          "size": 119,
+          "face": "brand",
+          "align": "left",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 1218,
+            "y": 374,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 1218,
+            "y": 374,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 17,
+          "end": 180,
+          "color": "#39132C",
+          "text": "ZESTY.",
+          "size": 106,
+          "face": "brand",
+          "align": "right",
+          "enter": "rise",
+          "values": []
+        },
+        {
+          "kind": "type",
+          "from": {
+            "x": 640,
+            "y": 670,
+            "scale": 1,
+            "angle": 0
+          },
+          "to": {
+            "x": 640,
+            "y": 670,
+            "scale": 1,
+            "angle": 0
+          },
+          "start": 28,
+          "end": 180,
+          "color": "#39132C",
+          "text": "ZEST    /    SPARKLING ORANGE",
+          "size": 20,
+          "face": "label",
+          "align": "center",
+          "enter": "rise",
+          "values": []
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "angle": 0
+        }
+      }
+    }
+  ]
+}

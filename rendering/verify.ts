@@ -79,7 +79,7 @@ export async function makeContactSheet(video: string, path: string) {
   ]);
 }
 
-export async function verifyPlayback(video: string, scratch: string, spec: Composition) {
+export async function verifyPlayback(video: string, scratch: string, spec: Pick<Composition,'frames'|'fps'|'width'|'height'>) {
   const media = await readFile(video);
   const asset = 'https://veox-playback.invalid/video.mp4';
   const browser = await chromium.launch({
@@ -120,7 +120,8 @@ export async function verifyPlayback(video: string, scratch: string, spec: Compo
       canvas.width = 96;
       canvas.height = 54;
       const ctx = canvas.getContext('2d')!;
-      for (const time of [0.12, 0.8, 3.67, 4.8, 6.97, 8.2, 9.8]) {
+      for (const fraction of [0.012, 0.08, 0.367, 0.48, 0.697, 0.82, 0.98]) {
+        const time = fraction * video.duration;
         await new Promise<void>((resolve, reject) => {
           const deadline = setTimeout(() => reject(new Error('Video seek timed out.')), 5000);
           video.addEventListener('seeked', () => { clearTimeout(deadline); resolve(); }, {once: true});
@@ -137,7 +138,7 @@ export async function verifyPlayback(video: string, scratch: string, spec: Compo
       await video.play();
       return {duration: video.duration, width: video.videoWidth, height: video.videoHeight, captured};
     });
-    await page.waitForFunction(() => document.querySelector('video')!.ended, null, {timeout: 10000});
+    await page.waitForFunction(() => document.querySelector('video')!.ended, null, {timeout: 10000+spec.frames/spec.fps*1000});
     assert.equal(observed.width, spec.width);
     assert.equal(observed.height, spec.height);
     assert.ok(Math.abs(observed.duration - spec.frames / spec.fps) < 0.001);

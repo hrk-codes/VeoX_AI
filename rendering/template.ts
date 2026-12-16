@@ -8,7 +8,9 @@ const esc = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const json = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-export function privateDocument(script: string[], body: string, styles = '') {
+export function privateDocument(sources: string[], body: string, styles = '') {
+  // Match the HTML parser's newline normalization before computing CSP hashes.
+  const script = sources.map(source => source.replace(/\r\n?/g, '\n'));
   const hashes = script.map(source => "'sha256-" + createHash('sha256').update(source).digest('base64') + "'").join(' ');
   const policy = "default-src 'none'; script-src " + hashes +
     "; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'";
@@ -27,7 +29,7 @@ export async function compileClip(clip:Clip, picture:Buffer, offset:number, fram
   const body = '<main data-composition-id="scene" data-width="960" data-height="540" data-start="0" data-duration="'+
     frames/30+'"><canvas id="artboard" width="960" height="540"></canvas></main>'+
     '<script type="application/json" id="input">'+json(info)+'</script>';
-  return privateDocument([script,runtime].map(text=>text.replaceAll('\\r\\n','\\n')),body,
+  return privateDocument([script,runtime],body,
     'body{margin:0;overflow:hidden}main,canvas{display:block}');
 }
 
@@ -42,7 +44,32 @@ export async function compileHyperFrames(spec: Composition) {
     '" height="' + spec.height + '" aria-label="Motion graphics composition"></canvas>' +
     '</main><script type="application/json" id="composition-data">' + json(spec) + '</script>' +
     '<script type="application/json" id="palette">' + json(palette) + '</script>';
-  // CRLF normalization is necessary because HTML parsers normalize script text before hashing.
-  return privateDocument([motion.replaceAll('\r\n', '\n'), runtime.replaceAll('\r\n', '\n')], body,
+  return privateDocument([motion, runtime], body,
     'body{margin:0;overflow:hidden}main,canvas{display:block}');
+}
+
+export async function compileFilm(film:import('../shared/film.ts').Film) {
+  const [paint,runtime] = await Promise.all([
+    readFile(new URL('../shared/paint.js',import.meta.url),'utf8'),
+    readFile(new URL(import.meta.resolve('@hyperframes/core/runtime')),'utf8'),
+  ]);
+  const body = '<main data-composition-id="film" data-width="1280" data-height="720" data-start="0" data-duration="'+
+    film.frames/film.fps+'"><canvas id="artboard" width="1280" height="720"></canvas></main>'+
+    '<script type="application/json" id="film">'+json(film)+'</script>';
+  const script = paint.replace('export function paintFilm','function paintFilm') + `
+    (() => {
+      window.__HF_RENDER_CAPTURE_MODE=true;
+      window.__HF_EXPORT_RENDER_SEEK_CONFIG={fps:30,fpsSource:'render-options'};
+      const data=JSON.parse(document.getElementById('film').textContent);
+      const canvas=document.getElementById('artboard');
+      function seek(seconds) {
+        const frame=Math.round(seconds*data.fps);
+        paintFilm(canvas,data,frame);
+        document.documentElement.dataset.paintedFrame=String(frame);
+      }
+      window.addEventListener('hf-seek',event=>seek(event.detail.time));
+      seek(0);
+    })();
+  `;
+  return privateDocument([script,runtime],body,'body{margin:0;overflow:hidden}main,canvas{display:block}');
 }

@@ -39,3 +39,9 @@ All four examples passed. Each run recorded the fixture ID, zero input tokens, z
 The fixture recognizes a small English vocabulary, takes the first numeric time expression as total duration, defaults to three scenes and 15 seconds, and divides time approximately evenly. A subject match can select a story that misses other instructions. Requests beyond three scenes can repeat beats. Unknown subjects get a generic structure. The current schema checks shape and timing. A human must check factual accuracy, pacing, narrative coherence, asset requirements and whether speech fits.
 
 A future model evaluation should separate unseen prompts from these fixture examples, compare repeated trials at the same settings and score each explicit constraint against the resulting scene. Record the model version, real provider usage, latency, malformed replies and unsupported instructions. Physical microphone accuracy, accents, noisy rooms and other languages remain unmeasured.
+
+## Stage 08 · Advanced 2D
+
+[Compare the prompts, films and measurements](docs/STAGE_08.md). Three authored directions produced five six-second scenes each. The education check looks for a solar diagram, orbit, phases and chart. The commercial uses slices, bubbles and a can. The story uses an expressive winged character, dusk landscape and swarm. [Automated checks](tests/film.test.ts) verify the expected layer kinds, repeatability, retiming and rejection of invalid input. [Browser checks](tests/film-browser.test.ts) compare pixels across edits and reverse seeks.
+
+The three treatments were designed for these prompts. Matching a subject selects a preset. Other subjects receive text and geometric motion via the storyboard planner. These results measure implementation and fidelity to authored briefs. General prompt understanding remains unmeasured.

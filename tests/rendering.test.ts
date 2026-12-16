@@ -1,11 +1,21 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {parseComposition} from '../rendering/composition.ts';
-import {compileHyperFrames} from '../rendering/template.ts';
+import {compileHyperFrames, privateDocument} from '../rendering/template.ts';
 
 const input = JSON.parse(await readFile(new URL('../rendering/fixtures/stage-03.json', import.meta.url), 'utf8'));
 const fixture = () => structuredClone(input);
+
+test('Windows script line endings match the browser CSP hash and preserve literal escapes', () => {
+  const source = 'const label = "\\r\\n";\r\nwindow.ready = true;\r';
+  const parsed = 'const label = "\\r\\n";\nwindow.ready = true;\n';
+  const html = privateDocument([source], '');
+  const digest = createHash('sha256').update(parsed).digest('base64');
+  assert.ok(html.includes("script-src 'sha256-" + digest + "';"));
+  assert.ok(html.includes('<script>' + parsed + '</script>'));
+});
 
 test('the Stage 03 fixture describes a continuous 10-second composition', () => {
   const parsed = parseComposition(fixture());

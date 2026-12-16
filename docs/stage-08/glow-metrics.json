@@ -1,0 +1,175 @@
+{
+  "prompt": "Tell a tender 30-second illustrated story of a little firefly lost at dusk. A second light answers and guides it home.",
+  "info": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "decodedFrames": 900,
+    "durationSeconds": 30,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "firstPts": 0,
+    "lastPts": 29.966667,
+    "bytes": 7793389
+  },
+  "unique": 900,
+  "sha256": "93155cbd42a4fca9d3cf8f9cce0f3ff2002fe73db8374b2d04bcc93ca978d7d8",
+  "playback": {
+    "duration": 30,
+    "width": 1280,
+    "height": 720,
+    "captured": [
+      {
+        "time": 0.36,
+        "luma": 86.56288580246861
+      },
+      {
+        "time": 2.4,
+        "luma": 87.46566358024606
+      },
+      {
+        "time": 11.01,
+        "luma": 56.486304012344874
+      },
+      {
+        "time": 14.399999,
+        "luma": 58.64274691357957
+      },
+      {
+        "time": 20.91,
+        "luma": 57.07953960905263
+      },
+      {
+        "time": 24.599999,
+        "luma": 73.919045781893
+      },
+      {
+        "time": 29.4,
+        "luma": 69.4288837448556
+      }
+    ],
+    "ended": true,
+    "rate": 4
+  },
+  "capturedFrames": 900,
+  "browser": "Chrome/158.0.8127.109",
+  "elapsedMs": 59283.2994,
+  "captureMs": 49280.381199999945,
+  "encoder": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "encodeStats": [
+    "frame=  857 fps= 16 q=24.0 size=    7168KiB time=00:00:28.50 bitrate=2060.4kbits/s speed=0.53x elapsed=0:00:53.73    ",
+    "frame=  879 fps= 16 q=24.0 size=    7168KiB time=00:00:29.23 bitrate=2008.7kbits/s speed=0.539x elapsed=0:00:54.24    ",
+    "frame=  900 fps= 17 q=-1.0 Lsize=    7611KiB time=00:00:29.93 bitrate=2082.9kbits/s speed=0.549x elapsed=0:00:54.48    ",
+    "bench: utime=20.328s stime=0.141s rtime=54.483s",
+    "bench: maxrss=245912KiB",
+    "[libx264 @ 000001f573025440] kb/s:2074.93"
+  ],
+  "resources": [
+    {
+      "frame": 0,
+      "nodeRssMiB": 141.41015625,
+      "browserCpuSeconds": 2.0970619999999998,
+      "browserWorkingSetMiB": 449.79296875
+    },
+    {
+      "frame": 59,
+      "nodeRssMiB": 184.9140625,
+      "browserCpuSeconds": 5.386275000000001,
+      "browserWorkingSetMiB": 515.015625
+    },
+    {
+      "frame": 119,
+      "nodeRssMiB": 194.9140625,
+      "browserCpuSeconds": 8.240774000000002,
+      "browserWorkingSetMiB": 489.203125
+    },
+    {
+      "frame": 179,
+      "nodeRssMiB": 223.2421875,
+      "browserCpuSeconds": 11.039458999999999,
+      "browserWorkingSetMiB": 489.47265625
+    },
+    {
+      "frame": 239,
+      "nodeRssMiB": 246.27734375,
+      "browserCpuSeconds": 14.725386,
+      "browserWorkingSetMiB": 488.578125
+    },
+    {
+      "frame": 299,
+      "nodeRssMiB": 280.40234375,
+      "browserCpuSeconds": 17.886012,
+      "browserWorkingSetMiB": 488.45703125
+    },
+    {
+      "frame": 359,
+      "nodeRssMiB": 313.3828125,
+      "browserCpuSeconds": 20.949378999999997,
+      "browserWorkingSetMiB": 492.30859375
+    },
+    {
+      "frame": 419,
+      "nodeRssMiB": 354.58984375,
+      "browserCpuSeconds": 24.835313000000003,
+      "browserWorkingSetMiB": 492.75
+    },
+    {
+      "frame": 479,
+      "nodeRssMiB": 394.3671875,
+      "browserCpuSeconds": 28.32317,
+      "browserWorkingSetMiB": 497.83203125
+    },
+    {
+      "frame": 539,
+      "nodeRssMiB": 441.84765625,
+      "browserCpuSeconds": 32.080852,
+      "browserWorkingSetMiB": 498.15234375
+    },
+    {
+      "frame": 599,
+      "nodeRssMiB": 462.1171875,
+      "browserCpuSeconds": 35.827486,
+      "browserWorkingSetMiB": 497.40234375
+    },
+    {
+      "frame": 659,
+      "nodeRssMiB": 501.0625,
+      "browserCpuSeconds": 38.989684999999994,
+      "browserWorkingSetMiB": 499.04296875
+    },
+    {
+      "frame": 719,
+      "nodeRssMiB": 537.640625,
+      "browserCpuSeconds": 42.250718000000006,
+      "browserWorkingSetMiB": 498.95703125
+    },
+    {
+      "frame": 779,
+      "nodeRssMiB": 573.32421875,
+      "browserCpuSeconds": 46.52488,
+      "browserWorkingSetMiB": 503.953125
+    },
+    {
+      "frame": 839,
+      "nodeRssMiB": 624.61328125,
+      "browserCpuSeconds": 50.520469,
+      "browserWorkingSetMiB": 505.46484375
+    },
+    {
+      "frame": 899,
+      "nodeRssMiB": 678.55859375,
+      "browserCpuSeconds": 54.470088999999994,
+      "browserWorkingSetMiB": 500.41015625
+    }
+  ],
+  "outputBytes": 7793389,
+  "captureSha256": "2b3f06391c7d3d2ec973976f34694efb1357cf23ee3e40ed978d7fec581d18f4",
+  "isolationChecks": [
+    "opaque browser origin",
+    "parent DOM denied",
+    "cookies and storage denied",
+    "no Node or OS environment API",
+    "host file denied",
+    "loopback and outbound fetch denied"
+  ]
+}

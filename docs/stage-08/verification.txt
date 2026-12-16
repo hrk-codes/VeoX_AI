@@ -1,0 +1,80 @@
+VeoX AI Stage 08 verification
+npm.cmd run build
+
+> veox-ai@0.2.0 build
+> npm run typecheck && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/assets/mark-BTED05o2.svg               0.14 kB │ gzip:  0.14 kB
+dist/web/index.html                             0.51 kB │ gzip:  0.33 kB
+dist/web/assets/stage-03-demo-Bk9MFLqA.mp4  2,797.97 kB
+dist/web/assets/index-ziY3fSQX.css             25.76 kB │ gzip:  6.79 kB
+dist/web/assets/index-DKcIEFFR.js             299.62 kB │ gzip: 96.04 kB
+
+✓ built in 181ms
+npm.cmd run test:2d
+
+> veox-ai@0.2.0 test:2d
+> node --test tests/film.test.ts
+
+✔ three directions create repeatable timed plans and distinct artwork (36.7938ms)
+✔ scene retiming preserves coverage and rounded totals (0.8543ms)
+✔ a separate planner can supply storyboard layers without executing its output (9.0282ms)
+✔ reject extra properties, unsafe text, invalid ranges, durations and graph data (2.4624ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384.4414
+npm.cmd run test:2d-browser
+
+> veox-ai@0.2.0 test:2d-browser
+> node --test tests/film-browser.test.ts
+
+✔ 2D studio edits, reverse seeks, rejects invalid data and renders the edited film (17546.938ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18327.2956
+npm.cmd run test:studio-render
+
+> veox-ai@0.2.0 test:studio-render
+> node --test tests/studio-render.test.ts
+
+{
+  width: 1920,
+  height: 1080,
+  fps: 30,
+  decodedFrames: 300,
+  durationSeconds: 10,
+  codec: 'h264',
+  pixelFormat: 'yuv420p',
+  firstPts: 0,
+  lastPts: 9.966667,
+  bytes: 2797975
+} SHA-256 9f34fd78950ca8d21380ee528caebbec5c7ce616b04954ccbb43a163aa551ffa
+Matches tracked MP4 on this machine: true
+✔ Export renders the trusted study through Fastify, downloads it and plays the result (48250.1336ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48770.2622

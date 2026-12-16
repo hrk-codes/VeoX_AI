@@ -11,6 +11,8 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 05 · Creative intelligence | Implemented with development fixture | Review structured storyboards, transcripts, evaluations and usage |
 | 06 · Progressive visualization | Delivered for creative review | Review selective edits, preview generation, versioning and approvals |
 | 07 · Production orchestration | Delivered for review | Verify authorized workflows, checkpoints, retries and recovery |
+| 08 · Advanced 2D | Delivered for creative review | Play the three films, edit a layer, verify timing and export |
+| 09 · 3D production | Future | Review genuine geometry, lighting, cameras and hybrid rendering |
 
 ## Stage 01 · Review package
 
@@ -57,7 +59,11 @@ On 16 December 2026 the owner requested one next step after assessing Stages 04�
 
 ## Stage 07 · Autonomous production orchestration
 
-On 16 December 2026 the owner requested the next stage and continued the interrupted work. [Inspect the studio, real export and recovery tests](docs/STAGE_07.md). The local worker serves three execution modes and validates a silent MP4. The supplied sequence ends at Stage 07. Stop for review. The owner controls any further scope.
+On 16 December 2026 the owner requested the next stage and continued the interrupted work. [Inspect the studio, real export and recovery tests](docs/STAGE_07.md). The local worker serves three execution modes and validates a silent MP4.
+
+## Stage 08 · Advanced 2D production
+
+On 16 December 2026 the owner requested the next build. [Review the three films](docs/STAGE_08.md), inspect the prompt and layer data, edit in the studio and verify a new export. Stop for creative approval. The other supplied briefs remain future work.
 
 ## Standing teaching format
 

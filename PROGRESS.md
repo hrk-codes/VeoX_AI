@@ -1,8 +1,16 @@
 # Progress · 16 December 2026
 
-**Stage 07 delivered for review.**
+**Stage 08 delivered for creative review.**
+
+## Stage 08 · Advanced 2D production
+
+The [2D studio](docs/STAGE_08.md) uses one frame-based drawing implementation for browser previews and HyperFrames export. Each of three silent 1280 × 720 films passed FFmpeg decoding, timestamp checks and Chrome playback. Each contained 900 distinct frames over 30 seconds. The [files and measurements](docs/stage-08) include prompt data, source compositions, performance logs and decoded frames.
+
+The first ad proof placed fruit behind the lettering. Revised the fruit positions and final spacing before encoding. A browser test initially timed out looking for the Layer selector. The explicit accessible name and role-based check resolved this. Existing project and production tests still passed. The active studio was restarted after confirming zero running or queued productions. No migration or dependency change was needed.
 
 ## Stage 07 · Autonomous production orchestration
+
+**Windows startup verification, 16 December 2026.** The local checkout advanced from Stage 05 to `783dc74` and applied migrations 003 and 004. The build passed, but the first production test exhausted three render attempts. The clip script retained Windows line endings when its hash was computed. [privateDocument](rendering/template.ts) now normalizes line endings before hashing and embedding trusted scripts. All five [render checks](tests/rendering.test.ts) and the [production test](tests/production.test.ts) passed after restart. Cancelling at frame 75 preserved frames 1–60. The resumed 180-frame MP4 played to the end and matched the tracked demo's SHA-256.
 
 [Walkthrough](docs/STAGE_07.md) · [Live progress](docs/stage-07-live.png) · [Verified playback](docs/stage-07-playback.png) · [MP4](docs/stage-07-demo.mp4) · [Terminal evidence](docs/stage-07-terminal.txt)
 
@@ -87,4 +95,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stop for creative review. Stage 07 would connect approved assets, composition, jobs, recovery and video delivery after authorization.
+Stage 09 would add genuine 3D scenes. Await creative approval and separate authorization.

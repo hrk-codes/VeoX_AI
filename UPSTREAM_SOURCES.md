@@ -120,3 +120,9 @@ The [local picture generator](rendering/previews.ts) reuses Playwright Core 1.66
 ## Stage 07 · Production orchestration
 
 The OpenMontage investigation above informed the separation of durable approvals, reusable outputs and verification before release. VeoX implements those behaviors in its own [workflow controls](server/jobs/production.ts) and [worker](server/jobs/produce.ts). No upstream code or new dependencies were incorporated. The local path reuses HyperFrames Core 0.10.45, Playwright Core 1.66.0, Chrome, FFmpeg and ffprobe 9.1. The existing license findings and distribution limits still apply.
+
+## Stage 08 · Composition timing
+
+Rechecked the local pinned trees on 16 December 2026. In HyperFrames `3b13ee8c26e23c803dec9952694b0cca7886d187`, [seek dispatch](https://github.com/heygen-com/hyperframes/blob/3b13ee8c26e23c803dec9952694b0cca7886d187/packages/core/src/runtime/adapters/seek-dispatch.ts#L35-L66) passes time to a synchronous event and collects completion promises. VeoX paints synchronously and waits for the runtime completion barrier before reading pixels. In Remotion `6334849095ea853a2a3b1ef50c96ec52372b801c`, [useCurrentFrame](https://github.com/remotion-dev/remotion/blob/6334849095ea853a2a3b1ef50c96ec52372b801c/packages/core/src/use-current-frame.ts#L24-L44) accounts for sequence origins, and [interpolate](https://github.com/remotion-dev/remotion/blob/6334849095ea853a2a3b1ef50c96ec52372b801c/packages/core/src/interpolate.ts) separates ranges and easing. Our [painter](shared/paint.js) independently derives local time by subtracting completed shot lengths and interpolating numeric poses. No Remotion dependency or source was added.
+
+No package changes. The installed direct tools include HyperFrames Core 0.10.45, Playwright Core 1.66.0 and Ajv 8.20.0. The exported [metrics](docs/stage-08/moon-metrics.json) record Chrome 158.0.8127.109 and FFmpeg 9.1. The same local license and distribution boundaries apply.

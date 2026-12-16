@@ -4,10 +4,41 @@ import {join} from 'node:path';
 import type {FastifyInstance} from 'fastify';
 import {parseComposition} from '../../rendering/composition.ts';
 import {HyperFramesRenderer} from '../../rendering/hyperframes.ts';
+import {planFilm} from '../creative/film.ts';
+import {BriefError} from '../creative/fixture.ts';
+import {validateFilm} from '../../rendering/film.ts';
 
-// Only the shipped composition can run here. No uploaded code, paths or project inputs.
+// Keep standalone studies independent from project revisions and their approvals.
 export function registerStudy(app: FastifyInstance) {
   let running = false;
+  app.post<{Body:{prompt:string}}>('/api/films/plan',{schema:{body:{
+    type:'object',additionalProperties:false,required:['prompt'],properties:{prompt:{type:'string',minLength:1,maxLength:1600}},
+  }}},async(request,reply)=>{
+    try { return await planFilm(request.body.prompt); }
+    catch(error) { return reply.code(422).send({error:error instanceof BriefError?error.message:'Try a shorter direction with plain text.'}); }
+  });
+  app.post('/api/films/render',{bodyLimit:196608},async(request,reply)=>{
+    try { validateFilm(request.body); }
+    catch { return reply.code(422).send({error:'Check layer text, timing, colors and scene lengths.'}); }
+    if (running) return reply.code(409).send({error:'Another study is rendering. Try again shortly.'});
+    const controller = new AbortController();
+    const abort=()=>controller.abort();
+    reply.raw.once('close',abort);
+    running=true;
+    let directory:string|undefined;
+    try {
+      directory=await mkdtemp(join(tmpdir(),'veox-2d-'));
+      const result=await new HyperFramesRenderer().renderFilm(request.body,join(directory,'film.mp4'),controller.signal);
+      return reply.type('video/mp4').send(await readFile(result.output));
+    } catch {
+      return reply.code(500).send({error:'Could not render this composition. Check Chrome and FFmpeg.'});
+    } finally {
+      reply.raw.off('close',abort);
+      running=false;
+      if(directory)await rm(directory,{recursive:true,force:true,maxRetries:2});
+    }
+  });
+
   app.post('/api/study/render', async (request, reply) => {
     if (request.body !== undefined || Object.keys(request.query as object).length) {
       return reply.code(400).send({error: 'The motion study accepts no inputs.'});
