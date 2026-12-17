@@ -55,6 +55,7 @@ type SourceVideo={bytes:Buffer;lengths:number[];width:number;height:number;sourc
 type Job={
   source:Film|SourceVideo;track:Track;dir:string;cache:string;providers:Providers;ready:Availability;
   signal:AbortSignal;log?:(event:Record<string,unknown>)=>void;
+  reserve?:()=>Promise<void>;
 };
 
 export async function produceMedia(job:Job){
@@ -82,6 +83,7 @@ export async function produceMedia(job:Job){
     if(end&&(!opening||!await cached(cache,assetKey('image-edit',p.art.model,instruction,opening.info.sha256))))required++;
   }
   if(required>limit)throw new MediaError('Request limit exceeded. Reserve '+required+' requests or reduce the mix. Nothing sent.');
+  await job.reserve?.();
   let attempts=0;
   const convert=await converter(dir,signal);
   const video=motion(convert);

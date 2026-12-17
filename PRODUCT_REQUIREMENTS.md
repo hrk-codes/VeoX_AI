@@ -40,6 +40,10 @@ In an illustrative 10-second edit, scene A covers frames 0–89, B covers 90–2
 
 An edit must preserve locked artwork and unchanged decoded shot frames. Use only verified matching prior segments and keep the original review, cancellation, lease and release rules. A feedback-only revision can reuse every range. A mix can set a hard limit on hosted requests, including zero. Separate observed token usage, external cost estimates, unknown invoices and local work. Provide an offline benchmark, private workspace totals and human review with no automatic creative score. [Acceptance checks](EVALS.md) · [Cost scope](COST_MODEL.md)
 
+## Stage 12 · Local product acceptance
+
+Require sign-in for all private production and media operations. Confirm that another account and another workspace cannot access project data, previews or exports. Enforce persistent project and daily export limits under concurrent requests. Test subscription changes must be replay-safe and free of payment data. Preserve earlier assets and allow an explicit import. Verify backups before upgrades. [Manual journey](docs/STAGE_12.md) · [Release report](docs/RELEASE_12.md)
+
 ## Open product decisions
 
 Set target video lengths, output formats beyond the first proof, collaboration needs, retention and deletion policy, supported languages, voice permissions, visual references, accessibility needs and cost ceilings before the stages that depend on them. Fixture usage does not establish production costs, throughput, quality scores or service levels.

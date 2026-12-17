@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir,mkdtemp,rm,readFile} from 'node:fs/promises';
@@ -35,6 +36,7 @@ test('WebGL preview, reverse seeks, material edits, orbit, hybrid layers, MP4 pi
   }
   try{
     if(shots)await mkdir(shots,{recursive:true});
+    await signIn(page.request);
     await page.goto(origin);
     await button('3D studio').click();
     await page.getByText(/triangles/).waitFor();

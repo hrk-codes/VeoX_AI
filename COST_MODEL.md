@@ -1,4 +1,10 @@
-# Cost model · Stage 11
+# Cost model · Stage 12
+
+The built-in subscription simulator records replay-safe plan changes with **$0 charged**. It accepts no card or bank details. Free allows 20 active projects and 10 new export starts per UTC day. Studio allows 100 and 60. These are test limits per workspace with at most three workspaces per account. No price or production service level was set.
+
+Each accepted new storyboard production, standalone render, sample render or mix reserves one slot. Reusing an existing run or resuming after cancellation does not start another. A reserved slot stays used after failure. A plan change preserves counters and projects. The simulator never grants cloud access. A database transaction and workspace lock protect the last slot. The separate per-mix provider cap below still applies.
+
+## Stage 11 · Local performance baseline
 
 The local storyboard budget is **$0 in external charges**. A separate mix can use the existing free-plan routes with billing disabled and fresh confirmation. No paid route, new key, database migration or price sheet was introduced. An operator's free-plan declaration cannot verify the provider's billing settings.
 

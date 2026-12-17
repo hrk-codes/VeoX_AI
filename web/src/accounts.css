@@ -1,0 +1,57 @@
+.entry,.account-loading{min-height:100dvh;display:grid;align-items:stretch;background:#121317}
+.account-loading{place-items:center}
+.entry{grid-template-columns:55fr 45fr}
+.entry-visual{margin:18px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,72px);border-radius:18px;
+ background:linear-gradient(180deg,#1411248a,transparent 35%,transparent 59%,#120d19d9),url(/sun-gate.jpg) center/cover}
+.entry-label,.entry-caption span,.library-badge{color:var(--mint);font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.15em}
+.entry-caption h2{font-size:clamp(30px,4vw,64px);letter-spacing:-.06em;margin:6px 0}
+.entry-caption small,.entry-caption span{color:#f4dfcf}
+.entry-content{display:grid;align-items:center;justify-items:center;padding:30px}
+.account-form{width:min(380px,100%);display:grid}
+.account-form h1{font-size:34px;letter-spacing:-.05em;margin:12px 0 0}
+.account-form p{margin:5px 0 23px;font-size:14px}
+.account-form label{display:grid;gap:8px;margin:0 0 17px;font-size:13px}
+.account-form input,.account-panel input,.account-panel select{background:#191c21;border-radius:8px;border:1px solid #383d47;width:100%;min-width:0;font-size:14px;padding:11px 13px}
+.account-form .primary{height:44px;font-size:15px;margin:6px 0 14px}
+.account-form small{margin-top:12px}
+.account-link,.account-panel summary{color:var(--mint);cursor:pointer}
+.account-form [role=alert],.account-panel [role=alert]{color:#ffb19e}
+.account-avatar{color:var(--mint);border:1px solid #357566;background:#1a3533;font-weight:700;display:grid;place-items:center;border-radius:50%;width:32px;height:32px;flex:none}
+dialog:has(.account-panel){width:min(700px,95vw);max-height:94dvh}
+.account-panel fieldset{border:0;padding:0;margin:0;min-width:0}
+.account-summary,.workspace-switch,.account-tabs,.library-search,.account-settings form{display:flex;align-items:center;gap:12px}
+.account-summary>div:nth-child(2){flex:1;overflow-wrap:anywhere;min-width:0}
+.account-summary small,.account-panel strong{display:block}
+.account-tabs{margin:18px 0;gap:18px;border-bottom:1px solid #373a42}
+.account-tabs button{font-size:13px;padding:0 0 10px;border-radius:0;border-bottom:2px solid transparent;color:#b7bcc8}
+.account-tabs button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.workspace-switch{justify-content:space-between;margin-bottom:16px}
+.workspace-switch select{max-width:320px}
+.workspace-switch span{color:var(--mint);white-space:nowrap;font-size:12px}
+.account-library,.quota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.account-library button,.quota-grid>div,.plan-test,.old-projects{background:#202329;border:1px solid #32363e;border-radius:10px;padding:17px;text-align:left}
+.account-library button{align-items:start;flex-direction:column;overflow-wrap:anywhere;white-space:normal}
+.account-library button strong{font-size:17px;letter-spacing:-.025em;max-width:100%}
+.library-badge{font-size:10px}
+.quota-grid strong{font-size:26px;margin-top:4px}
+.quota-grid progress{width:100%;accent-color:var(--mint);height:9px}
+.plan-test,.old-projects{margin:12px 0 16px}
+.account-settings form{align-items:end;margin:14px 0}
+.account-settings form label{margin:0;flex:1;min-width:0}
+.account-settings details{margin-top:20px}
+.account-settings details form{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){
+ .entry{grid-template-columns:1fr;grid-template-rows:25vh auto}
+ .entry-visual{margin:10px 10px 0;border-radius:12px;padding:16px}
+ .entry-caption,.tools .account-avatar{display:none}
+ .entry-content{align-items:start;padding:26px}
+}
+@media(max-width:520px){
+ .account-library{grid-template-columns:1fr}
+ .account-tabs{gap:12px}
+ .account-summary,.library-search,.account-settings form{gap:6px}
+ .account-settings form{flex-direction:column;align-items:stretch}
+ .account-panel .button{font-size:12px;padding:0 8px;white-space:normal}
+ .account-panel .quota-grid>div{padding:9px}
+ .account-panel input{padding:8px}
+}

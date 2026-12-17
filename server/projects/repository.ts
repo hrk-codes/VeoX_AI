@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {capacity} from './limits.ts';
 import type {Pool, PoolClient} from 'pg';
 import type {Project, ProjectInput} from '../../shared/projects.ts';
 import type {Instruction, Specification} from '../../shared/creative.ts';
@@ -80,6 +81,7 @@ export async function createStoryboard(db:Pool, ownerId:string, instruction:Inst
 async function insertProject(client:PoolClient, ownerId:string, name:string, creative:Specification|null,
   scenes:{name:string; startFrame:number; frameCount:number}[], requestId?:string) {
   const projectId = randomUUID();
+  await capacity(client,ownerId,'projects');
   await client.query('INSERT INTO projects(id, owner_id) VALUES ($1, $2)', [projectId, ownerId]);
   await client.query(`
     INSERT INTO project_revisions(project_id, revision, name, fps_num, fps_den, width, height, creative_spec)

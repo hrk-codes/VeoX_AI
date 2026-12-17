@@ -1,5 +1,11 @@
 # VeoX AI · Studio design
 
+**Stage 12 · 17 December 2026** · [Registration](docs/stage-12/register.png) · [Library](docs/stage-12/library.png) · [Usage](docs/stage-12/usage.png)
+
+The sign-in artwork is a frame from The Sun Gate. The initial in the toolbar opens the workspace panel and Settings provides the same path on small screens. Library searches saved project names. Usage & plan keeps simulated charges separate from production costs. Account controls profile, password, workspace creation and renaming. Workspace changes reset the editor. Keep a copy of any standalone film before switching.
+
+**Stage 11** · [Costs and performance](docs/stage-11/dashboard.png) separates fixed benchmark evidence, workspace metrics and subjective review.
+
 **Stage 10 · 16 December 2026** · [Soundtrack panel](docs/stage-10/studio.png)
 
 Expand Soundtrack & AI visuals below the scene strip or a completed storyboard. Scene numbers and durations connect the narration fields to the playhead. Optional image directions show the time added. Review the cloud disclosure before rendering. The separate playback area keeps the original export accessible.

@@ -7,6 +7,8 @@ import {Icon} from './Icon.tsx';
 import {Studio} from './Studio.tsx';
 import {FilmEditor} from './FilmEditor.tsx';
 import {Evaluations} from './Evaluations.tsx';
+import type {Account} from '../../shared/accounts.ts';
+import {WorkspacePanel} from './Accounts.tsx';
 import {Voice} from './Assistant.tsx';
 import {ProductionPanel} from './Production.tsx';
 import {Brief, PromptForm, UsageLine} from './Creative.tsx';
@@ -15,7 +17,7 @@ import type {Draft} from './Assistant.tsx';
 import {original, statusLabel} from './studio.ts';
 import mark from './mark.svg';
 
-type Dialog = 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost' | 'plan' | 'brief' | 'film' | 'world';
+type Dialog = 'account' | 'projects' | 'create' | 'delete' | 'activity' | 'settings' | 'export' | 'voice' | 'cost' | 'plan' | 'brief' | 'film' | 'world';
 const formatDate = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
 
 function Modal({heading, children, onClose, busy}: {
@@ -39,9 +41,10 @@ function Modal({heading, children, onClose, busy}: {
   </dialog>;
 }
 
-export function App() {
+export function App({account,onAccount}:{account:Account;onAccount:(a:Account|null)=>void}) {
+  const activeKey='activeProject.'+account.active;
   const [projects, setProjects] = useState<Project[]>([]);
-  const [selection, setSelection] = useState<string>(() => sessionStorage.getItem('activeProject') ?? 'study');
+  const [selection, setSelection] = useState<string>(() => sessionStorage.getItem(activeKey) ?? 'study');
   const [health, setHealth] = useState<Health>();
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -129,7 +132,7 @@ export function App() {
   }
 
   function select(id = 'study') {
-    sessionStorage.setItem('activeProject', id);
+    sessionStorage.setItem(activeKey, id);
     setSelection(id);
     setModal(undefined);
   }
@@ -210,6 +213,7 @@ export function App() {
           <Icon name="activity"/><i className={rendering ? 'pulse' : online && !loadError && !renderError ? 'online' : ''}/>
         </button>
         <button title="Settings" aria-label="Settings" onClick={() => openModal('settings')}><Icon name="gear"/></button>
+        <button className="account-avatar" title="Workspace and account" aria-label="Workspace and account" onClick={()=>openModal('account')}>{account.name[0].toUpperCase()}</button>
         <button className="button primary" onClick={() => openModal('export')}><Icon name="export" size={16}/>Export</button>
       </div>
     </header>
@@ -223,6 +227,10 @@ export function App() {
       speed={speed} changeSpeed={setSpeed}/>
     {(modal === 'film'||modal==='world') && <Modal heading={modal==='film'?'2D studio':'3D studio'} busy={busy} onClose={close}>
       <FilmEditor busy={busy} lock={setBusy} three={modal==='world'}/>
+    </Modal>}
+    {modal === 'account' && <Modal heading="Your workspace" busy={false} onClose={close}>
+      <WorkspacePanel account={account} projects={projects} onAccount={onAccount} open={select}
+        create={()=>review({prompt:'',source:'text'})} metrics={()=>openModal('cost')}/>
     </Modal>}
     {modal === 'projects' && <Modal heading="Projects" busy={false} onClose={close}>
       <button className="choice" onClick={()=>openModal('film')}><Icon name="motion"/>Open 2D studio</button>
@@ -248,7 +256,7 @@ export function App() {
       <Brief spec={selected.creative}/>
     </Modal>}
     {modal === 'cost' && <Modal heading="Costs & performance" busy={false} onClose={close}>
-      <Evaluations plans={plans}/>
+      <Evaluations plans={plans} workspace={account.active}/>
     </Modal>}
     {modal === 'activity' && <Modal heading="Production activity" busy={false} onClose={close}>
       <p>Database {health?.database ?? 'checking'}</p><p>Worker {health?.worker ?? 'checking'}</p>
@@ -260,6 +268,7 @@ export function App() {
         <strong>{p.name}</strong><small>{statusLabel[p.manifest.status]}</small></button>)}
     </Modal>}
     {modal === 'settings' && <Modal heading="Studio settings" busy={false} onClose={close}>
+      <button className="choice" onClick={()=>openModal('account')}><Icon name="folder"/>Workspace and account</button>
       <label className="choice">Loop playback<input type="checkbox" checked={loop} onChange={() => setLoop(!loop)}/></label>
       <label className="choice">Playback speed<select value={speed} onChange={e => setSpeed(+e.target.value)}>
         {[.5, 1, 1.5, 2].map(n => <option key={n} value={n}>{n}×</option>)}

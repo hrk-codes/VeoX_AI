@@ -1,0 +1,10 @@
+# Template only. Do not start without deployment authorization.
+{$VEOX_DOMAIN} {
+  header Strict-Transport-Security "max-age=31536000"
+  request_body {
+    max_size 3MB
+  }
+  reverse_proxy 127.0.0.1:3000 {
+    flush_interval -1
+  }
+}

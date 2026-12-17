@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {mkdtemp, rm, writeFile} from 'node:fs/promises';
@@ -31,6 +32,7 @@ $s.Dispose()`],{windowsHide:true,maxBuffer:2000000});
         const page = await browser.newPage({viewport:{width:1150,height:760}});
         const origin = readConfig().origin;
         const button = (name: string) => page.getByRole('button',{name,exact:true});
+        await signIn(page.request);
         await page.goto(origin);
         await button('Record a voice prompt').click();
         await button('Start recording').click();

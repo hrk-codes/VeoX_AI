@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {chromium} from 'playwright-core';
@@ -11,6 +12,7 @@ test('recorded comparison, isolated workspace and private review on desktop and 
   page.on('pageerror',error=>errors.push(error.message));
   const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
   try{
+    await signIn(page.request);
     await page.goto(readConfig().origin);
     await click('Provider costs');
     await page.getByText('66.7%',{exact:true}).waitFor();

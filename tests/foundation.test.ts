@@ -37,17 +37,21 @@ const input = {name: 'Atlas Intro', sceneName: 'Opening shot', frames: 90};
 const mutation = {'x-veox-request': '1'};
 const health = async () => (await app.inject('/api/health')).json();
 
+async function register(){
+  const response=await app.inject({method:'POST',url:'/api/register',headers:mutation,
+    payload:{email:randomUUID()+'@example.test',name:'Tester',password:randomUUID()}});
+  assert.equal(response.statusCode,201,response.body);
+  const header=String(response.headers['set-cookie']);
+  assert.match(header,/HttpOnly; SameSite=Strict/);
+  return header.split(';')[0];
+}
 async function create(cookie?: string) {
+  cookie??=await register();
   const response = await app.inject({
     method: 'POST', url: '/api/projects', headers: {...mutation, ...(cookie ? {cookie} : {})}, payload: input,
   });
   assert.equal(response.statusCode, 201, response.body);
-  const header = response.headers['set-cookie'];
-  if (!cookie) {
-    assert.equal(typeof header, 'string');
-    assert.match(String(header), /HttpOnly; SameSite=Strict/);
-  }
-  return {project: response.json<Project>(), cookie: cookie ?? String(header).split(';')[0]};
+  return {project: response.json<Project>(),cookie};
 }
 
 async function count(table: 'projects' | 'jobs' | 'assets' | 'scene_revisions', projectId?: string) {
@@ -62,7 +66,7 @@ before(async () => {
   assert.match(name.rows[0].name, /_test$/);
   await admin.query('CREATE SCHEMA ' + schema);
   schemaCreated = true;
-  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql', '004_production.sql']);
+  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql', '004_production.sql','005_accounts.sql']);
   directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
   storage = new LocalStorage(join(directory, 'assets'));
   app = buildApp(config, db, storage);
@@ -89,8 +93,8 @@ test('study renderer rejects missing headers, other origins and custom inputs be
   const url = '/api/study/render';
   assert.equal((await app.inject({method: 'POST', url})).statusCode, 403);
   assert.equal((await app.inject({method: 'POST', url, headers: {...mutation, origin: 'https://example.com'}})).statusCode, 403);
-  assert.equal((await app.inject({method: 'POST', url, headers: mutation, payload: {title: 'override'}})).statusCode, 400);
-  assert.equal((await app.inject({method: 'POST', url: url + '?file=test', headers: mutation})).statusCode, 400);
+  assert.equal((await app.inject({method: 'POST', url, headers: {...mutation,cookie:await register()}, payload: {title: 'override'}})).statusCode, 400);
+  assert.equal((await app.inject({method: 'POST', url: url + '?file=test', headers: {...mutation,cookie:await register()}})).statusCode, 400);
 });
 
 test('migrations are repeatable and health detects a fresh or stale worker', async () => {
@@ -182,11 +186,11 @@ test('a new API process retrieves the project written before restart', {timeout:
   const first = await runServer();
   const saved = await (async () => {
     try {
+      const cookie=await register();
       const response = await fetch(origin + '/api/projects', {
-        method: 'POST', headers: {...mutation, 'content-type': 'application/json'}, body: JSON.stringify(input),
+        method: 'POST', headers: {...mutation,cookie, 'content-type': 'application/json'}, body: JSON.stringify(input),
       });
       assert.equal(response.status, 201);
-      const cookie = response.headers.get('set-cookie')!.split(';')[0];
       return {cookie, project: await response.json() as Project};
     } finally {
       await first.stop();
@@ -209,11 +213,12 @@ test('a new API process retrieves the project written before restart', {timeout:
 });
 
 test('invalid project data and cross-origin mutations are blocked before writes', async () => {
+  const cookie=await register();
   for (const invalid of [
     {...input, name: '  '}, {...input, frames: 0}, {...input, frames: '90'},
     {...input, frames: 2.5}, {...input, ownerId: randomUUID()},
   ]) {
-    const result = await app.inject({method: 'POST', url: '/api/projects', headers: mutation, payload: invalid});
+    const result = await app.inject({method: 'POST', url: '/api/projects', headers: {...mutation,cookie}, payload: invalid});
     assert.equal(result.statusCode, 400, result.body);
   }
   for (const headers of [{}, {...mutation, origin: 'http://127.0.0.1:5174'}]) {
@@ -230,7 +235,8 @@ test('separate browser identities cannot read, list, download or delete another 
   await runNextJob(db, storage);
   const path = '/api/projects/' + first.project.id;
   const tampered = first.cookie.slice(0, -1) + (first.cookie.endsWith('a') ? 'b' : 'a');
-  for (const cookie of [second.cookie, tampered]) {
+  assert.equal((await app.inject({url:path,headers:{cookie:tampered}})).statusCode,401);
+  for (const cookie of [second.cookie]) {
     const output = await app.inject({url: path, headers: {cookie}});
     assert.equal(output.statusCode, 404);
     const listing = await app.inject({url: '/api/projects', headers: {cookie}});
@@ -332,8 +338,8 @@ test('creative request persists a new owned plan and verified manifest, then del
     assert.deepEqual(read.creative,project.creative);
     const manifest = (await reopened.inject({url:path+'/manifest',headers})).json();
     assert.deepEqual(manifest.creative,project.creative);
-    assert.equal((await reopened.inject({url:path})).statusCode,404);
-    assert.equal((await reopened.inject({url:path+'/manifest'})).statusCode,404);
+    assert.equal((await reopened.inject({url:path})).statusCode,401);
+    assert.equal((await reopened.inject({url:path+'/manifest'})).statusCode,401);
     assert.equal((await reopened.inject({method:'DELETE',url:path,headers:{...headers,...mutation}})).statusCode,204);
     await runNextJob(db,storage);
     assert.equal(await count('scene_revisions',project.id),0);
@@ -351,9 +357,10 @@ test('review preserves scene identities, checks ownership and rejects stale, inv
   const scene = {...board.creative!.storyboard.scenes[1], durationFrames:180};
   const edit = {action:'edit',scene,revision:1};
   const send = (payload:object) => app.inject({method:'POST',url,headers,payload});
-  assert.equal((await app.inject({method:'POST',url,headers:mutation,payload:edit})).statusCode,404);
-  assert.equal((await app.inject({url:url+'/history'})).statusCode,404);
-  assert.equal((await app.inject({method:'POST',url:path+'/previews',headers:mutation,payload:{revision:1}})).statusCode,404);
+  const other={...mutation,cookie:await register()};
+  assert.equal((await app.inject({method:'POST',url,headers:other,payload:edit})).statusCode,404);
+  assert.equal((await app.inject({url:url+'/history',headers:other})).statusCode,404);
+  assert.equal((await app.inject({method:'POST',url:path+'/previews',headers:other,payload:{revision:1}})).statusCode,404);
   assert.equal((await send({...edit,approval:true})).statusCode,400);
   assert.equal((await send({...edit,scene:{...scene,durationFrames:18000}})).statusCode,422);
   assert.equal((await send({revision:1,action:'approve',digest:'f'.repeat(64)})).statusCode,409);
@@ -382,6 +389,7 @@ test('review preserves scene identities, checks ownership and rejects stale, inv
 });
 
 test('bad prompts, oversize audio and invalid PCM cause no project writes', async () => {
+  const mutation={'x-veox-request':'1',cookie:await register()};
   for (const [prompt, status] of [['  ',400], ['A movie in 901 seconds',422], ['x'.repeat(1601),400]] as const) {
     const res = await app.inject({method:'POST',url:'/api/storyboards',headers:mutation,payload:{prompt,source:'text'}});
     assert.equal(res.statusCode,status);
@@ -440,8 +448,9 @@ test('production rejects excess spending, unapproved or rejected scenes, stale r
   const run = runs[0].json<Production>();
   assert.ok(run.id);
   assert.equal(run.id,runs[1].json().id);
-  assert.equal((await app.inject({url:route})).statusCode,404);
-  assert.equal((await app.inject({method:'POST',headers:mutation,url:route+'/control',
+  const other={...mutation,cookie:await register()};
+  assert.equal((await app.inject({url:route,headers:other})).statusCode,404);
+  assert.equal((await app.inject({method:'POST',headers:other,url:route+'/control',
     payload:{action:'cancel',runId:run.id,revision:1,sequence:run.sequence}})).statusCode,404);
   assert.equal((await control(run,'release')).statusCode,409);
   assert.equal((await post(scene,{action:'reject',revision:1})).statusCode,200);
@@ -493,7 +502,7 @@ for (const mode of ['manual','assisted']) {
     assert.deepEqual((await view()).previous,[{id:finished.id,revision:2}]);
     const stats=async()=> (await app.inject({url:'/api/evaluations',headers})).json();
     assert.equal((await stats()).completed,1);
-    assert.equal((await app.inject('/api/evaluations')).json().runs,0);
+    assert.equal((await app.inject({url:'/api/evaluations',headers:{cookie:await register()}})).json().runs,0);
     if(mode==='assisted'){
       await writeFile(join(directory,'assets',finished.projectId,finished.segments[0].file.id+'.mp4'),'damaged');
       assert.equal((await start('autonomous',3)).statusCode,200);

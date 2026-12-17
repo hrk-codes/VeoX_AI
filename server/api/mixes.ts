@@ -12,12 +12,17 @@ import type {LocalStorage} from '../storage/local.ts';
 import {productionView,ProductionError} from '../jobs/production.ts';
 import {availability,MediaError,providers} from '../media/providers.ts';
 import {produceMedia} from '../media/produce.ts';
-import {browserOwner} from './session.ts';
+import {browserOwner,identity} from './session.ts';
+import {transaction} from '../db/pool.ts';
+import {capacity} from '../projects/limits.ts';
 import {registerEvaluations} from './evaluations.ts';
 
 export function registerMixes(app:FastifyInstance,config:Config,pool:Pool,storage:LocalStorage,lock:{running:boolean}){
   const trackMix=registerEvaluations(app,pool,config.sessionSecret);
-  app.get('/api/media/providers',async()=>availability());
+  function available(cloud:boolean){
+    return availability(cloud?process.env:{});
+  }
+  app.get('/api/media/providers',async req=>available(identity(req).cloud));
   app.post<{Body:{source:Source;track:Track}}>('/api/media/mix',{bodyLimit:212992,schema:{body:{
     type:'object',required:['source','track'],additionalProperties:false,properties:{
       source:{oneOf:[
@@ -55,7 +60,9 @@ export function registerMixes(app:FastifyInstance,config:Config,pool:Pool,storag
       }
       dir=await mkdtemp(join(tmpdir(),'veox-mix-'));
       const cache='film' in source?join(config.assetRoot,'mixes',owner):join(config.assetRoot,source.projectId,'mixes');
-      const result=await produceMedia({source:input,track,dir,cache,ready:availability(),providers:providers(),
+      const cloud=identity(req).cloud;
+      const result=await produceMedia({source:input,track,dir,cache,ready:available(cloud),providers:providers(cloud?process.env:{}),
+        reserve:()=>transaction(pool,c=>capacity(c,owner,'exports')),
         signal:controller.signal,log:event=>{meter.asset(event);req.log.info(event,'media');}});
       baseHit=result.report.baseReused;
       if('projectId' in source)await current(source.projectId,source.runId);

@@ -78,7 +78,7 @@ export function Soundtrack({source,lines,frames,disabled,lock}:Props){
             <label>Closing edit of the opening image (+3 s)
               <input value={track.edit} placeholder="Optional change to the same subject" maxLength={500}
                 onChange={e=>change({edit:e.target.value})}/></label>
-            <small>FLUX.2 Klein · {ready?.cloudflare?'credentials present':'needs account ID and token'}. Leave both blank to keep the original visuals.</small>
+            <small>FLUX.2 Klein · {ready?.cloudflare?'credentials present':'requires operator access and credentials'}. Leave both blank to keep the original visuals.</small>
             {(['music','effects','captions'] as const).map(k=><label className="mix-check" key={k}>
               <input type="checkbox" checked={track[k]} disabled={k==='captions'&&track.voice==='none'} onChange={e=>change({[k]:e.target.checked})}/>
               {{music:'Music · evening bells',effects:'Scene chimes',captions:'Subtitles with narration'}[k]}

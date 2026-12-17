@@ -54,8 +54,8 @@ function Sample({before,after,review}:{before:Benchmark;after:Benchmark;review:(
   </>;
 }
 
-function Review({sample}:{sample:Benchmark}){
-  const key='veox.review.'+sample.rounds[1].sha256;
+function Review({sample,workspace}:{sample:Benchmark;workspace:string}){
+  const key='veox.review.'+workspace+'.'+sample.rounds[1].sha256;
   const [original,compare]=useState(false);
   const [saved,status]=useState('');
   const [marks,set]=useState<Record<string,string>>(()=>{
@@ -124,7 +124,7 @@ function Workspace({plans}:{plans:Specification[]}){
   </>;
 }
 
-export function Evaluations({plans}:{plans:Specification[]}){
+export function Evaluations({plans,workspace}:{plans:Specification[];workspace:string}){
   const [tab,open]=useState(0);
   const [runs,load]=useState<Benchmark[]>();
   useEffect(()=>{
@@ -137,6 +137,6 @@ export function Evaluations({plans}:{plans:Specification[]}){
   return <section className="evaluations">
     <nav aria-label="Evaluation views">{tabs.map((label,i)=><button key={label} aria-pressed={tab===i} onClick={()=>open(i)}>{label}</button>)}</nav>
     {tab===1?<Workspace plans={plans}/>:!runs?.length?<p>{runs?'Benchmark unavailable.':'Loading benchmark…'}</p>:
-      tab===0?<Sample before={runs[0]} after={runs[1]} review={()=>open(2)}/>:<Review sample={runs[1]}/>}
+      tab===0?<Sample before={runs[0]} after={runs[1]} review={()=>open(2)}/>:<Review sample={runs[1]} workspace={workspace}/>}
   </section>;
 }

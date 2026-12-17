@@ -1,6 +1,10 @@
 # VeoX AI
 
-**Stage 11 ready for review** · [Walkthrough and flowchart](docs/STAGE_11.md) · [Dashboard](docs/stage-11/dashboard.png) · [Costs](COST_MODEL.md) · [Evaluations](EVALS.md)
+**Stage 12 ready for local review** · [Sign in, verify and follow the flowchart](docs/STAGE_12.md) · [Release report](docs/RELEASE_12.md) · [Deployment and recovery](deploy/README.md)
+
+New accounts use private workspaces. Click the initial in the header or open **Settings → Workspace and account**. Billing is simulated. No new credentials are required for local work. On a Stage 11 upgrade, stop the API and worker, back up local data and run `npm.cmd run db:migrate` before starting. Migration 005 was applied to this development installation.
+
+**Stage 11** · [Walkthrough and flowchart](docs/STAGE_11.md) · [Dashboard](docs/stage-11/dashboard.png) · [Costs](COST_MODEL.md) · [Evaluations](EVALS.md)
 
 Open **Settings → Costs & performance** for the measured example, your workspace counters and creative review. Run `npm.cmd run eval:production` offline to verify the evidence or `npm.cmd run bench:production` with PostgreSQL running to repeat the experiment. No new environment settings or dependencies since Stage 10.
 
@@ -65,7 +69,7 @@ If PowerShell reports that script execution is disabled, run `Set-ExecutionPolic
 
 Stages 01–09 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](SECURITY.md#creative-inputs).
 
-On this workspace the database and environment are already initialized. Use the same browser profile and URL to retrieve its projects. A different browser profile starts a separate workspace.
+On this machine the database and environment are initialized. Sign in from any browser to access your account. For earlier cookie-owned projects use the original browser and URL, open Library and explicitly import into the chosen workspace.
 
 ### Stop or restart
 
@@ -99,6 +103,9 @@ The optional [Compose configuration](compose.yaml) starts PostgreSQL on the same
 
 ```powershell
 npm.cmd run build
+npm.cmd run check:release
+npm.cmd run test:accounts
+npm.cmd run test:studio
 npm.cmd run test:dev
 npm.cmd run eval:creative
 npm.cmd run test:creative
@@ -111,7 +118,7 @@ npm.cmd run test:render
 npm.cmd run test:studio-render
 ```
 
-The build type-checks and packages the web interface. The integration suite uses a disposable schema in the test database. Browser checks use fresh Chrome contexts and the running app. The last command runs a full sample render through Export and requires Chrome, FFmpeg and ffprobe. Allow a minute or more. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome or Edge is installed elsewhere.
+The build type-checks and packages the web interface. The integration suite uses a disposable schema in the test database. Browser checks start an isolated built app and worker. The full `test:studio` command includes the individual browser commands listed for targeted reruns. Keep PostgreSQL online and allow several minutes with Chrome, FFmpeg and ffprobe installed. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome or Edge is installed elsewhere.
 
 The Python virtual environment under `.research` is for Stage 01 only. Stage 02 runs on Node.js. See [SECURITY.md](SECURITY.md) for local browser identity and storage behavior and [PLAN.md](PLAN.md) for the staged scope.
 

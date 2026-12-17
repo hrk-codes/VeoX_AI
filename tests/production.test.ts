@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, mkdtemp, readFile, rm} from 'node:fs/promises';
@@ -20,6 +21,7 @@ test('Chrome interrupts a live render, reloads, resumes and plays the verified e
   const browser = await chromium.launch({executablePath:browserPath(),chromiumSandbox:true});
   const page = await browser.newPage({viewport:{width:1440,height:960}});
   const other = await browser.newContext();
+  await signIn(other.request);
   const errors:string[] = [];
   page.on('pageerror',e=>errors.push(e.message));
   const button = (name:string)=>page.getByRole('button',{name,exact:true});
@@ -35,6 +37,7 @@ test('Chrome interrupts a live render, reloads, resumes and plays the verified e
   };
   try {
     if (shots) await mkdir(folder,{recursive:true});
+    await signIn(page.request);
     await page.goto(origin);
     await button('New storyboard').click();
     await page.getByLabel('Video direction').fill('Explain the water cycle to children in 6 seconds. Blue and gold paper cutouts. No narration.');

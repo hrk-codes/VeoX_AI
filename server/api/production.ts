@@ -9,6 +9,7 @@ import {findProject} from '../projects/repository.ts';
 import {uuidPattern} from '../storage/local.ts';
 import type {LocalStorage} from '../storage/local.ts';
 import {browserOwner} from './session.ts';
+import {sessionLive} from './accounts.ts';
 
 const uuid = {type:'string',pattern:uuidPattern};
 const positive = {type:'integer',minimum:1};
@@ -52,7 +53,7 @@ export function registerProduction(app:FastifyInstance,pool:Pool,storage:LocalSt
         last=next;
         await sleep(500);
         if (closing || reply.raw.destroyed) break;
-        try { data=await view(); } catch { break; }
+        try { if(!await sessionLive(pool,req))break;data=await view(); } catch { break; }
       }
     }
     return reply.type('text/event-stream').header('X-Accel-Buffering','no').send(Readable.from(stream()));

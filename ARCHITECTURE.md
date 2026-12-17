@@ -1,6 +1,14 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 11 adds local incremental rendering, request budgeting and evaluations.**
+**Status · Stage 12 local account build, pending final review.**
+
+## Account boundary
+
+[Flowchart](docs/STAGE_12.md) · [Migration 005](server/db/migrations/005_accounts.sql) · [Authentication](server/api/accounts.ts)
+
+React checks `/api/account` before opening the editor. A Fastify hook authenticates private routes against an HMAC-indexed, expiring database session. A composite foreign key binds the active workspace to its account. Existing project owner filters receive this workspace UUID. A legacy cookie has no direct access. The import transaction requires both identities, locks the source projects and moves them only once.
+
+Project writes and new storyboard productions enforce limits inside their database transactions. Standalone render and mix routes reserve a UTC-day slot before starting work. The test subscription endpoint locks the workspace and records a unique request ID. The simulator never accepts a card. Usage and settings reload on workspace changes. The worker, API and trusted offline render templates retain their existing boundaries. Release mode serves compiled assets from a fixed inventory alongside the API. [Process and role definitions](deploy/README.md)
 
 ## Revision reuse and measurement
 
@@ -92,7 +100,7 @@ The proof consumes bounded composition JSON. HyperFrames Core supplies timeline 
 
 ![Stage 02 flow through the project interface, API, PostgreSQL, worker and private storage](docs/stage-02-flow.png)
 
-The browser sends a project name, an opening scene and its duration. The API validates the data and records the project, revision, scene and job in one transaction. The worker leases the job, writes a private JSON manifest and records its checksum. Deletion removes access and queues file cleanup. The browser receives an opaque, signed local owner ID. The worker uses a fixed 30-second lease for its bounded metadata and local file operation. Lease renewal remains part of the proposal for longer media jobs. [Stage 02 verification and source walkthrough](docs/STAGE_02.md)
+The browser sends a project name, an opening scene and its duration. The API validates the data and records the project, revision, scene and job in one transaction. The worker leases the job, writes a private JSON manifest and records its checksum. Deletion removes access and queues file cleanup. Stage 12 supplies the workspace from the authenticated session. The worker uses a fixed 30-second lease for metadata and renewable leases for longer production jobs. [Stage 02 verification and source walkthrough](docs/STAGE_02.md)
 
 ## System architecture
 

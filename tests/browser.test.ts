@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {browserPath} from '../rendering/tools.ts';
 import {mkdir, readFile} from 'node:fs/promises';
@@ -18,6 +19,7 @@ test('Chrome creates, reopens, downloads and deletes a project through the local
   const name = 'Atlas title sequence';
   let projectId: string | undefined;
   try {
+    await signIn(page.request);
     await page.goto(origin, {waitUntil: 'networkidle'});
     const projects = page.getByRole('button', {name: 'Projects', exact: true});
     await page.getByRole('button', {name: 'Production activity'}).click();
@@ -115,6 +117,7 @@ test('studio plays the shipped MP4 and synchronizes scene selection, seeking, dr
       await page.screenshot({path: path + '/stage-04-' + name + '.png', fullPage: true});
     };
     const slider = page.getByLabel('Seek frame');
+    await signIn(page.request);
     await page.goto(readConfig().origin);
     await page.locator('.card img').nth(2).waitFor();
     await settled();
@@ -208,6 +211,7 @@ test('voice prompt records synthetic audio, plays locally and discards it', {tim
     page.setDefaultTimeout(8000);
     const mutations: string[] = [];
     page.on('request', request => { if (request.method() === 'POST') mutations.push(request.url()); });
+    await signIn(page.request);
     await page.goto(readConfig().origin);
     await page.getByLabel('Record a voice prompt').click();
     await page.getByText('Start recording').click();
@@ -229,6 +233,7 @@ test('sample stays usable on API failure and retries can restore project access'
     const page = await browser.newPage();
     page.setDefaultTimeout(8000);
     await page.route('**/api/projects', route => route.abort());
+    await signIn(page.request);
     await page.goto(readConfig().origin);
     await page.getByRole('alert').waitFor();
     await page.getByRole('button', {name: 'Play', exact: true}).click();
@@ -276,6 +281,7 @@ test('storyboards open as saved projects, follow the timeline, export and preser
       return project;
     }
     try {
+      await signIn(page.request);
       await page.goto(origin);
       for (const [category, frames] of [['Educational',450],['Emotional',720],['Commercial',360],['Technical',540]] as const) {
         await button('New storyboard').click();

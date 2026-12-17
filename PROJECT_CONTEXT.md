@@ -1,12 +1,14 @@
 # VeoX AI · Start here
 
-**Stages 01–11 delivered for review · 16 December 2026**
+**Stages 01–12 delivered for local review · 17 December 2026**
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
 ## What is here today
 
-Stage 11 reuses verified MP4 segments on new storyboard revisions, keeps the latest silent standalone master for soundtrack changes, and limits new hosted requests per mix. **Settings → Costs & performance** separates a fixed local example from private workspace counters and manual ratings. [Run the experiment](docs/STAGE_11.md) · [Read the cost model](COST_MODEL.md) · [Check the evidence](EVALS.md). The owner has yet to review Stage 11. No deployment or new spending is authorized.
+[Stage 12](docs/STAGE_12.md) uses local password accounts and server-side sessions. Projects, usage, plan and private media belong to the active workspace. A signed older browser cookie can be used for explicit one-time import. The built-in subscription simulator charges nothing. Operator permission and per-mix confirmation are required for hosted generation. [Release limitations](docs/RELEASE_12.md) · [Operations](deploy/README.md). Public deployment, real billing and final approval remain pending.
+
+Stage 11 reuses verified MP4 segments on new storyboard revisions, keeps the latest silent standalone master for soundtrack changes, and limits new hosted requests per mix. **Settings → Costs & performance** separates a fixed local example from private workspace counters and manual ratings. [Run the experiment](docs/STAGE_11.md) · [Read the cost model](COST_MODEL.md) · [Check the evidence](EVALS.md).
 
 The local studio turns submitted text or corrected English voice transcripts into new storyboard projects. Planning uses a labeled development fixture. Transcription runs locally on Windows by explicit request. The creative specification, timing and usage persist in PostgreSQL and the worker’s private JSON manifest. Motion Study remains available as a separate rendering sample. The studio now generates 960 × 540 illustrated PNGs in offline Chrome. Scene edits, feedback, versions and approvals persist by scene ID. Opening an existing storyboard generates missing previews. Export now runs silent 960 × 540 storyboard production with explicit manual, assisted or autonomous permissions. The worker tracks checkpoints, bounded retries, cancellation and recovery by revision. The production panel shows live updates and verified playback.
 

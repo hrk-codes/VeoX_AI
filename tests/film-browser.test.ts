@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,mkdir} from 'node:fs/promises';
@@ -19,6 +20,7 @@ test('2D studio edits, reverse seeks, rejects invalid data and renders the edite
   const button=(name:string)=>page.getByRole('button',{name,exact:true});
   try{
     if(shots)await mkdir(shots,{recursive:true});
+    await signIn(page.request);
     await page.goto(origin);
     await button('2D studio').click();
     const canvas=page.locator('.film canvas');

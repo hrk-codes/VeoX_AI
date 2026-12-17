@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir, writeFile} from 'node:fs/promises';
@@ -32,6 +33,7 @@ test('Chrome edits only the middle preview and enforces scene decisions across r
   let path = '';
   try {
     if (shots) await mkdir(shots,{recursive:true});
+    await signIn(page.request);
     await page.goto(origin);
     await button('New storyboard').click();
     await button('Educational').click();
@@ -101,6 +103,7 @@ test('Chrome edits only the middle preview and enforces scene decisions across r
       if (shots && i===1) await writeFile(shots+'/stage-06-preview.png',data);
     }
     const stranger = await browser.newContext();
+    await signIn(stranger.request);
     assert.equal((await stranger.request.get(origin+pictures[1].image)).status(),404);
     await stranger.close();
     await capture('after');

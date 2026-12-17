@@ -1,5 +1,9 @@
 # VeoX AI evaluations
 
+## Stage 12 · Account and release acceptance
+
+[Account tests](tests/accounts.test.ts) verify session expiry and rotation, denied unauthenticated requests, workspace isolation, one-time legacy import, rate limits, concurrent quotas, test event replay and secure cookie attributes. [Browser tests](tests/accounts-browser.test.ts) use synthetic credentials to exercise registration, library search controls, workspace switching, test plan changes, mobile layout and sign-in after logout. The [isolated runner](scripts/studio-tests.ts) snapshots the built UI before starting the API and worker with temporary assets and a random test schema. [Results and limitations](docs/RELEASE_12.md)
+
 ## Stage 11 · Selective regeneration
 
 [Dashboard](docs/stage-11/dashboard.png) · [Reproduction guide](docs/STAGE_11.md) · [Cost model](COST_MODEL.md) · [Before](web/public/stage-11/before.json) · [After](web/public/stage-11/after.json)

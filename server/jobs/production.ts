@@ -3,6 +3,7 @@ import type {Pool, PoolClient} from 'pg';
 import type {Project} from '../../shared/projects.ts';
 import type {Control, Permission, Production, ProductionView, RunState} from '../../shared/production.ts';
 import {transaction} from '../db/pool.ts';
+import {capacity} from '../projects/limits.ts';
 
 export class ProductionError extends Error {
   status:number;
@@ -37,6 +38,8 @@ export async function createRun(client:PoolClient, project:Project, permission:P
     if (review?.status==='rejected') throw new ProductionError(409,'Resolve rejected scenes before starting production.');
     if (mode!=='autonomous' && !review?.approval) throw new ProductionError(409,'Approve each scene first.');
   }
+  const projectOwner=await client.query('SELECT owner_id FROM projects WHERE id=$1',[project.id]);
+  await capacity(client,projectOwner.rows[0].owner_id,'exports');
   const run:Production = {
     id:randomUUID(),projectId:project.id,revision:project.revision,mode,budgetUSD,
     state:'queued',phase:'previews',sequence:0,attempt:0,motion:authorizeMotion,

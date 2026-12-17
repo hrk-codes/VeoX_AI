@@ -1,12 +1,14 @@
 import {execFile} from 'node:child_process';
 import {existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {promisify} from 'node:util';
 
 const execute = promisify(execFile);
 
 export async function runTool(tool: string, args: string[], maxBuffer = 8 * 1024 * 1024) {
-  return execute(tool, args, {encoding: 'utf8', windowsHide: true, maxBuffer, timeout: 120000});
+  const env={...minimalEnvironment(tmpdir()),PATH:process.env.PATH};
+  return execute(tool, args, {env,encoding: 'utf8', windowsHide: true, maxBuffer, timeout: 120000});
 }
 
 export function browserPath() {

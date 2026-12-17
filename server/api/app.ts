@@ -12,6 +12,7 @@ import {ProductionError} from '../jobs/production.ts';
 import {registerStudy} from './study.ts';
 import {registerMixes} from './mixes.ts';
 import {registerCreative} from './creative.ts';
+import {registerAccounts} from './accounts.ts';
 
 const missing = {error: 'Project or asset not found.'};
 const params = {type: 'object', required: ['id'], properties: {id: {type: 'string', pattern: uuidPattern}}};
@@ -20,13 +21,14 @@ type Id = {id: string};
 export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(config.assetRoot)) {
   const app = Fastify({
     bodyLimit: 8192,
-    logger: {level: config.logLevel},
+    logger: {level: config.logLevel,redact:['req.headers.cookie','req.headers.authorization','body.password','body.current']},
     logController: new LogController({disableRequestLogging: true}),
     ajv: {customOptions: {coerceTypes: false, removeAdditional: false, useDefaults: false}},
   });
 
   app.addHook('onRequest', async (request, reply) => {
     reply.header('Cache-Control', 'no-store').header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options','DENY').header('Referrer-Policy','no-referrer');
     const origin = request.headers.origin;
     if (origin && origin !== config.origin) {
       return reply.code(403).send({error: 'Request origin is not allowed.'});
@@ -37,7 +39,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
   app.addHook('onResponse', async (request, reply) => {
     request.log.info({
-      method: request.method, route: request.routeOptions.url, status: reply.statusCode,
+      requestId:request.id,method: request.method, route: request.routeOptions.url, status: reply.statusCode,
       elapsedMs: Math.round(reply.elapsedTime),
     }, 'request completed');
   });
@@ -53,6 +55,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
     return reply.code(500).send({error: 'The request could not be completed.'});
   });
 
+  registerAccounts(app,pool,config);
   app.get('/api/health', async (request, reply) => {
     try {
       const result = await pool.query<{online: boolean}>(`
@@ -107,7 +110,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   const renderLock={running:false};
-  registerStudy(app,config,renderLock);
+  registerStudy(app,config,pool,renderLock);
   registerMixes(app,config,pool,storage,renderLock);
   registerProduction(app,pool,storage,config.sessionSecret);
   registerReview(app,pool,storage,config.sessionSecret);

@@ -93,3 +93,9 @@ On 16 December 2026 the owner confirmed billing disabled and explicitly requeste
 The owner requested completion of Stage 11 with optimization. Preserve existing rendering, storage, provider selection and review gates. Local storyboard clips depend on their own frame clocks, so the worker can reuse a verified range from an earlier completed revision of the same project. Standalone films may depend on neighbouring shots, so cache only a complete matching master there. Restart the worker after renderer changes. See [evaluation evidence](EVALS.md).
 
 Keep the existing zero external production budget and explicit per-mix cloud consent. Add a per-mix request ceiling and count only fresh token usage. No new provider, paid plan, hosted benchmark or deployment was authorized. Creative ratings stay with the reviewer.
+
+## Stage 12 · 17 December 2026
+
+The owner approved local password accounts, private workspaces and the built-in subscription simulator with no new keys or external services. Retain PostgreSQL, loopback API, current renderer and private files. A browser owner becomes a workspace only through an explicit import of its signed legacy projects. Authentication is local. No hosting change, Stripe connection, public launch, paid API usage or real billing was approved.
+
+For the rehearsal use three private workspaces per account, 12-hour sessions, Free and Studio test limits and a single API process. These are adjustable implementation defaults, not pricing decisions. New accounts have no right to use the operator's provider credentials. See [cost rules](COST_MODEL.md) and [remaining decisions](docs/RELEASE_12.md).

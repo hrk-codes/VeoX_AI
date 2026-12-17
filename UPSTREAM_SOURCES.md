@@ -1,5 +1,11 @@
 # Stage 01 · Source investigation
 
+## Stage 12 · Release review, 17 December 2026
+
+No new npm packages or external providers. The [build script](scripts/notices.ts) checks installed versions against the lockfile and assembles [license notices](web/public/notices.txt) from installed React and React DOM 19.3.1, Scheduler 0.28.0, Three.js 0.187.0 and HyperFrames Core 0.10.45. The first four carry MIT licenses. The installed HyperFrames Core LICENSE is Apache-2.0 even though its package manifest omits the license field. The API uses Fastify 5.12.9, pg 8.23.1 and Ajv 8.20.0 under MIT. Playwright Core 1.66.0 uses Apache-2.0. Keep the notices with distributions and recheck on every update.
+
+The installed external FFmpeg 9.1 reports GPL version 3 or later with libx264. No FFmpeg, browser, operating-system speech binary or database binary is bundled in the web release. The [FFmpeg licensing page](https://ffmpeg.org/legal.html) explains build-specific terms. Review distribution, codec, browser, voice and provider terms before commercial release. The local audit and notices are not legal clearance. The original upstream findings follow.
+
 **15 December 2026 · VeoX AI · Proposals awaiting approval**
 
 [Review on your machine](research/CHECKS.md) · [Recorded terminal output](research/terminal.txt) · [Proposed design](ARCHITECTURE.md) · [Approval choices](DECISIONS.md)

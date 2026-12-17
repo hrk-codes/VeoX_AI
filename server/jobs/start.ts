@@ -1,12 +1,12 @@
 import {randomUUID} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {readConfig} from '../config.ts';
+import {workerConfig,checkRole} from '../config.ts';
 import {openPool} from '../db/pool.ts';
 import {LocalStorage} from '../storage/local.ts';
 import {runProductionStep} from './produce.ts';
 import {heartbeat, runNextJob} from './queue.ts';
 
-const config = readConfig();
+const config = workerConfig();
 const storage = new LocalStorage(config.assetRoot);
 const pool = openPool(config.databaseUrl);
 const controller = new AbortController();
@@ -38,6 +38,7 @@ async function produce() {
 
 let producing:Promise<void>|undefined;
 try {
+  await checkRole(pool,true);
   await pool.query('SELECT payload FROM productions LIMIT 0');
   await heartbeat(pool, workerId);
   producing = produce();

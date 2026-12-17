@@ -1,0 +1,160 @@
+VeoX AI · 17 December 2026 · Selected terminal output
+
+test
+✔ study renderer rejects missing headers, other origins and custom inputs before launch (1821.5186ms)
+✔ migrations are repeatable and health detects a fresh or stale worker (70.8608ms)
+✔ project and scene survive reconnect, manifest is verified, and deletion removes files and rows (617.8302ms)
+✔ a new API process retrieves the project written before restart (3045.9462ms)
+✔ invalid project data and cross-origin mutations are blocked before writes (314.1308ms)
+✔ separate browser identities cannot read, list, download or delete another project (563.0524ms)
+✔ only one worker can claim a job and an expired lease cannot publish after reassignment (579.5453ms)
+✔ a real storage failure rolls back publication and retries after backoff (356.5778ms)
+✔ persistently failing jobs stop after three tries and leave no published asset (320.1693ms)
+✔ deleting with a live lease cancels publication and cleans the domain records (326.309ms)
+✔ a changed manifest fails integrity checks (321.8031ms)
+✔ creative request persists a new owned plan and verified manifest, then deletes both (460.1531ms)
+✔ review preserves scene identities, checks ownership and rejects stale, invalid and unpreviewed decisions (597.0091ms)
+✔ bad prompts, oversize audio and invalid PCM cause no project writes (303.6464ms)
+✔ concurrent submissions plan once and bind the request to the original owner and prompt (117.3761ms)
+✔ production rejects excess spending, unapproved or rejected scenes, stale revisions and unauthorized controls (658.6827ms)
+✔ manual production preserves approval checkpoints through cancellation and releases verified video (8379.5057ms)
+✔ assisted production preserves approval checkpoints through cancellation and releases verified video (19079.5009ms)
+✔ a killed worker is reclaimed and a missing PNG exhausts three attempts before owner recovery (26158.4637ms)
+ℹ pass 19
+ℹ fail 0
+
+test-accounts
+✔ private API requires a live session, rejects unsafe writes and never serves private folders (305.2946ms)
+✔ password storage, session rotation, expiry, logout and account-only cloud permission (1364.3637ms)
+✔ workspace ownership, subscription replay and parallel project and production limits (806.1372ms)
+✔ legacy import requires a signed cookie, explicit consent and can run once (247.3703ms)
+✔ test subscriptions reject payment fields and authenticated writes are bounded (406.0254ms)
+✔ production origin emits host-only secure sessions and blocks legacy imports (289.0837ms)
+ℹ pass 6
+ℹ fail 0
+
+test-dev
+✔ startup distinguishes free ports, partial services and a healthy studio (90.3878ms)
+ℹ pass 1
+ℹ fail 0
+
+test-creative
+✔ custom request preserves frame totals and adjusts timing, subject, style, color and sound (9.5058ms)
+✔ incorrect timeline, malformed colors, missing assets, extra fields and untrusted usage fail validation (2.1544ms)
+✔ local adapter contract reads supplied token counters and fails closed on malformed model output (37.4436ms)
+✔ duration and scene count limits are enforced before model use (3.6314ms)
+✔ installed Windows Speech recognizes a synthetic English instruction without a microphone (2119.5019ms)
+ℹ pass 5
+ℹ fail 0
+
+test-2d
+✔ three directions create repeatable timed plans and distinct artwork (38.2507ms)
+✔ scene retiming preserves coverage and rounded totals (0.8607ms)
+✔ a separate planner can supply storyboard layers without executing its output (8.4293ms)
+✔ reject extra properties, unsafe text, invalid ranges, durations and graph data (2.6759ms)
+ℹ pass 4
+ℹ fail 0
+
+test-3d
+✔ product and landscape plans have continuous timing, true depth and independent title layers (10.6228ms)
+✔ direction controls material, timing, shape, lighting and camera position (0.5963ms)
+✔ invalid geometry, scripts, unbounded textures, lighting, camera and unordered keys are rejected (2.5677ms)
+✔ trusted local bundle is used only for 3D and the sandbox stays offline (510.4657ms)
+ℹ pass 4
+ℹ fail 0
+
+test-render
+✔ Windows script line endings match the browser CSP hash and preserve literal escapes (1.7673ms)
+✔ the Stage 03 fixture describes a continuous 10-second composition (1.4268ms)
+✔ missing, overlapping or unsupported timing fails before opening a browser (0.8593ms)
+✔ the composition schema rejects executable fields and markup (0.4159ms)
+✔ the adapter compiles local text and exact script hashes with outbound requests denied (209.6309ms)
+ℹ pass 5
+ℹ fail 0
+
+test-optimization
+✔ local pixels depend on image, clock, motion and renderer, independent of timeline position (1.4307ms)
+✔ film cache checks digests and replaces the last master after damage or visual changes (17372.9974ms)
+ℹ pass 2
+ℹ fail 0
+
+test-media
+✔ space new speech requests across windows and stop on cancellation (1.5493ms)
+✔ private configuration, cloud consent, timing and line bounds (2.2704ms)
+✔ integer sample clock, safe captions, bounded fit, and distinct music and effects (53.7341ms)
+✔ quota response stops without fallback, retries or leaking error payloads (3.6834ms)
+✔ simulated provider REST responses flow through real image animation, timing, mixing and reuse (31266.1793ms)
+ℹ pass 5
+ℹ fail 0
+
+final-studio
+✔ registration, library, workspace switch, simulated upgrade, sign out and return (4644.502ms)
+✔ Chrome creates, reopens, downloads and deletes a project through the local UI (6371.8718ms)
+✔ studio plays the shipped MP4 and synchronizes scene selection, seeking, drafts and downloads (5842.779ms)
+✔ voice prompt records synthetic audio, plays locally and discards it (3634.1308ms)
+✔ sample stays usable on API failure and retries can restore project access (2069.6341ms)
+✔ storyboards open as saved projects, follow the timeline, export and preserve corrected text (15981.3999ms)
+✔ recorded comparison, isolated workspace and private review on desktop and mobile (5146.2231ms)
+✔ 2D studio edits, reverse seeks, rejects invalid data and renders the edited film (20286.9799ms)
+✔ open soundtrack, edit voice lines, confirm privacy, play and decode a real Windows mix (40134.8414ms)
+Interrupted during rendering at 75 frames. Retained {
+✔ Chrome interrupts a live render, reloads, resumes and plays the verified export (41153.8126ms)
+✔ Chrome edits only the middle preview and enforces scene decisions across reloads (9123.7313ms)
+Matches tracked MP4 on this machine: true
+✔ Export renders the trusted study through Fastify, downloads it and plays the result (48379.8304ms)
+Synthetic speech recognized: Create a video about the water cycle for children
+✔ Windows synthetic voice through Chrome recording and correction into a 360-frame project (8930.3659ms)
+Blue pixels in decoded edit 68302
+✔ WebGL preview, reverse seeks, material edits, orbit, hybrid layers, MP4 pixels and mobile layout (25055.5141ms)
+ℹ pass 14
+ℹ fail 0
+
+Total passes across suites 65
+
+
+> veox-ai@0.2.0 build
+> npm run typecheck && node scripts/notices.ts && vite build
+
+
+> veox-ai@0.2.0 typecheck
+> tsc --noEmit
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/web/assets/mark-BTED05o2.svg               0.14 kB │ gzip:   0.14 kB
+dist/web/index.html                             0.51 kB │ gzip:   0.32 kB
+dist/web/assets/stage-03-demo-Bk9MFLqA.mp4  2,797.97 kB
+dist/web/assets/index-CvdMrZMY.css             34.41 kB │ gzip:   8.59 kB
+dist/web/assets/index-CkCipyWU.js             332.58 kB │ gzip: 105.77 kB
+dist/web/assets/world-render-CPaIhHTv.js      565.11 kB │ gzip: 141.69 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 298ms
+
+
+> veox-ai@0.2.0 check:release
+> node scripts/release.ts
+
+Verified migration list 5
+Build and notices present. No configured secret values found in text assets.
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+Browser executable found. Start the studio and exercise playback separately.
+Production profile false HTTPS origin false Elevated DB role true
+Public launch held. Verify TLS, service roles, operational limits, recovery and licensing with the operator.
+
+{
+  "info": 0,
+  "low": 0,
+  "moderate": 0,
+  "high": 0,
+  "critical": 0,
+  "total": 0
+}

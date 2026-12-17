@@ -15,7 +15,7 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 09 · 3D production | Delivered for visual review | Orbit a model, edit a shot and verify two hybrid videos |
 | 10 · Multimedia and generative intelligence | Delivered for creative review | Local mix, Cloudflare images and edits, Gemini narration, timed captions and cost evidence |
 | 11 · Optimization, cost intelligence and evaluations | Delivered for review | Verify one-scene regeneration, cost limits, cache integrity, dashboard and evaluation evidence |
-| 12 · Production-grade SaaS | Awaiting authorization | Review hosting, authentication, retention and operating requirements before deployment work |
+| 12 · Production-grade SaaS | Local build delivered for final review | Verify registration, isolated libraries, simulated billing, quotas, exports and release gates |
 
 ## Stage 01 · Review package
 
@@ -79,6 +79,10 @@ The owner authorized Stage 10 on 16 December 2026 and selected free-tier Cloudfl
 ## Stage 11 · Optimization, cost intelligence and evaluations
 
 Authorized on 16 December 2026. [Compare the two renders](docs/STAGE_11.md) and verify the [measurement limits](COST_MODEL.md). Stop for human review before Stage 12.
+
+## Stage 12 · Final local review
+
+On 17 December 2026 the owner authorized Stage 12 with local authentication, private workspaces and simulated subscriptions. [Manual acceptance steps](docs/STAGE_12.md) · [Release gates](docs/RELEASE_12.md). Stop for final approval. No public release or real billing.
 
 ## Standing teaching format
 

@@ -1,6 +1,14 @@
 # Progress · 17 December 2026
 
-**Stage 11 delivered for review.**
+**Stage 12 delivered for local review.**
+
+## Stage 12 · Production SaaS preparation
+
+[Manual flowchart and steps](docs/STAGE_12.md) · [Release report](docs/RELEASE_12.md) · [Operations](deploy/README.md)
+
+The owner chose local accounts, private workspaces and a subscription simulator on 17 December 2026. Migration 005 added accounts, sessions, quotas and test plan events without changing existing project ownership. Both pre- and post-migration snapshots passed a separate restore drill with two projects, one production and 47 files. No original project was claimed or moved. Hosted access defaults off.
+
+The compiled app passed type checking and build. [All 65 checks passed across the recorded suites](docs/stage-12/checks.txt). Browser checks cover registration, library, usage, login, scene approval and editing, recovery, 2D, 3D, voice and downloadable video. The release check flagged the elevated local database role and HTTP development origin. Production role and proxy templates await target-host validation. The owner authorized the GitHub push. No external generation, card payment or public deployment occurred in this stage.
 
 ## Stage 11 · Optimization, cost intelligence and evaluations
 
@@ -123,4 +131,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stop for review. Stage 12 production SaaS work requires separate authorization.
+Stop for final product review. Public deployment and real billing require separate authorization.

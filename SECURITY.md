@@ -1,4 +1,6 @@
-# Security · Local workspace through Stage 11
+# Security · Local workspace through Stage 12
+
+**Local acceptance only.** The existing development PostgreSQL role is elevated. Production startup rejects elevated roles and a worker with direct access to account records. See [release gates](docs/RELEASE_12.md) and [service roles](deploy/roles.sql). No live payment processing is present.
 
 Segment reuse never crosses project or owner boundaries. An old segment requires a completed source revision, matching dependencies and verified bytes. The lease and approval gates remain active. Keep local cache metadata and files private and trusted. Digests detect accidental damage but cannot defend against a writer who replaces both.
 
@@ -16,7 +18,13 @@ The development UI, API and managed PostgreSQL listen on loopback. Keep the deve
 
 ## Browser identity
 
-Each browser profile receives a signed opaque owner ID in an HttpOnly, SameSite=Strict cookie. The API derives ownership from the validated cookie. It checks that ownership and the project's deletion state in each project and manifest query. The same browser profile and session secret are needed to keep accessing prior projects. Clearing the cookie or changing the secret ends access through that identity. There is no account recovery flow in the prototype.
+An account uses a normalized email and a salted, versioned Node scrypt password hash with N=32768, r=8 and p=3. Hashing concurrency is capped at three per API process. See [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Registration uses a 12–128 character password. Email verification, MFA and account recovery remain launch gates.
+
+The browser receives an opaque 32-byte random token in an HttpOnly, SameSite=Strict cookie for 12 hours. Production requires HTTPS, the __Host- prefix, Secure and root scope. PostgreSQL stores an HMAC of the token, the account and active workspace. Logout removes the session. Password changes revoke all sessions and issue a replacement. The API checks workspace ownership for data reads and writes and rechecks live production streams. The previous signed cookie grants only an explicit, one-time localhost import. See [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+The API accepts up to 60 registration and sign-in requests per peer IP and 10 login attempts per email in 15 minutes. Each account has a fixed-window budget of 600 reads and 100 mutations per minute. The process also bounds password changes. These limits reset on restart. Edge enforcement and coordination across replicas remain deployment work. Workspace quotas are persisted. Hosted generation is disabled on new accounts and requires a separate operator decision.
+
+Protect the built release directory against writes. The server registers known built files only and denies framing. Each browser can retain downloaded media and local review notes. Session storage for project selection and review keys is scoped by workspace. Clear site data on a shared device after use. Browser storage is accessible to someone controlling that profile.
 
 The API rejects a browser origin outside the configured local UI and requires a custom header on mutations. Request schemas bound text and frame lengths, and the API limits request bodies. Domain queries use parameters. Logs record request and job IDs, status codes and error categories. Keep request bodies, cookies and connection strings out of logs.
 

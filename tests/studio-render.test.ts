@@ -1,3 +1,4 @@
+import {signIn} from './sign-in.ts';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
@@ -14,6 +15,7 @@ test('Export renders the trusted study through Fastify, downloads it and plays t
   try {
     const page = await browser.newPage();
     const origin = readConfig().origin;
+    await signIn(page.request);
     await page.goto(origin);
     await page.getByRole('button', {name: 'Export'}).click();
     const response = page.waitForResponse(r => r.url().endsWith('/api/study/render'), {timeout: 220000});
