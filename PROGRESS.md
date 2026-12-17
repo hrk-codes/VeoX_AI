@@ -1,6 +1,16 @@
-# Progress · 16 December 2026
+# Progress · 17 December 2026
 
-**Stage 10 delivered for creative review.**
+**Stage 11 delivered for review.**
+
+## Stage 11 · Optimization, cost intelligence and evaluations
+
+[Walkthrough](docs/STAGE_11.md) · [Dashboard](docs/stage-11/dashboard.png) · [Measured performance](EVALS.md) · [Cost model](COST_MODEL.md)
+
+The worker reuses verified project segments from completed revisions. Standalone soundtrack edits can reuse the last silent master. Hosted mixes now have a request cap and exclude reused assets from new token counts. No new dependencies, migration, paid service or hosted generation was required.
+
+On 16 December the one-scene edit went from 17.933 s to 7.314 s with 120 of 180 frames reused. A repeat took 7.192 s. Both optimized runs passed the offline checks. The original and edited recordings matched their baseline files byte for byte. All 58 tests across 17 suites passed, including desktop and narrow-screen dashboard checks, recovery, private usage and media limits. On 17 December the production build passed with the existing Vite warning for the 565.11 kB Three.js chunk. The local web app and evaluation endpoint returned HTTP 200 with PostgreSQL and the worker online.
+
+Human creative ratings remain pending. Measurements cover a small local fixture. New standalone visual edits still render the full film. Session mix counters reset on API restart. Provider invoices and hardware costs are outside these measurements.
 
 ## Stage 10 · Multimedia and generative intelligence
 
@@ -12,7 +22,7 @@ Added per-process speech pacing and a regression test. The [post-generation buil
 
 Implemented an optional separate mix for the 2D editor, 3D editor and completed storyboard productions. Verified local narration, original music and effects, five embedded and downloadable subtitle cues, 600 decoded frames, 20 seconds of stereo audio and Chrome playback. The local demo made zero cloud requests. The build passed with the existing Three.js chunk warning. All 26 tests across nine suites passed. Simulated provider responses exercised the request formats, reference editing, camera motion, rate-limit failure and cache reuse. Production checks included denial to another browser and preservation of the completed source.
 
-Local credentials remain in the ignored environment. No spending or Stage 11 work was authorized.
+Local credentials remain in the ignored environment. The Stage 10 authorization excluded spending and later stages.
 
 ## Stage 09 · 3D video production
 
@@ -113,4 +123,4 @@ The research environment uses Python 3.12.10 with pinned packages in `.research/
 
 ## Next stage
 
-Stop for creative review. Stage 11 optimization and evaluation require separate authorization.
+Stop for review. Stage 12 production SaaS work requires separate authorization.

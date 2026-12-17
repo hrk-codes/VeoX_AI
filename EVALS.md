@@ -1,8 +1,39 @@
-# Stage 05 · Prompt adherence
+# VeoX AI evaluations
+
+## Stage 11 · Selective regeneration
+
+[Dashboard](docs/stage-11/dashboard.png) · [Reproduction guide](docs/STAGE_11.md) · [Cost model](COST_MODEL.md) · [Before](web/public/stage-11/before.json) · [After](web/public/stage-11/after.json)
+
+On 16 December 2026 the baseline used the worker at `7042d9a` with the new [benchmark harness](scripts/benchmark.ts). The same harness then exercised Stage 11. Both used the local planner fixture and a fresh PostgreSQL test schema. Each trial rendered three two-second scenes, approved the first and third and changed only the middle title. The timer starts immediately before production authorization and ends at verified local export. It includes database work, previews, assembly and verification. It excludes planning, user edits, service polling and the second independent playback check.
+
+| Scenario | Baseline | Optimized | Second optimized run | Optimized frames captured / reused |
+|---|---:|---:|---:|---:|
+| Full video | 19.922 s | 18.752 s | 21.987 s | 180 / 0 |
+| One title edit | 17.933 s | 7.314 s | 7.192 s | 60 / 120 |
+| Feedback only | Unmeasured | 1.001 s | 0.980 s | 0 / 180 |
+
+The recorded edit used 59.2% less wall time than the original edit. Cold render times varied. The sample is too small for a throughput or reliability guarantee. The dashboard displays the first optimized run. A fresh local run writes separate results.
+
+| Dimension | Evidence and remaining judgment |
+|---|---|
+| Prompt adherence | Six fixture plan checks passed for subject, audience, paper cutouts, blue and gold palette, silence and timing. The output has no audio stream. Assess whether it teaches the requested concept visually. |
+| Emotion and narrative | The plan orders evaporation, condensation and precipitation. A reviewer should decide if the tone feels playful and the sequence is clear to children. |
+| Visual consistency | Original and edited MP4 hashes each matched their respective pre-optimization render. The two unchanged shots retained identical decoded hashes. Judge character and palette continuity separately. |
+| Motion | All 180 decoded frames were distinct in each sample. Chrome completed playback. Uniqueness alone cannot establish smooth, natural movement. |
+| Audio synchronization | The separate [Stage 10 film](docs/stage-10/cloud/firefly.mp4) passed offline decoding, 26 s audio and video duration, and five subtitle cues within the intended shots. [Earlier cue correlations](docs/stage-10/cloud/verification.json) came from Stage 10. No cloud regeneration was needed. |
+| Editing accuracy | The changed frame range was confined to scene 2. Compare [original](web/public/stage-11/original.mp4) and [edited](web/public/stage-11/edited.mp4) at 2–4 s. Feedback retained the edited frame hashes. |
+| Latency and cost | See the measurements above. External cost per finished local video was $0. Machine costs are unpriced. |
+| Reliability | Both optimized trials completed all three exports. Tests cover worker lease loss, cancellation, ownership, corrupt cached video, approval gates and request-limit rejection. |
+
+Run `npm.cmd run eval:production` for recorded evidence. With test PostgreSQL running, use `npm.cmd run bench:production` followed by `npm.cmd run eval:production -- --current` for a fresh comparison. The [evaluator](scripts/evaluate.ts) checks fresh outputs against their own frame and file digests. Exact equality to the historical encoder output is required only for the recorded evidence.
+
+**Human review remains pending.** In Settings → Costs & performance → Creative review, play both versions. Score the edited sample from 1 (misses the brief) through 3 (partially meets it) to 5 (fully meets it). Add a time and suggested correction. These browser-local ratings have no effect on production approvals.
 
 ## Stage 10 · Narration and asset checks
 
 Compare the [local sample](docs/stage-10/firefly.mp4) with the [live generation](docs/stage-10/cloud/firefly.mp4). Five timed speech sources matched the decoded mix at the scheduled offsets. The [verification record](docs/stage-10/cloud/verification.json) includes the correlation per line. The generated character keeps its pose, palette and setting between the two pictures. The animated character has different proportions and a scarf. Judge voice delivery and continuity during creative review. The [media suite](tests/media.test.ts) tests failures using a simulated transport. [Chrome](tests/media-browser.test.ts) exercises a separate local ten-second edit.
+
+## Stage 05 · Prompt adherence
 
 **15 December 2026** · [Test log](docs/stage-05-terminal.txt) · [Studio walkthrough](docs/STAGE_05.md)
 

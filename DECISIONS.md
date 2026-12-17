@@ -87,3 +87,9 @@ On 16 December 2026 the owner explicitly requested Stage 10 and chose “Cloudfl
 Use FLUX.2 Klein 4B for generation and reference editing and Gemini 3.8 Flash-Lite TTS with the prebuilt Kore voice. Preserve the current timeline and keep source renders immutable. Use FFmpeg for still motion, sound and container assembly. A separate hosted generative video model and commercial release remain undecided. [Provider evidence](UPSTREAM_SOURCES.md) · [Manual checks](docs/STAGE_10.md)
 
 On 16 December 2026 the owner confirmed billing disabled and explicitly requested completion using real generation. This authorized the Stage 10 demonstration with the two selected providers. Both returned usable assets. The 429 during generation prompted a local limit of four uncached voice requests per 62 seconds per process. This is a precaution and does not define a provider quota. No automatic retries, charges or distribution were authorized.
+
+## Stage 11 · 16 December 2026
+
+The owner requested completion of Stage 11 with optimization. Preserve existing rendering, storage, provider selection and review gates. Local storyboard clips depend on their own frame clocks, so the worker can reuse a verified range from an earlier completed revision of the same project. Standalone films may depend on neighbouring shots, so cache only a complete matching master there. Restart the worker after renderer changes. See [evaluation evidence](EVALS.md).
+
+Keep the existing zero external production budget and explicit per-mix cloud consent. Add a per-mix request ceiling and count only fresh token usage. No new provider, paid plan, hosted benchmark or deployment was authorized. Creative ratings stay with the reviewer.
