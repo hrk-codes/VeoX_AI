@@ -34,7 +34,7 @@ test('Chrome edits only the middle preview and enforces scene decisions across r
   try {
     if (shots) await mkdir(shots,{recursive:true});
     await signIn(page.request);
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await button('New storyboard').click();
     await button('Educational').click();
     const created = page.waitForResponse(r=>r.url().endsWith('/api/storyboards'));

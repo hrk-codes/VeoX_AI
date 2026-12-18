@@ -4,9 +4,12 @@ import {workerConfig,checkRole} from '../config.ts';
 import {openPool} from '../db/pool.ts';
 import {LocalStorage} from '../storage/local.ts';
 import {runProductionStep} from './produce.ts';
+import {canGenerate,cloudConfig} from '../director/cloud.ts';
+import {runDirector} from '../director/worker.ts';
 import {heartbeat, runNextJob} from './queue.ts';
 
 const config = workerConfig();
+const hosted=process.env.NODE_ENV==='production'&&process.env.VEOX_DIRECTOR_ENABLED==='1';
 const storage = new LocalStorage(config.assetRoot);
 const pool = openPool(config.databaseUrl);
 const controller = new AbortController();
@@ -36,12 +39,28 @@ async function produce() {
   }
 }
 
+async function direct(){
+  const cloud=cloudConfig();
+  if(!cloud||!canGenerate(cloud))return;
+  while(!controller.signal.aborted){
+    try{
+      if(await runDirector(pool,cloud,controller.signal))continue;
+    }catch{log('Director loop failed.',{},'error');}
+    await sleep(750,undefined,{signal:controller.signal}).catch(()=>undefined);
+  }
+}
+let directing:Promise<void>|undefined;
 let producing:Promise<void>|undefined;
 try {
   await checkRole(pool,true);
   await pool.query('SELECT payload FROM productions LIMIT 0');
   await heartbeat(pool, workerId);
-  producing = produce();
+  if(!hosted)producing = produce();
+  else {
+    if(!cloudConfig())throw new Error('Incomplete hosted configuration');
+    await pool.query('SELECT payload FROM director_chats LIMIT 0');
+  }
+  directing = direct();
   log('Worker running.');
   process.send?.('ready');
   let nextHeartbeat = Date.now() + 2000;
@@ -51,7 +70,7 @@ try {
         await heartbeat(pool, workerId);
         nextHeartbeat = Date.now() + 2000;
       }
-      const job = await runNextJob(pool, storage);
+      const job = !hosted&&await runNextJob(pool, storage);
       if (job) log('Job attempt finished.', job, job.outcome === 'failed' ? 'error' : 'info');
     } catch (error) {
       log('Worker loop failed.', {code: (error as NodeJS.ErrnoException).code}, 'error');
@@ -63,7 +82,7 @@ try {
   process.exitCode = 1;
 } finally {
   controller.abort();
-  await producing;
+  await Promise.all([producing,directing]);
   await pool.query('DELETE FROM worker_heartbeat WHERE id = $1', [workerId]).catch(() => undefined);
   await pool.end();
 }

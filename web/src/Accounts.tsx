@@ -1,10 +1,12 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useRef} from 'react';
 import type {FormEvent} from 'react';
 import type {Account} from '../../shared/accounts.ts';
 import {plans} from '../../shared/accounts.ts';
 import type {Project} from '../../shared/projects.ts';
 import {request} from './api.ts';
-import {App} from './App.tsx';
+import {Director} from './Director.tsx';
+declare const __VEOX_HOSTED__:boolean;
+const classicEnabled=!__VEOX_HOSTED__&&location.hash==='#classic';
 import mark from './mark.svg';
 import './accounts.css';
 
@@ -18,7 +20,7 @@ function notify(){
   other.postMessage('changed');
   other.close();
 }
-function SignIn({enter}:{enter:(account:Account)=>void}){
+function SignIn({enter,compact=false}:{enter:(account:Account)=>void;compact?:boolean}){
   const [create,setCreate]=useState(false);
   const [error,report]=useState('');
   const [busy,working]=useState(false);
@@ -34,17 +36,10 @@ function SignIn({enter}:{enter:(account:Account)=>void}){
     }catch(err){report((err as Error).message);}
     finally{working(false);}
   }
-  return <main className="entry">
-    <div className="entry-visual">
-      <div className="brand"><img src={mark} alt=""/>VeoX <em>AI</em></div>
-      <div className="entry-caption"><span>3D / SCENE 01</span><h2>The Sun Gate</h2>
-        <small>Three.js · 1280 × 720 · 30 fps</small></div>
-    </div>
-    <div className="entry-content">
-      <form onSubmit={submit} className="account-form">
+  const form = <form onSubmit={submit} className="account-form">
         <div className="entry-label">VEOX STUDIO</div>
         <h1>{create?'Create your account':'Welcome back'}</h1>
-        <p>{create?'Start with a private workspace on this server.':'Sign in to open your projects and continue editing.'}</p>
+        <p>{create?'Start with an empty, private workspace.':'Sign in to open your projects and continue editing.'}</p>
         {create&&<label>Display name<input name="name" required maxLength={60} autoComplete="name" placeholder="Your name"/></label>}
         <label>Email<input type="email" name="email" required autoComplete="username" maxLength={254} placeholder="you@example.com"/></label>
         <label>Password<input type="password" name="password" autoComplete={create?'new-password':'current-password'}
@@ -53,14 +48,25 @@ function SignIn({enter}:{enter:(account:Account)=>void}){
         <button className="button primary" disabled={busy}>{busy?'Please wait…':create?'Create account':'Sign in'}</button>
         <p>{create?'Already registered?':'New to VeoX?'} <button className="account-link" type="button"
           disabled={busy} onClick={()=>{setCreate(!create);report('');}}>{create?'Sign in':'Create account'}</button></p>
-        <small>Local accounts · Test billing only · No card required</small>
+
         <small><a href="/notices.txt" target="_blank" rel="noreferrer">Third-party notices</a></small>
-      </form>
+      </form>;
+  if(compact)return form;
+  return <main className="entry">
+    <div className="entry-visual" style={{'--classic-cover':'url(/sun-gate.jpg)'} as React.CSSProperties}>
+      <div className="brand"><img src={mark} alt=""/>VeoX <em>AI</em></div>
     </div>
+    <div className="entry-content">{form}</div>
   </main>;
 }
 
 export function Shell(){
+  const [Classic,setClassic]=useState<typeof import('./App.tsx').App>();
+  useEffect(()=>{
+    if(!__VEOX_HOSTED__&&classicEnabled)void import('./App.tsx').then(module=>setClassic(()=>module.App));
+  },[]);
+  const guestPrompt=useRef('');
+  const guestStyle=useRef<import('../../shared/director.ts').Style>('Auto');
   const [account,set]=useState<Account|null>();
   const [failed,fail]=useState(false);
   useEffect(()=>{
@@ -81,8 +87,19 @@ export function Shell(){
   },[]);
   if(account===undefined)return <div className="account-loading">{failed?
     <button onClick={()=>location.reload()}>Account service unavailable · Retry</button>:'Opening VeoX…'}</div>;
-  if(!account)return <SignIn enter={set}/>;
-  return <App key={account.active} account={account} onAccount={set}/>;
+  if(classicEnabled){
+    if(!Classic)return <div className="account-loading">Opening studio…</div>;
+    if(!account)return <SignIn enter={set}/>;
+    return <Classic key={account.active} account={account} onAccount={set}/>;
+  }
+  return <Director key={account?.active ?? 'guest'} account={account}
+    initialPrompt={guestPrompt.current} initialStyle={guestStyle.current} remember={(s,style)=>{guestPrompt.current=s;guestStyle.current=style;}}
+    signIn={<SignIn compact enter={set}/>} signOut={async()=>{
+      guestPrompt.current='';guestStyle.current='Auto';
+      await post('logout');
+      notify();
+      set(null);
+    }}/>;
 }
 
 type Props={account:Account;projects:Project[];onAccount:(a:Account|null)=>void;

@@ -1,5 +1,15 @@
 # VeoX AI
 
+**Stage 14 · [Free private pilot setup](docs/STAGE_14.md)** · Oracle Always Free, Neon Free and the three credential fields. The 1080p export workflow passed isolated checks. Account setup and live generation are pending. Use migration 007 for hosted music keys. Private noncommercial use only.
+
+**Stage 13 · Chat-first animation** · [Open the development preview](http://127.0.0.1:5173/) · [Flowchart, screenshots, checks and limitations](docs/STAGE_13.md) · [Hosted configuration](deploy/README.md)
+
+New accounts open a blank workspace. Use **Sign in → Create account** and **API connections**. The development preview blocks generation and accepts no real keys. Migration 006 adds separate chat state without importing older media. The initial request can generate a full film when configured. Sending changes during generation creates a revision that waits for Export. Provider spending, live deployment and subscriptions remain disabled.
+
+## Earlier studio releases
+
+The instructions below describe the compatibility studio at `/#classic` in development and the default test build.
+
 **Stage 12 ready for local review** · [Sign in, verify and follow the flowchart](docs/STAGE_12.md) · [Release report](docs/RELEASE_12.md) · [Deployment and recovery](deploy/README.md)
 
 New accounts use private workspaces. Click the initial in the header or open **Settings → Workspace and account**. Billing is simulated. No new credentials are required for local work. On a Stage 11 upgrade, stop the API and worker, back up local data and run `npm.cmd run db:migrate` before starting. Migration 005 was applied to this development installation.

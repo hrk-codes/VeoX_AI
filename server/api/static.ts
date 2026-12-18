@@ -10,6 +10,8 @@ const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'text
 export function registerBuild(app:FastifyInstance,base=join(rootDir,'dist','web')){
   // Register only prebuilt files. No URL is ever joined to a filesystem path.
   const files=readdirSync(base,{recursive:true,encoding:'utf8'});
+  if(process.env.NODE_ENV==='production'&&process.env.VEOX_DIRECTOR_ENABLED==='1'&&files.some(file=>file.endsWith('.mp4')))
+    throw new Error('Rebuild the hosted client without sample videos.');
   if(!files.includes('index.html'))throw new Error('Build the studio before starting the release server.');
   for(const name of files){
     const path=join(base,name);

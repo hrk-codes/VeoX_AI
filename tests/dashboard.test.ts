@@ -13,7 +13,7 @@ test('recorded comparison, isolated workspace and private review on desktop and 
   const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
   try{
     await signIn(page.request);
-    await page.goto(readConfig().origin);
+    await page.goto(readConfig().origin+'/#classic');
     await click('Provider costs');
     await page.getByText('66.7%',{exact:true}).waitFor();
     await page.waitForFunction(()=>[...document.querySelectorAll<HTMLImageElement>('.ev-strip img')].every(i=>i.naturalWidth===480));

@@ -66,7 +66,7 @@ before(async () => {
   assert.match(name.rows[0].name, /_test$/);
   await admin.query('CREATE SCHEMA ' + schema);
   schemaCreated = true;
-  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql', '004_production.sql','005_accounts.sql']);
+  assert.deepEqual(await migrate(db), ['001_foundation.sql', '002_creative.sql', '003_previews.sql', '004_production.sql','005_accounts.sql','006_director.sql','007_pilot_music.sql']);
   directory = await mkdtemp(join(tmpdir(), 'veox-stage2-'));
   storage = new LocalStorage(join(directory, 'assets'));
   app = buildApp(config, db, storage);

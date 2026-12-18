@@ -1,5 +1,11 @@
 # VeoX AI · Studio design
 
+**Stage 14 · 18 December 2026** · The [folded mint V and amber play symbol](web/src/mark.svg) identify the app, message author and tab. The export stays clean. The empty composer explains the default format. During generation, progress comes from captured frames. Music provenance appears below the finished player. [Verification](docs/STAGE_14.md).
+
+**Stage 13 · 17 December 2026** · [Empty chat](docs/stage-13/home.png) · [Phone](docs/stage-13/mobile.png) · [Scene direction](docs/stage-13/direction.png) · [Playback test](docs/stage-13/film.png)
+
+The main route uses one centered composer, subdued dark surfaces and mint highlights. A small set of editable starter prompts avoids preloaded films. Starting a chat moves the composer to the bottom and reveals the production rail. A selected scene is named above the composer. Phone layouts use a drawer. Real runs will replace the test artwork in the captured integration environment.
+
 **Stage 12 · 17 December 2026** · [Registration](docs/stage-12/register.png) · [Library](docs/stage-12/library.png) · [Usage](docs/stage-12/usage.png)
 
 The sign-in artwork is a frame from The Sun Gate. The initial in the toolbar opens the workspace panel and Settings provides the same path on small screens. Library searches saved project names. Usage & plan keeps simulated charges separate from production costs. Account controls profile, password, workspace creation and renaming. Workspace changes reset the editor. Keep a copy of any standalone film before switching.

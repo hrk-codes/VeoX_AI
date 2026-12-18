@@ -42,7 +42,7 @@ try{
   }
   assert.equal((await app.inject('/api/health')).json().worker,'online');
   const suites=process.argv.slice(2);
-  const files=suites.length?suites:['accounts-browser','production','review','film-browser','world-browser',
+  const files=suites.length?suites:['director-browser','accounts-browser','production','review','film-browser','world-browser',
     'media-browser','dashboard','browser','voice','studio-render'];
   for(const file of files)assert.match(file,/^[a-z-]+$/);
   const child=spawn(process.execPath,['--test','--test-concurrency=1',...files.map(f=>'tests/'+f+'.test.ts')],

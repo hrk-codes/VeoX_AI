@@ -12,13 +12,15 @@ import {ProductionError} from '../jobs/production.ts';
 import {registerStudy} from './study.ts';
 import {registerMixes} from './mixes.ts';
 import {registerCreative} from './creative.ts';
+import {registerDirector} from './director.ts';
+import {cloudConfig} from '../director/cloud.ts';
 import {registerAccounts} from './accounts.ts';
 
 const missing = {error: 'Project or asset not found.'};
 const params = {type: 'object', required: ['id'], properties: {id: {type: 'string', pattern: uuidPattern}}};
 type Id = {id: string};
 
-export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(config.assetRoot)) {
+export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(config.assetRoot), director = cloudConfig()) {
   const app = Fastify({
     bodyLimit: 8192,
     logger: {level: config.logLevel,redact:['req.headers.cookie','req.headers.authorization','body.password','body.current']},
@@ -56,6 +58,7 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
   });
 
   registerAccounts(app,pool,config);
+  registerDirector(app,pool,director);
   app.get('/api/health', async (request, reply) => {
     try {
       const result = await pool.query<{online: boolean}>(`
@@ -69,6 +72,8 @@ export function buildApp(config: Config, pool: Pool, storage = new LocalStorage(
       return reply.code(503).send({database: 'unavailable', worker: 'unknown'});
     }
   });
+
+  if(config.production&&process.env.VEOX_DIRECTOR_ENABLED==='1')return app;
 
   app.get('/api/projects', async (request, reply) => {
     return listProjects(pool, browserOwner(request, reply, config.sessionSecret));

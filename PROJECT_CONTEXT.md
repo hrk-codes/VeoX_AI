@@ -1,10 +1,14 @@
 # VeoX AI · Start here
 
-**Stages 01–12 delivered for local review · 17 December 2026**
+**Stage 14 · Free private pilot preparation · 18 December 2026**
+
+[Setup and evidence](docs/STAGE_14.md) covers Oracle Always Free, Neon Free, three workspace credentials and noncommercial use. The new app mark stays out of the 1080p output. Hosted jobs use Oracle private storage, Gemini planning and speech, Cloudflare art and Freesound CC0 previews. The live host and keys are pending. Enable only the free pilot profile once verified. Keep billing disabled. The next task is remote verification within Stage 14.
+
+Open `/` for the chat-first experience. [Stage 13](docs/STAGE_13.md) documents the API, worker, provider gates, commands and test screenshots. The owner approved the hosted architecture, with live deployment and provider spending held. Development can exercise the empty chat and sign-in. Its real generation endpoints stay off. No existing videos are imported. The compatibility build preserves the earlier studio at `/#classic`. The hosted client excludes it. Review the [decision](DECISIONS.md) before any additional work.
 
 The goal is a production tool where a person can describe a video by text or voice, direct the result scene by scene and approve what gets generated and delivered. A useful test of the design is “Change the title in the middle scene, keep my narration and don't touch the approved ending.”
 
-## What is here today
+## Earlier studio and account system
 
 [Stage 12](docs/STAGE_12.md) uses local password accounts and server-side sessions. Projects, usage, plan and private media belong to the active workspace. A signed older browser cookie can be used for explicit one-time import. The built-in subscription simulator charges nothing. Operator permission and per-mix confirmation are required for hosted generation. [Release limitations](docs/RELEASE_12.md) · [Operations](deploy/README.md). Public deployment, real billing and final approval remain pending.
 

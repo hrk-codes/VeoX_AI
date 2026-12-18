@@ -1,4 +1,10 @@
-# Security · Local workspace through Stage 12
+# Security · VeoX AI
+
+**Stage 14.** Store each expiring Oracle pre-authenticated URL as a bearer secret. Scope it to a dedicated private bucket. Separate read-only API access from worker read/write access. Never include these URLs in client builds, browser responses or diagnostics. Revoke compromised grants immediately. The free profile blocks Lyria. Verify free provider accounts independently. Credentials cannot prove billing status. Keep test data non-sensitive. Freesound receives a selected music tag and its key. Preview downloads have a host allowlist, no token forwarding and no redirects. See the [pilot setup](docs/STAGE_14.md).
+
+**Stage 13.** [Operating requirements](deploy/README.md) apply before any live use. Hosted requests require authenticated workspace access. Provider use also requires operator permission, hosted configuration and the billing gate. Store the separate AES-256-GCM master key outside PostgreSQL, backups and browser assets. Protect service credentials and worker scratch space. The API accepts microphone audio up to 2 MiB. A submitted instruction or generated script can leave the host only through the configured provider path. Never paste credentials into chat. Removing a key stops new use after the current job releases its in-memory copy. Revoke compromised credentials at the provider.
+
+Review pending production risks including verified account ownership, denial-of-service limits, API object buffering, retention of old revisions and orphaned objects, tenant egress controls, key rotation, billing caps and recovery. A local backup excludes Oracle objects and R2. A matching storage and master-key recovery procedure is necessary before a pilot.
 
 **Local acceptance only.** The existing development PostgreSQL role is elevated. Production startup rejects elevated roles and a worker with direct access to account records. See [release gates](docs/RELEASE_12.md) and [service roles](deploy/roles.sql). No live payment processing is present.
 

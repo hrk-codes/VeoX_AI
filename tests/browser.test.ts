@@ -20,7 +20,7 @@ test('Chrome creates, reopens, downloads and deletes a project through the local
   let projectId: string | undefined;
   try {
     await signIn(page.request);
-    await page.goto(origin, {waitUntil: 'networkidle'});
+    await page.goto(origin+'/#classic', {waitUntil: 'networkidle'});
     const projects = page.getByRole('button', {name: 'Projects', exact: true});
     await page.getByRole('button', {name: 'Production activity'}).click();
     await page.getByText('Worker online', {exact: true}).waitFor();
@@ -118,7 +118,7 @@ test('studio plays the shipped MP4 and synchronizes scene selection, seeking, dr
     };
     const slider = page.getByLabel('Seek frame');
     await signIn(page.request);
-    await page.goto(readConfig().origin);
+    await page.goto(readConfig().origin+'/#classic');
     await page.locator('.card img').nth(2).waitFor();
     await settled();
     assert.deepEqual(await video.evaluate((v: HTMLVideoElement) => [v.videoWidth, v.videoHeight, v.duration]), [1920,1080,10]);
@@ -212,7 +212,7 @@ test('voice prompt records synthetic audio, plays locally and discards it', {tim
     const mutations: string[] = [];
     page.on('request', request => { if (request.method() === 'POST') mutations.push(request.url()); });
     await signIn(page.request);
-    await page.goto(readConfig().origin);
+    await page.goto(readConfig().origin+'/#classic');
     await page.getByLabel('Record a voice prompt').click();
     await page.getByText('Start recording').click();
     await page.getByText('Stop recording').waitFor();
@@ -234,7 +234,7 @@ test('sample stays usable on API failure and retries can restore project access'
     page.setDefaultTimeout(8000);
     await page.route('**/api/projects', route => route.abort());
     await signIn(page.request);
-    await page.goto(readConfig().origin);
+    await page.goto(readConfig().origin+'/#classic');
     await page.getByRole('alert').waitFor();
     await page.getByRole('button', {name: 'Play', exact: true}).click();
     await page.getByRole('button', {name: 'Pause', exact: true}).waitFor();
@@ -282,7 +282,7 @@ test('storyboards open as saved projects, follow the timeline, export and preser
     }
     try {
       await signIn(page.request);
-      await page.goto(origin);
+      await page.goto(origin+'/#classic');
       for (const [category, frames] of [['Educational',450],['Emotional',720],['Commercial',360],['Technical',540]] as const) {
         await button('New storyboard').click();
         await button(category).click();

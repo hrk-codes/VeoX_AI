@@ -1,6 +1,14 @@
 # Architecture proposal · VeoX AI
 
-**Status · Stage 12 local account build, pending final review.**
+**Status · Stage 14 prepared for private setup. Live infrastructure pending.**
+
+## Hosted chat path
+
+The [Stage 13 diagram and source map](docs/STAGE_13.md) cover the default interface. A browser holds a draft and captures audio in memory. Identity and media reads use the Stage 12 session. PostgreSQL stores commands, snapshots, plans, lease state and authenticated ciphertext for user credentials. Hosted workers use a restricted access view to check cloud permission. The [Stage 14 pilot](docs/STAGE_14.md) uses Oracle Object Storage for private normalized art, narration, music, VTT and MP4 under opaque object names. The API resolves assets through the current chat and workspace. No browser filesystem API or user-supplied URL participates.
+
+The Oracle profile requires an explicit free-only switch before processing. It rejects mixed storage and billing settings. Gemini supplies the scene plan and speech. Cloudflare supplies backgrounds. Freesound receives a single allowlisted music keyword. The worker checks license metadata and the preview host and attaches credit to the published film. The existing R2 and paid music configuration is separate. Migration 007 permits a third encrypted credential. Director renders a 1920 × 1080 backing surface for the existing 1280 × 720 design grid.
+
+Only the first uninterrupted request proceeds automatically. A direction revokes the current lease and prepares a revised draft. Export issues a fresh attempt. A late worker can leave unreferenced objects but cannot publish its superseded result. A basic admin heartbeat reports connectivity, without checking model entitlements, configuration parity or playback. The hosted build excludes the classic UI and its media. The hosted API omits classic project and render routes. The worker skips legacy jobs when hosted mode is enabled.
 
 ## Account boundary
 

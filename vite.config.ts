@@ -1,13 +1,25 @@
 import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
 import {loadLocalEnv, localHost, rootDir} from './server/config.ts';
+import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 
 loadLocalEnv();
 
 export default defineConfig({
   root: resolve(rootDir, 'web'),
-  plugins: [react()],
+  publicDir:process.env.VEOX_DIRECTOR_ENABLED==='1'?false:'public',
+  plugins: [react(),{
+    name:'hosted-notices',apply:'build',
+    generateBundle(){
+      if(process.env.VEOX_DIRECTOR_ENABLED==='1'){
+        for(const fileName of ['notices.txt','three-LICENSE.txt']){
+          this.emitFile({type:'asset',fileName,source:readFileSync(resolve(rootDir,'web/public',fileName))});
+        }
+      }
+    },
+  }],
+  define:{__VEOX_HOSTED__:JSON.stringify(process.env.VEOX_DIRECTOR_ENABLED==='1')},
   server: {
     host: localHost,
     port: Number(process.env.WEB_PORT ?? 5173),

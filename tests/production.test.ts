@@ -38,7 +38,7 @@ test('Chrome interrupts a live render, reloads, resumes and plays the verified e
   try {
     if (shots) await mkdir(folder,{recursive:true});
     await signIn(page.request);
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await button('New storyboard').click();
     await page.getByLabel('Video direction').fill('Explain the water cycle to children in 6 seconds. Blue and gold paper cutouts. No narration.');
     const consent = page.getByRole('checkbox',{name:/Produce automatically/});

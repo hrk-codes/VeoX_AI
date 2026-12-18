@@ -18,7 +18,7 @@ test('open soundtrack, edit voice lines, confirm privacy, play and decode a real
   const button=(name:string)=>page.getByRole('button',{name,exact:true});
   try{
     await signIn(page.request);
-    await page.goto(readConfig().origin);
+    await page.goto(readConfig().origin+'/#classic');
     await button('2D studio').click();
     await page.getByLabel('2D direction').fill('A 10 second firefly story');
     await button('Plan film').click();

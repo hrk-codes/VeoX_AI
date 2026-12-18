@@ -46,7 +46,7 @@ export function checkSelection(track:Track,available:Availability){
   if(track.voice!=='none'&&!available[track.voice])throw new MediaError('The selected voice is unavailable. Check configuration and restart the API.');
 }
 
-async function post(label:string,url:string,options:RequestInit,signal:AbortSignal,send:typeof fetch){
+export async function post(label:string,url:string,options:RequestInit,signal:AbortSignal,send:typeof fetch){
   const timeout=AbortSignal.timeout(90000);
   try{
     const response=await send(url,{...options,method:'POST',redirect:'error',signal:AbortSignal.any([signal,timeout])});
@@ -70,20 +70,20 @@ async function post(label:string,url:string,options:RequestInit,signal:AbortSign
     throw new MediaError(label+' request failed. Check connectivity or the response format.');
   }
 }
-function decode(data:unknown){
+export function decode(data:unknown){
   if(typeof data!=='string'||!data.length||/[^A-Za-z0-9+/=]/.test(data))throw new MediaError('Provider returned no usable media.');
   return Buffer.from(data,'base64');
 }
-export function providers(env=process.env,send:typeof fetch=fetch):Providers {
+export function providers(env=process.env,send:typeof fetch=fetch,artSize={width:1280,height:720}):Providers {
   const model='@cf/black-forest-labs/flux-2-klein-4b';
   async function draw(prompt:string,signal:AbortSignal,reference?:Buffer){
     const body=new FormData();
-    body.set('prompt',prompt);body.set('width','1280');body.set('height','720');
+    body.set('prompt',prompt);body.set('width',String(artSize.width));body.set('height',String(artSize.height));
     if(reference)body.set('input_image_0',new Blob([new Uint8Array(reference)],{type:'image/png'}),'reference.png');
     const response=await post('Cloudflare','https://api.cloudflare.com/client/v4/accounts/'+env.CLOUDFLARE_ACCOUNT_ID+'/ai/run/'+model,
       {headers:{Authorization:'Bearer '+env.CLOUDFLARE_API_TOKEN},body},signal,send);
     const bytes=decode(response?.result?.image);
-    return {bytes,usage:{images:1,referenceImages:Number(!!reference),width:1280,height:720}};
+    return {bytes,usage:{images:1,referenceImages:Number(!!reference),...artSize}};
   }
   return {
     art:{model,rights:'FLUX.2 klein 4B weights Apache-2.0. Cloudflare terms apply. Review output and reference rights.',

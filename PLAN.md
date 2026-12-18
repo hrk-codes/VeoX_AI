@@ -16,6 +16,18 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 10 · Multimedia and generative intelligence | Delivered for creative review | Local mix, Cloudflare images and edits, Gemini narration, timed captions and cost evidence |
 | 11 · Optimization, cost intelligence and evaluations | Delivered for review | Verify one-scene regeneration, cost limits, cache integrity, dashboard and evaluation evidence |
 | 12 · Production-grade SaaS | Local build delivered for final review | Verify registration, isolated libraries, simulated billing, quotas, exports and release gates |
+| 13 · Chat-directed animation | Implementation ready for review | [Inspect the blank workspace, progressive scenes, voice and text direction, revision behavior and hosted configuration](docs/STAGE_13.md) |
+| 14 · Private hosted pilot | Implemented and tested in isolation, awaiting accounts | [Oracle Always Free + Neon Free, one-click Full HD](docs/STAGE_14.md) |
+
+## Stage 14 execution plan · 18 December
+
+1. Keep the workspace empty for new users. Update the app mark. Show default duration, landscape format and quality before sending.
+2. Use the existing planning, artwork and speech APIs. Generate a progressive storyboard and transcript, then render at 1920 × 1080 and 30 fps. Show actual frame progress. Protect the last completed film and pause for Export on a revision.
+3. Configure private Oracle object reads and writes with expiring server credentials. Check Neon roles, service settings and rendering dependencies. Require free accounts, fail on quota errors and keep paid services disabled. Use the approved Freesound CC0 instrumental search for private, noncommercial testing only.
+4. Exercise both styles using isolated responses, inspect decoded exports, browser flows, access and failure paths. Document the credentials, setup and evidence.
+5. Live verification requires signed-in accounts, available free capacity, restricted database roles, a private HTTPS endpoint and free provider credentials. Check host readiness before one real test. Stop for review.
+
+Stage 14 covers the private pilot. The owner approved preparation only. Paid hosting and billable generation remain outside the stage.
 
 ## Stage 01 · Review package
 

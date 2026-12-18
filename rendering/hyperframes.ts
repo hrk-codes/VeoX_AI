@@ -73,9 +73,12 @@ function encoderProcess(spec: {fps:number}, tool: string, scratch: string, candi
 }
 
 export class HyperFramesRenderer implements Renderer {
-  async renderFilm(input:unknown, output:string, signal?:AbortSignal) {
+  async renderFilm(input:unknown, output:string, signal?:AbortSignal,picture?:Buffer,
+    onFrames:(count:number)=>Promise<void>=async()=>{}) {
     validateFilm(input);
-    return this.capture(input,await compileFilm(input),output,signal,undefined,input.scenes.some(s=>!!s.world));
+    // Director scenes retain the editor's coordinate system at a higher backing resolution.
+    const size=picture?{...input,width:1920,height:1080}:input;
+    return this.capture(size,await compileFilm(input,picture,size),output,signal,picture?onFrames:undefined,input.scenes.some(s=>!!s.world));
   }
 
   async render(composition: Composition, output: string): Promise<RenderResult> {

@@ -21,7 +21,7 @@ test('2D studio edits, reverse seeks, rejects invalid data and renders the edite
   try{
     if(shots)await mkdir(shots,{recursive:true});
     await signIn(page.request);
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await button('2D studio').click();
     const canvas=page.locator('.film canvas');
     await canvas.waitFor();

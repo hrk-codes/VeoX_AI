@@ -48,23 +48,27 @@ export async function compileHyperFrames(spec: Composition) {
     'body{margin:0;overflow:hidden}main,canvas{display:block}');
 }
 
-export async function compileFilm(film:import('../shared/film.ts').Film) {
+export async function compileFilm(film:import('../shared/film.ts').Film,picture?:Buffer,size:{width:number;height:number}=film) {
   const three=film.scenes.some(s=>s.world);
   const bundle=three?await worldBundle():'';
   const [paint,runtime] = await Promise.all([
     readFile(new URL('../shared/paint.js',import.meta.url),'utf8'),
     readFile(new URL(import.meta.resolve('@hyperframes/core/runtime')),'utf8'),
   ]);
-  const body = '<main data-composition-id="film" data-width="1280" data-height="720" data-start="0" data-duration="'+
-    film.frames/film.fps+'"><canvas id="artboard" width="1280" height="720"></canvas></main>'+
+  const body = '<main data-composition-id="film" data-width="'+size.width+'" data-height="'+size.height+'" data-start="0" data-duration="'+
+    film.frames/film.fps+'"><canvas id="artboard" width="'+size.width+'" height="'+size.height+'"></canvas></main>'+
     '<script type="application/json" id="film">'+json(film)+'</script>';
   const script = paint.replace('export function paintFilm','function paintFilm') + `
-    (() => {
+    (async () => {
       window.__HF_RENDER_CAPTURE_MODE=true;
       window.__HF_EXPORT_RENDER_SEEK_CONFIG={fps:30,fpsSource:'render-options'};
       const data=JSON.parse(document.getElementById('film').textContent);
       const canvas=document.getElementById('artboard');
-      const stage=${three?'VeoXWorld.createStage()':'null'};
+      const stage=${three?'VeoXWorld.createStage(canvas.width,canvas.height)':'null'};
+      ${picture?`const raw=Uint8Array.from(atob('${picture.toString('base64')}'),c=>c.charCodeAt(0));
+      const plate=await createImageBitmap(new Blob([raw],{type:'image/png'}),{imageOrientation:'flipY'});
+      if(stage)data.scenes[0].world.plate=plate;
+      else data.scenes[0].plate=plate;`:''}
       if(stage){
         // All geometry and textures are generated locally. Force readback before the first seek.
         for(const s of data.scenes)if(s.world)stage.draw(s.world,0).toDataURL();
@@ -77,6 +81,7 @@ export async function compileFilm(film:import('../shared/film.ts').Film) {
       }
       window.addEventListener('hf-seek',event=>seek(event.detail.time));
       seek(0);
+      document.documentElement.dataset.loaded='yes';
     })();
   `;
   return privateDocument([bundle,script,runtime].filter(Boolean),body,'body{margin:0;overflow:hidden}main,canvas{display:block}');

@@ -1,5 +1,23 @@
 # Stage 01 · Source investigation
 
+## Stage 14 · Free pilot, 18 December 2026
+
+Reviewed [Oracle free capacity](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), [pre-authenticated requests](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests_topic-To_create_a_preauthenticated_request_for_all_objects_in_a_bucket.htm), [Neon roles](https://neon.com/docs/manage/roles), [free compute](https://neon.com/pricing), [FLUX.2 klein dimensions](https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/), [Workers AI quotas](https://developers.cloudflare.com/workers-ai/platform/pricing/), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [TTS](https://ai.google.dev/gemini-api/docs/speech-generation), [Freesound API authentication](https://freesound.org/docs/api/authentication.html), [search and preview fields](https://freesound.org/docs/api/resources_apiv2.html) and [noncommercial terms](https://freesound.org/docs/api/terms_of_use.html). The API limitation applies separately from CC0 track licenses. No SDK, new dependency or third-party track was bundled. These are documentation checks. No live entitlement was checked.
+
+## Stage 14 · Live connection preparation, 17 December 2026
+
+[Google AI Studio API key setup](https://ai.google.dev/gemini-api/docs/api-key) and the [Gemini pricing table](https://ai.google.dev/gemini-api/docs/pricing#lyria-3) confirm the single-key flow and paid Lyria 3 Clip Preview rate of US$0.04 per song. [Cloudflare Workers AI setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) documents the token and account ID. The [R2 access policy](https://developers.cloudflare.com/r2/api/tokens/#create-api-tokens-via-api) distinguishes bucket-scoped REST credentials from S3 credentials. The [List Objects endpoint](https://developers.cloudflare.com/api/r2/objects/methods/list/) informs the read-only preflight. No new dependencies or live provider checks.
+
+## Stage 13 · Hosted adapter review, 17 December 2026
+
+No package or lockfile changes. The implementation uses the existing Fastify 5.12.9, pg 8.23.1, Ajv 8.20.0, React and React DOM 19.3.1, Three.js 0.187.0, HyperFrames Core 0.10.45, Playwright Core 1.66.0, TypeScript 7.0.2 and Vite 8.4.3. The release check found FFmpeg and ffprobe 9.1. Existing license and distribution gates still apply.
+
+- [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite), [GenerateContent](https://ai.google.dev/api/generate-content) and [audio inputs](https://ai.google.dev/gemini-api/docs/audio) informed structured planning and microphone requests.
+- [Lyria music generation](https://ai.google.dev/gemini-api/docs/music-generation) informed the Interactions request and audio extraction for `lyria-3-clip-preview`. Recheck preview availability and applicable terms before live use. The existing speech and artwork adapters use `gemini-3.8-flash-lite-tts` and `@cf/black-forest-labs/flux-2-klein-4b`.
+- [R2 object upload](https://developers.cloudflare.com/api/r2/objects/methods/put/) and [object retrieval](https://developers.cloudflare.com/api/r2/objects/methods/get/) informed private server-side byte transfer.
+
+This is documentation and contract-test evidence. Live provider access, quota, commercial rights and remote byte transfer remain unverified for this stage.
+
 ## Stage 12 · Release review, 17 December 2026
 
 No new npm packages or external providers. The [build script](scripts/notices.ts) checks installed versions against the lockfile and assembles [license notices](web/public/notices.txt) from installed React and React DOM 19.3.1, Scheduler 0.28.0, Three.js 0.187.0 and HyperFrames Core 0.10.45. The first four carry MIT licenses. The installed HyperFrames Core LICENSE is Apache-2.0 even though its package manifest omits the license field. The API uses Fastify 5.12.9, pg 8.23.1 and Ajv 8.20.0 under MIT. Playwright Core 1.66.0 uses Apache-2.0. Keep the notices with distributions and recheck on every update.

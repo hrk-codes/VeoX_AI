@@ -1,5 +1,21 @@
 # Decision record
 
+**18 December 2026 · Stage 14 · Free private pilot**
+
+The owner approved preparing Oracle Always Free for the API, worker and private objects, with Neon Free for PostgreSQL. Keep total spend at zero. No paid calls, public deployment, account upgrades or new billing terms were approved. Keep the Canvas and Three.js renderer. Target landscape 1920 × 1080 at 30 fps and default to 15–30 seconds. Create a new app logo and export clean films. The owner subsequently selected Freesound CC0 instrumentals for private, noncommercial testing only and will add a Freesound key. This excludes commercial operation under the free API terms. Use Gemini and Cloudflare free projects. Neither hosting account exists yet. A saved mid-generation change still waits for Export.
+
+**17 December 2026 · Stage 14 · Private hosted connection**
+
+The owner asked to start connecting live infrastructure and requested exact instructions for adding API keys. The approved architecture from Stage 13 applies. The runtime account and managed database target have yet to be identified. New hosting commitments and paid generation remain pending. The development database and production secrets stay separate.
+
+The owner then chose zero spend and asked to see the workflow before proceeding with paid setup. Keep live billing disabled. Use the existing isolated integration workflow for review. Oracle Always Free and Neon Free are recommendations, pending owner selection and target availability.
+
+**17 December 2026 · Stage 13 · Chat workspace and hosted generation**
+
+The owner explicitly approved implementing a hosted VeoX API and worker with managed PostgreSQL and object storage, the existing editable Canvas and Three.js renderer, Gemini for planning, speech and voice commands, Cloudflare artwork and a music API. The owner requested English UI and replies, a blank first chat, automatic first generation, scene directions during production and manual adjustments only after completion. The earlier explicit Export choice applies to revised renders. The screenshot supplies layout inspiration only.
+
+Implementation choices within this scope are a private Cloudflare R2 adapter and Gemini API Lyria for instrumental music, keeping user credentials to two provider connections. New chats are separate from the prior studio. Neither live spending, external publication, provisioning, account enablement, a data transfer nor a public launch was approved. None was performed. No new package, subscription or provider agreement was added. [Stage 13 review](docs/STAGE_13.md)
+
 **15 December 2026 · Research, foundation and rendering proof**
 
 On 15 December 2026 the user authorized “start stage 2 build with same simple flowchart and description”, then “start stage 3. after build this. give the whole flowchart till now ith appropriate tech stack”. This authorization covers local development and the rendering proof.

@@ -1,5 +1,19 @@
 # Release and recovery runbook
 
+For the current pilot, follow the [Oracle and Neon setup](../docs/STAGE_14.md). Migrate through 007. Supply a separate Oracle bucket request URL for each role. Keep billing at zero. Set the free-only flag after checking the plans. The following R2 and Lyria instructions describe the earlier profile and do not apply to this pilot.
+
+## Stage 13 · Hosted chat profile
+
+The following is configuration guidance for an approved pilot. No remote service or budget has been activated. The [review guide](../docs/STAGE_13.md) covers development and verification without any provider secrets.
+
+1. Use the restricted database identities, HTTPS origin, API session secret, proxy and runtime tools below. Apply migration 006 on a backed-up managed PostgreSQL instance and apply [the grants](roles.sql). The `director_access` view exposes only workspace identifiers and cloud eligibility to the worker. The API and worker share the database and private object bucket. The shared local media volume requirement below applies to the older studio. The current config parser still requires an absolute private `ASSET_ROOT` in production. Keep temporary worker directories private and disposable.
+2. Build with `VEOX_DIRECTOR_ENABLED=1` and run `npm.cmd run check:release` with the same flag. Verify that no sample videos are packaged. Set this flag on both production services with `NODE_ENV=production`. Never include storage tokens or production database secrets in the frontend build process.
+3. Inject the same independent `VEOX_DIRECTOR_MASTER_KEY` into both services using a secret manager. Generate 32 random bytes represented by 64 hex characters. Keep an independently protected recovery copy. Changes require re-encryption of existing credential rows. Also inject `VEOX_R2_ACCOUNT_ID`, `VEOX_R2_BUCKET` and a least-privilege `VEOX_R2_TOKEN` for private reads and writes. These settings are separate from each user's Cloudflare Workers AI token.
+4. Keep `VEOX_DIRECTOR_ALLOW_BILLING` unset or zero. A trusted administrator must separately enable the intended account with the existing cloud access process. This allows credential setup. Users add a Gemini key and a Cloudflare account ID and AI token through the authenticated connections panel. Do not request secrets over chat. No local speech or illustration fallback is active. Only after explicit authorization for billable use, verification of provider terms and spending controls would both services use a value of 1. One send can then start multiple provider requests automatically.
+5. Check HTTPS sessions, tenant boundaries, worker heartbeat, one-shot cancellation, private playback ranges, provider access and logs on the target environment. The older subscription simulator does not cap these provider costs. Configure external quotas before enabling calls. Back up PostgreSQL and object storage together and verify restore using the separately held encryption key. Establish object retention and deletion, including unattached uploads after interruption. The local backup utility does not cover hosted objects.
+
+## Stage 12 · Compatibility profile
+
 ## Local release rehearsal
 
 Use Node 24, npm, a private PostgreSQL database, Chrome or Edge with sandbox support, and FFmpeg with libx264 plus ffprobe. Keep the pinned development dependencies on rendering hosts. The runtime uses Playwright Core, HyperFrames Core and Vite for trusted 3D compilation. Windows speech and Zira require Windows components. The [development setup](../README.md) initializes PostgreSQL. For an existing installation stop the old studio before changing dependencies or taking a snapshot.

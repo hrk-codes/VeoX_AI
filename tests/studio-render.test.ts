@@ -16,7 +16,7 @@ test('Export renders the trusted study through Fastify, downloads it and plays t
     const page = await browser.newPage();
     const origin = readConfig().origin;
     await signIn(page.request);
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await page.getByRole('button', {name: 'Export'}).click();
     const response = page.waitForResponse(r => r.url().endsWith('/api/study/render'), {timeout: 220000});
     await page.getByText('Render sample again').click();

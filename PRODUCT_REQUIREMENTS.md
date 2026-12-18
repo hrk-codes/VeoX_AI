@@ -1,5 +1,11 @@
 # Product requirements · VeoX AI
 
+## Current user flow · 18 December 2026
+
+[Private pilot](docs/STAGE_14.md) · Aim for 15–30 seconds in landscape at 1080p and 30 fps. Use the new VeoX mark in the product only. Show scene progress and credit CC0 music in the workspace. Operate on verified free plans for private noncommercial testing only. Wait for Export after a saved revision.
+
+The [Stage 13 acceptance walkthrough](docs/STAGE_13.md) takes precedence for the main route. Open a blank account-scoped chat with no sample, upload dependency or local video library. Use a single direction for a complete 2D or 3D animation with visuals, spoken script, transcript and music. Show individual illustrations and progress. Allow typed and reviewed spoken directions during generation. Keep manual adjustments locked until completion. Revisions wait for Export. The subscription simulator belongs to the older studio. Live provider quality remains an acceptance gap until a separately authorized pilot.
+
 **Intent supplied by the user.** Build a human-controlled AI video-production service for professional 2D and 3D output, directed through text and voice. Automation should reduce repetitive work and leave the user in control of creative decisions. Preserve quality while avoiding unnecessary computation.
 
 ## Proposed product behavior

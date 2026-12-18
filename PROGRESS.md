@@ -1,6 +1,30 @@
-# Progress · 17 December 2026
+# Progress · 18 December 2026
 
-**Stage 12 delivered for local review.**
+**Stage 14 · Ready for private account setup. Live verification pending.**
+
+The owner selected Oracle Always Free, Neon Free, Gemini, Cloudflare and Freesound for private noncommercial testing. [Setup, source map and reproduction](docs/STAGE_14.md). Implemented the Oracle adapter, free-only activation, encrypted music credentials via migration 007, CC0 search and track credit, Full HD art requests, 1080p capture, frame progress and app-only logo. The migration ran only in isolated tests. No external credentials, live migration, deployment or generation calls were used.
+
+Hosted build and typecheck passed. The browser check, 3 Director checks, 4 film checks, 4 world checks, 5 media checks and 19 foundation checks passed. Updated an outdated 3D stage call assertion and enabled development FFmpeg path loading for media tests after initial failures. The hosted bundle excluded sample video. FFprobe decoded 60 and 450 frames at 1920 × 1080 and 30 fps, with AAC and one or three caption cues. Simulated providers supplied the content. The renderer used this machine’s Intel GPU. Interrupted worker output was discarded and explicit Export was required. Dry API and worker settings passed with placeholders. Mixed billing and missing settings failed as intended. Development health returned both services online. Live accounts have not been created. Remote performance, provider output and free entitlement are unverified.
+
+## 17 December 2026
+
+**Stage 14 started. Hosted connection pending.**
+
+## Stage 14 · Private cloud pilot
+
+The owner authorized starting cloud connection work. The workspace currently has a loopback PostgreSQL connection and no hosted runtime or R2 credentials available. [Setup and API key steps](docs/STAGE_14.md) are ready. The new hosted preflight passed dry configuration checks and reported deliberate connection failures without revealing secrets. The development API and worker are online. No live migration, storage write or billable call has run.
+
+## Stage 13 · Chat-directed video
+
+[Walkthrough, source map, tests and screenshots](docs/STAGE_13.md) · [Hosted configuration](deploy/README.md)
+
+The new default route opens a blank composer. Email sessions scope chats, new provider connections and private media. The worker plans scenes, publishes illustrations progressively and renders the first video automatically. Voice and text changes supersede pending work. Revised renders wait for Export. Manual controls unlock after completion. The earlier workspace remains at `/#classic` in the compatibility build only.
+
+The 17 December 2026 development snapshot `2026-12-17T16-19-42-902Z` passed a restore check with five migrations, zero projects, zero production runs and zero asset files. Migration 006 was then applied. The restarted preview returned HTTP 200 at the root, HTTP 401 for anonymous chats and online database and worker status.
+
+Verification passed for both builds, 19 foundation checks, 6 account checks, 15 browser checks and the Director integration test. The latter used test doubles for providers and storage with real PostgreSQL, Chrome, WebGL and FFmpeg. Two earlier classic playback timeouts cleared after removing the Suspense boundary from the classic editor. Visual review caught a camera offset, now covered by a decoded pixel assertion. The older study export played successfully but differed from its tracked MP4 at the byte level. The compatibility build retains its large Three.js chunk warning.
+
+The hosted bundle contains no sample video. Release checks found six migrations and no configured secret values in text assets. Development still uses HTTP and an elevated PostgreSQL role. No paid provider calls, hosting, data transfer to a production environment, GitHub push or public release. Stop for review before any pilot.
 
 ## Stage 12 · Production SaaS preparation
 

@@ -33,7 +33,7 @@ $s.Dispose()`],{windowsHide:true,maxBuffer:2000000});
         const origin = readConfig().origin;
         const button = (name: string) => page.getByRole('button',{name,exact:true});
         await signIn(page.request);
-        await page.goto(origin);
+        await page.goto(origin+'/#classic');
         await button('Record a voice prompt').click();
         await button('Start recording').click();
         await button('Stop recording').waitFor();

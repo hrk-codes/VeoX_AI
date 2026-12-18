@@ -355,6 +355,9 @@ export function paintFilm(canvas,film,frame,drawWorld) {
   function scene(s,f) {
     const p=f/(s.frames-1),t=f/30;
     rect(0,0,W,H,s.background);
+    if(s.plate){
+      c.save();c.translate(0,H);c.scale(1,-1);c.drawImage(s.plate,0,0,W,H);c.restore();
+    }
     if(s.world)c.drawImage(drawWorld(s.world,p),0,0,W,H);
     at(640,360,1,0,()=>tween(s.camera.from,s.camera.to,smooth(p),()=>{
       c.translate(-640,-360);
@@ -368,6 +371,7 @@ export function paintFilm(canvas,film,frame,drawWorld) {
           if(l.enter==='pop'){const z=out(q)+sin(q*PI)*.1;c.scale(z,z)}
           switch(l.kind){
             case 'type':
+              if(s.plate||s.world?.plate){c.shadowColor='#12141A';c.shadowBlur=9;c.shadowOffsetY=2}
               if(s.world?.environment.kind==='desert'){
                 c.shadowColor='#221223';c.shadowBlur=8;c.shadowOffsetY=2;
                 c.globalAlpha*=smooth((l.end-f)/15);

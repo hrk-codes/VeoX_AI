@@ -2,7 +2,7 @@
 .account-loading{place-items:center}
 .entry{grid-template-columns:55fr 45fr}
 .entry-visual{margin:18px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,72px);border-radius:18px;
- background:linear-gradient(180deg,#1411248a,transparent 35%,transparent 59%,#120d19d9),url(/sun-gate.jpg) center/cover}
+ background:linear-gradient(180deg,#1411248a,transparent 35%,transparent 59%,#120d19d9),var(--classic-cover,none) center/cover}
 .entry-label,.entry-caption span,.library-badge{color:var(--mint);font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.15em}
 .entry-caption h2{font-size:clamp(30px,4vw,64px);letter-spacing:-.06em;margin:6px 0}
 .entry-caption small,.entry-caption span{color:#f4dfcf}

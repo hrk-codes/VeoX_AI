@@ -37,7 +37,7 @@ test('WebGL preview, reverse seeks, material edits, orbit, hybrid layers, MP4 pi
   try{
     if(shots)await mkdir(shots,{recursive:true});
     await signIn(page.request);
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await button('3D studio').click();
     await page.getByText(/triangles/).waitFor();
     const shotsList=page.locator('.world .film-scenes button');

@@ -18,7 +18,7 @@ test('registration, library, workspace switch, simulated upgrade, sign out and r
     if(process.env.VEOX_ACCOUNT_SHOTS)await page.screenshot({path:process.env.VEOX_ACCOUNT_SHOTS+'/'+name+'.png'});
   }
   try{
-    await page.goto(origin);
+    await page.goto(origin+'/#classic');
     await button('Create account').click();
     await page.getByLabel('Display name').waitFor();
     await capture('register');

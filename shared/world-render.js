@@ -221,8 +221,14 @@ function study(world,room){
   }else{
     scene.environment=room;scene.environmentIntensity=.82;
     scene.background=new T.Color(env.sky);
+    if(world.plate){
+      const backdrop=new T.Texture(world.plate);
+      backdrop.colorSpace=T.SRGBColorSpace;backdrop.needsUpdate=true;scene.background=backdrop;
+    }
     scene.fog=new T.Fog(env.sky,9,22);
-    const floor=mesh(scene,new T.PlaneGeometry(96,96),mat(env.ground,0,.84),0,-1.016,0);
+    // An illustrated background already includes its own ground plane.
+    const ground=world.plate?new T.ShadowMaterial({opacity:.25}):mat(env.ground,0,.84);
+    const floor=mesh(scene,new T.PlaneGeometry(96,96),ground,0,-1.016,0);
     floor.rotation.x=-Math.PI/2;floor.castShadow=false;
     const ao=texture(256,256,c=>{
       const g=c.createRadialGradient(128,128,10,128,128,128);
@@ -230,7 +236,7 @@ function study(world,room){
       c.fillStyle=g;c.fillRect(0,0,256,256);
     });
     const shadow=mesh(scene,new T.PlaneGeometry(4.6,1.96),new T.MeshBasicMaterial({map:ao,transparent:true,depthWrite:false}),0,-1.012,0);
-    shadow.rotation.x=-Math.PI/2;shadow.castShadow=false;
+    shadow.rotation.x=-Math.PI/2;shadow.castShadow=false;shadow.visible=!world.plate;
     place(scene,new T.DirectionalLight('#FFEDC0',2.7),3,2,-4);
   }
   const maps=new Map();
@@ -278,9 +284,9 @@ function disposeScene(scene){
   if(scene.background?.isTexture)resources.add(scene.background);
   for(const resource of resources)resource.dispose();
 }
-export function createStage(){
+export function createStage(width=1280,height=720){
   const renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});
-  renderer.setSize(1280,720,false);
+  renderer.setSize(width,height,false);
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFShadowMap;
   renderer.toneMapping=T.ACESFilmicToneMapping;

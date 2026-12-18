@@ -1,3 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32">
-  <path fill="#65e2c4" d="M0 3h9l10 17-5 8zM13 3h9l-4.5 8zM26 3h10L20 30h-5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58" fill="none">
+  <defs>
+    <linearGradient id="fold" x1="13" y1="8" x2="34" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B3FFDF"/><stop offset="1" stop-color="#26B69E"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="55" y1="6" x2="30" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ADFFF4"/><stop offset=".6" stop-color="#6FE7CF"/><stop offset="1" stop-color="#40C4AD"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M3 9a3 3 0 0 1 2.6-4.5H16a7 7 0 0 1 6.1 3.6L39 39l-6 14H29a6 6 0 0 1-5.1-3Z"/>
+  <path fill="#126858" d="m22 46 10-20 7 13-6 14h-4a6 6 0 0 1-5.1-3Z"/>
+  <path fill="url(#wing)" d="M24 50c2.1.6 3.2-.7 4.4-3L45 8.2a6 6 0 0 1 5.6-3.7h8.1a3 3 0 0 1 2.6 4.5L40.5 49a8 8 0 0 1-7.1 4.3h-4.1A6 6 0 0 1 24 50Z"/>
+  <path fill="#FFCC91" d="M29 5.6a1.5 1.5 0 0 1 2.3-1.3l9 5.5a1.5 1.5 0 0 1 0 2.6l-9 5.5a1.5 1.5 0 0 1-2.3-1.3Z"/>
 </svg>

@@ -61,8 +61,8 @@ test('invalid geometry, scripts, unbounded textures, lighting, camera and unorde
 test('trusted local bundle is used only for 3D and the sandbox stays offline',async()=>{
   const two=await compileFilm(await planFilm(directions.moon));
   const three=await compileFilm(planWorld(worldDirections.product));
-  assert.ok(!two.includes('VeoXWorld.createStage()'));
-  assert.ok(three.includes('VeoXWorld.createStage()'));
+  assert.ok(!two.includes('VeoXWorld.createStage('));
+  assert.ok(three.includes('VeoXWorld.createStage(canvas.width,canvas.height)'));
   assert.match(three,/connect-src 'none'/);
   assert.doesNotMatch(three,/<script\s+src=/);
 });
