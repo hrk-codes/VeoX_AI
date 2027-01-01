@@ -21,9 +21,9 @@ const ideas=[
 ] as const;
 
 const cartoonIdeas=[
-  ['spark','Elephant at the river','An elephant sprays water from its trunk. The water splashes all around.'],
-  ['spark','Playful puppy','A small brown puppy runs across a sunny meadow and jumps with joy. 8 seconds.'],
-  ['spark','Cat at night','A white cat walks along a moonlit village street, looks up at the moon and calls.'],
+  ['spark','Three elephants, one ball','Three baby elephants play with a big red ball in a green meadow.'],
+  ['spark','The big catch','A man in a straw hat fishes from a wooden pier. He pulls hard and a big orange fish jumps out of the pond.'],
+  ['spark','Kingfisher','A blue kingfisher flies over a quiet river at sunrise, dives with a splash and flies up with a small fish.'],
 ] as const;
 
 export function Director({account,signIn,signOut,initialPrompt,initialStyle,remember}:Props){
@@ -166,12 +166,12 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
   }
   const matches=list.filter(c=>(panel!=='My videos'||c.editable)&&c.title.toLowerCase().includes(filter.trim().toLowerCase()));
   const cards=chat?.scenes.map((s,i)=><article className="vx-scene" key={s.id} id={'scene-'+s.id} data-selected={target===s.id}>
-    {s.preview?<img src={s.preview} alt={s.title}/>:working&&<div className="vx-wait"><Icon name="board" size={24}/>Awaiting artwork</div>}
-    <div><small>Scene {String(i+1).padStart(2,'0')} · {s.seconds}s</small><h3>{s.title}</h3>
+    {s.preview?<img src={s.preview} alt={s.title}/>:working&&<div className="vx-wait"><Icon name="board" size={24}/>{cartoon?'Being made':'Awaiting artwork'}</div>}
+    <div><small>{cartoon?'Shot':'Scene'} {String(i+1).padStart(2,'0')} · {s.seconds}s</small><h3>{s.title}</h3>
       <p>{s.transcript}</p>
       {s.appearance.text&&<small>On screen · {s.appearance.text}</small>}
       {s.locked? <small>Locked</small>:<div className="vx-tools">
-        <button disabled={busy} onClick={()=>focusScene(s.id)}><Icon name="chat" size={15}/>Direct scene</button>
+        <button disabled={busy} onClick={()=>focusScene(s.id)}><Icon name="chat" size={15}/>{cartoon?'Change this shot':'Direct scene'}</button>
         {editable&&!chat.cartoon&&<button disabled={busy} onClick={()=>{select(s.id);show('Edit scene');}}>
           <Icon name="sliders" size={15}/>Edit</button>}
       </div>}
@@ -184,7 +184,7 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
       onChange={e=>write(e.target.value)}
       placeholder={scene?'What should change in this scene?':chat?(cartoon?'Describe a change…':'Describe a change or add another scene…'):'Describe the video you want to make…'}/>
     <div className="vx-tools">
-      {chat||cartoon?<small>{chat?(cartoon?'Cartoon':chat.style)+' · Revision '+revision:'Cartoon · one four-legged animal'}</small>:<div className="vx-style" aria-label="Animation style">
+      {chat||cartoon?<small>{chat?(cartoon?'Cartoon':chat.style)+' · Revision '+revision:'Cartoon · any subject, in any language'}</small>:<div className="vx-style" aria-label="Animation style">
         {styles.map(s=><button key={s} disabled={busy} onClick={()=>choose(s)} aria-pressed={style===s}>
           <Icon size={16} name={s==='2D'?'board':s==='3D'?'cube':'spark'}/>{s}</button>)}
       </div>}
@@ -234,7 +234,7 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
           {composer}
           <small className="vx-format">{setup?.preview
             ?(setup.preview==='gemini'?'Gemini planning + local render':'Local preview · No keys needed')+' · 1080p · 4s'
-            :'1080p · 30 fps · Landscape · '+(cartoon?'4–15s, 8s by default':'15–30s by default')}</small>
+            :(cartoon?'1080p · 24 fps · Landscape · ':'1080p · 30 fps · Landscape · ')+(cartoon?'up to 15s':'15–30s by default')}</small>
           <div className="vx-ideas">{(cartoon?cartoonIdeas:ideas).map(([icon,label,value])=><button key={label} disabled={busy}
             onClick={()=>{write(value);choose(cartoon?'Auto':icon==='cube'?'3D':icon==='spark'?'2D':'Auto');input.current?.focus();}}>
             <Icon name={icon} size={16}/>{label}</button>)}</div>
@@ -247,11 +247,11 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
             {m.role==='assistant'&&<img src={mark} alt="VeoX"/>}<span>{m.text}</span>
           </div>)}
           <div className="vx-status" role="status">{working&&<i/>}{chat.status==='rendering'?chat.tasks[2].name:
-            (working&&chat.preview?chat.tasks.find(t=>t.state==='running')?.name:undefined)??titles[chat.status]}</div>
+            (working&&(chat.preview||chat.cartoon)?chat.tasks.find(t=>t.state==='running')?.name:undefined)??titles[chat.status]}</div>
           {chat.error&&<p role="alert">{chat.error}</p>}
           {cards}
           {chat.video&&<>
-            {chat.status!=='complete'&&<small>Previous export · This video excludes your latest changes.</small>}
+            {chat.status!=='complete'&&<small>{cartoon?'Film before your last change':'Previous export · This video excludes your latest changes.'}</small>}
             <video key={chat.video} controls playsInline src={chat.video} aria-label="Completed film" onLoadedMetadata={()=>bottom.current?.scrollIntoView({block:'end'})}>
               {chat.captions&&<track default kind="captions" src={chat.captions} srcLang="en"/>}
             </video>
@@ -263,10 +263,11 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
         </div></section>
         <div className="vx-dock">
           <div className="row">
-            <small>{working?'A saved change stops this render. Export the revision when ready.':chat.status==='draft'?'Changes saved. Choose Export to render.':'Select a scene or describe your change below.'}</small>
+            <small>{cartoon?(working?'You can send a change now. It starts the work again from there.':chat.status==='complete'?'Write a change below and VeoX makes the film again.':'Try again goes on from the finished parts.'):
+              working?'A saved change stops this render. Export the revision when ready.':chat.status==='draft'?'Changes saved. Choose Export to render.':'Select a scene or describe your change below.'}</small>
             {working?<button className="button" disabled={busy} onClick={()=>submit({kind:'cancel'})}>Stop</button>:
               chat.status!=='complete'&&<button className="button primary" disabled={busy||!!text}
-                onClick={()=>submit({kind:'export'})}>Export</button>}
+                onClick={()=>submit({kind:'export'})}>{cartoon?'Try again':'Export'}</button>}
           </div>
           {error&&<p role="alert">{error}</p>}{composer}
         </div>
@@ -275,11 +276,11 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
     {chat&&inspect&&<aside className="vx-inspect">
       <div className="row"><h2>Production</h2><button aria-label="Close production" onClick={()=>setInspect(false)}><Icon name="close"/></button></div>
       <h4>Background tasks</h4>
-      {chat.scenes.length>0&&<small className="vx-count">{chat.scenes.filter(s=>s.preview).length} of {chat.scenes.length} {cartoon?'scene':'illustrations'} ready · {+chat.scenes.reduce((n,s)=>n+s.seconds,0).toFixed(1)}s</small>}
+      {chat.scenes.length>0&&<small className="vx-count">{chat.scenes.filter(s=>s.preview).length} of {chat.scenes.length} {cartoon?'shots':'illustrations'} ready · {+chat.scenes.reduce((n,s)=>n+s.seconds,0).toFixed(1)}s</small>}
       {chat.tasks.map((t,i)=><div className="vx-task" key={i} data-state={t.state}>
         <Icon name={t.state==='done'?'check':t.state==='running'?'activity':'clock'}/>{t.name}<small>{t.state}</small>
       </div>)}
-      <h4>Scene transcript</h4>
+      <h4>{cartoon?'Shots':'Scene transcript'}</h4>
       {chat.scenes.map((s,i)=><button className="vx-line" key={s.id} disabled={s.locked} onClick={()=>focusScene(s.id)}>
         <small>{i+1}</small><span>{s.transcript||s.title}</span></button>)}
     </aside>}

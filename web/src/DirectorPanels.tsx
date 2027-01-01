@@ -30,7 +30,7 @@ export function Connections({setup,workspace,update}:{setup?:Setup;workspace:str
     <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get a Gemini API key</a>
   </>;
   return <>
-    <p>{setup?.cartoon?'This studio runs on your computer. It reads your free Gemini and Cloudflare keys from the .env file. Your prompts and pictures go to those two services. Keep billing off.':setup?.available?'Connect the services for this workspace. Enter keys only in the secure fields below.':'This workspace needs cloud access to create a video.'}</p>
+    <p>{setup?.cartoon?'This studio runs on your computer with free services. Keys stay in the .env file. Prompts go to Gemini, drawings to Cloudflare, and the opening picture of a shot to the free video model. Keep billing off.':setup?.available?'Connect the services for this workspace. Enter keys only in the secure fields below.':'This workspace needs cloud access to create a video.'}</p>
     {setup?.pilot&&<>
       <p>Use a Gemini key for planning, speech and voice input. For images, enter your Cloudflare account ID and Workers AI token as ID:token. Music uses a Freesound API key.</p>
       <label className="vx-confirm"><input type="checkbox" checked={confirmed} onChange={e=>confirmFree(e.target.checked)}/>
@@ -38,6 +38,7 @@ export function Connections({setup,workspace,update}:{setup?:Setup;workspace:str
     </>}
     {setup?.available&&!setup.pilot&&!setup.cartoon&&<p>One Gemini key covers planning, speech, voice input and Lyria. Enter Cloudflare as account ID:token. Saved keys are encrypted. Providers may charge for generation and transcription.</p>}
     {(!setup||setup.message)&&<p className="vx-note">{setup?.message??'Checking the studio API…'}</p>}
+    {setup?.video&&<div className="vx-connection"><div className="row"><strong>video model</strong><small>{setup.video}</small></div></div>}
     {setup?.connections.map(c=><div className="vx-connection" key={c.service}>
       <div className="row"><strong>{c.service}</strong>
         <small>{c.provider} · {c.connected?'Configured':'Setup required'}</small></div>
