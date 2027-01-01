@@ -96,7 +96,7 @@ Adjusted the camera framing, terrain and caption contrast after reviewing early 
 
 ## Stage 08 · Advanced 2D production
 
-The [2D studio](history/STAGE_08.md) uses one frame-based drawing implementation for browser previews and HyperFrames export. Each of three silent 1280 × 720 films passed FFmpeg decoding, timestamp checks and Chrome playback. Each contained 900 distinct frames over 30 seconds. The [files and measurements](stage-08) include prompt data, source compositions, performance logs and decoded frames.
+The [2D studio](history/STAGE_08.md) uses one frame-based drawing implementation for browser previews and HyperFrames export. Each of three silent 1280 × 720 films passed FFmpeg decoding, timestamp checks and Chrome playback. Each contained 900 distinct frames over 30 seconds. The [files and measurements](history/stage-08) include prompt data, source compositions, performance logs and decoded frames.
 
 The first ad proof placed fruit behind the lettering. Revised the fruit positions and final spacing before encoding. A browser test initially timed out looking for the Layer selector. The explicit accessible name and role-based check resolved this. Existing project and production tests still passed. The active studio was restarted after confirming zero running or queued productions. No migration or dependency change was needed.
 
