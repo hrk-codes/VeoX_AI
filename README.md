@@ -1,153 +1,97 @@
 # VeoX AI
 
-**Stage 15 · Cartoon engine** · Type one sentence, get a drawn, moving 2D cartoon with sound. [How it works, limits and evidence](docs/history/STAGE_15.md) · [Rules for coding agents](AGENTS.md)
+**Type one sentence. Get a short, drawn, moving film with sound.**
 
-```powershell
-.\scripts\postgres.ps1 -Action Start
-npm.cmd run dev
+VeoX is an open, self-hosted take on text-to-video studios such as Higgsfield, built only from free services and open models. It runs on an ordinary laptop without a graphics card. You write in any language, for example *"3টে হাতি একসাথে বল নিয়ে খেলা করছে"* (three elephants play with a ball), and VeoX writes the script, draws the cast, checks the drawings, animates every shot and mixes the sound.
+
+<!-- demo -->
+
+## What makes it different
+
+- **It counts.** If you ask for three elephants and a ball, a script without three elephants and a ball is refused before anything is drawn. Every drawing is looked at again and redrawn when something is missing.
+- **It has its own animation engine.** Each character is drawn once, then redrawn in the poses the story needs. VeoX cuts the drawings out, adds the frames in between, and moves them with walking, flying, throwing, bouncing, splashing and a camera.
+- **It uses a real video model while free time lasts.** Shots go to the open model LTX-2.5 on Hugging Face's free shared GPUs first. When that quota is used up, VeoX's own engine makes the rest, so there is always a film.
+- **It is honest.** VeoX tells you which engine made which shot and what it cannot show.
+- **You direct by chat.** "Make it night", "make the ball blue": only the parts that change are made again.
+
+## How a sentence becomes a film
+
+```mermaid
+flowchart LR
+  A[Your sentence<br/>any language] --> B[Gemini writes<br/>script, cast, shots]
+  B --> C{Everybody<br/>there?}
+  C -- no --> B
+  C -- yes --> D[FLUX.2 draws<br/>cast and places]
+  D --> E{Gemini looks:<br/>any fault?}
+  E -- yes --> D
+  E -- no --> F{Free video<br/>time left?}
+  F -- yes --> G[LTX-2.5<br/>animates the shot]
+  F -- no --> H[VeoX engine: poses,<br/>cut-outs, in-betweens]
+  G --> I[Music, effects,<br/>1080p film]
+  H --> I
 ```
 
-Open http://127.0.0.1:5173. The `.env` file needs `GEMINI_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Run `npm.cmd run cartoon:setup` once. It says which of them is missing and prints no key. Today the engine animates one four-legged animal for 4 to 15 seconds.
+Gemini only ever returns data. VeoX checks that data and never runs code written by a model. [How the engine works](docs/ENGINE.md)
 
-**Stage 14 · [Free private pilot setup](docs/history/STAGE_14.md)** · Oracle Always Free, Neon Free and the three credential fields. The 1080p export workflow passed isolated checks. Account setup and live generation are pending. Use migration 007 for hosted music keys. Private noncommercial use only.
+## Built with
 
-**Stage 13 · Chat-first animation** · [Open the development preview](http://127.0.0.1:5173/) · [Flowchart, screenshots, checks and limitations](docs/history/STAGE_13.md) · [Hosted configuration](deploy/README.md)
+| Part | Used here | Cost |
+|---|---|---|
+| Script, checks | Google Gemini Flash-Lite | free tier |
+| Drawings | FLUX.2 klein 4B on Cloudflare Workers AI | free tier, about 80 drawings a day |
+| Video model | [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) through its public Space | free quota, or your own server |
+| Frames in between | [RIFE ncnn Vulkan](https://github.com/TNTwise/rife-ncnn-vulkan) on the laptop's own graphics chip | free, local |
+| Cutting, movement, camera, effects, music | VeoX engine (Python, NumPy, OpenCV, FFmpeg) | free, local |
+| Studio | React, Fastify, PostgreSQL, TypeScript | free, local |
 
-New accounts open a blank workspace. Use **Sign in → Create account** and **API connections**. The development preview blocks generation and accepts no real keys. Migration 006 adds separate chat state without importing older media. The initial request can generate a full film when configured. Sending changes during generation creates a revision that waits for Export. Provider spending, live deployment and subscriptions remain disabled.
+## Run it
 
-## Earlier studio releases
-
-The instructions below describe the compatibility studio at `/#classic` in development and the default test build.
-
-**Stage 12 ready for local review** · [Sign in, verify and follow the flowchart](docs/history/STAGE_12.md) · [Release report](docs/history/RELEASE_12.md) · [Deployment and recovery](deploy/README.md)
-
-New accounts use private workspaces. Click the initial in the header or open **Settings → Workspace and account**. Billing is simulated. No new credentials are required for local work. On a Stage 11 upgrade, stop the API and worker, back up local data and run `npm.cmd run db:migrate` before starting. Migration 005 was applied to this development installation.
-
-**Stage 11** · [Walkthrough and flowchart](docs/history/STAGE_11.md) · [Dashboard](docs/history/stage-11/dashboard.png) · [Costs](docs/COST_MODEL.md) · [Evaluations](docs/EVALS.md)
-
-Open **Settings → Costs & performance** for the measured example, your workspace counters and creative review. Run `npm.cmd run eval:production` offline to verify the evidence or `npm.cmd run bench:production` with PostgreSQL running to repeat the experiment. No new environment settings or dependencies since Stage 10.
-
-**Stage 10** · [Play the Cloudflare and Gemini film](docs/history/stage-10/cloud/firefly.mp4) · [Provider setup, flowchart and verification](docs/history/STAGE_10.md) · [Local narrated sample](docs/history/stage-10/firefly.mp4)
-
-Run `npm.cmd run verify:media` to verify the delivered video offline, including audio, timestamps and captions.
-
-Open **Soundtrack & AI visuals** under a film or a completed storyboard export. Select a voice, edit each narration line and choose music, effects or subtitles. Create a separate mix and save its video, captions and usage report. Local testing requires Windows Zira and FFmpeg. Run `npm.cmd run media:status` to check provider settings without printing secrets. Credentials alone do not start generation.
-
-Open **3D studio** in the header or **Projects → Open 3D studio** on a phone. Drag the preview to orbit a model, select **2D layers** to edit titles, then **Render MP4**. Download JSON before closing to keep the editable data. This local editor requires WebGL 2 and uses a limited English planner.
-
-[Stage 09 walkthrough and flowchart](docs/history/STAGE_09.md) · [Form 35](docs/history/stage-09/product.mp4) · [The Sun Gate](docs/history/stage-09/journey.mp4)
-
-Open **2D studio** from the header, or **Projects → Open 2D studio** on a phone. Pick a film, select a scene and layer, and preview the changes. **Render MP4** produces a local silent 1280 × 720 video. **Download JSON** keeps a copy of your editable composition. Closing the editor discards its in-memory edits.
-
-[Stage 08 walkthrough](docs/history/STAGE_08.md) · [Moon phases](docs/history/stage-08/moon.mp4) · [ZEST](docs/history/stage-08/zest.mp4) · [Little hellos](docs/history/stage-08/glow.mp4)
-
-Choose **New storyboard → Educational → Create storyboard** to turn a prompt into a saved scene plan. You can also transcribe a short recording locally and correct the text first. The default planner is a labeled development fixture. Open a scene card to edit its direction, save a PNG, regenerate, or approve it. **History** shows prior versions and feedback. Use **Export** for JSON or a local, silent MP4. Manual and assisted production require approved previews. For a new project, **Produce automatically → Create video** explicitly authorizes illustrated motion and export for that storyboard at a $0 external limit.
-
-[Stage 07 production and recovery walkthrough](docs/history/STAGE_07.md) · [Play the verified export](docs/history/stage-07/demo.mp4) · [See live progress](docs/history/stage-07/live.png)
-
-[Stage 06 review walkthrough](docs/history/STAGE_06.md) · [Compare the verified previews](docs/history/stage-06/after.png)
-
-[Stage 05 walkthrough and flowchart](docs/history/STAGE_05.md) · [Four example storyboards](docs/EVALS.md) · [Studio tour](docs/history/STAGE_04.md) · [Design](docs/DESIGN.md) · [Foundation](docs/history/STAGE_02.md) · [Renderer](docs/history/STAGE_03.md)
-
-![One edited preview between approved scenes](docs/history/stage-06/after.png)
-
-## Start on Windows
-
-Upgrading a Stage 08 installation? Stop that studio with **Ctrl+C**, then run `npm.cmd ci` once for Three.js. Stage 09 has no new migration or environment setting. Skip the install if dependencies are already current.
-
-Use Node.js 24, npm and Windows PowerShell 5.1 or PowerShell 7. Run the commands below from the repository root. For an initialized checkout, start the studio in one terminal.
-
-```powershell
-.\scripts\postgres.ps1 -Action Start
-npm.cmd run dev
-```
-
-Wait for **VeoX AI ready** and open [the studio](http://127.0.0.1:5173). Keep that terminal open. If you see **VeoX AI is already running**, the existing studio passed the checks. The second terminal returns to its prompt. Use the displayed URL. The original terminal still owns the processes.
-
-When upgrading from Stage 04, 05 or 06, stop the old studio and start PostgreSQL. Run `npm.cmd ci` if the lockfile changed, then `npm.cmd run db:migrate` before launching. Migration 003 adds a private preview index. Migration 004 adds production checkpoints and leases. Local illustrations require Chrome or Edge. Video production and the integration suite also require FFmpeg with libx264 and ffprobe. See [media setup](docs/history/STAGE_07.md).
-
-### First install on a fresh checkout
+You need Windows, [Node.js 24](https://nodejs.org), [Python 3.12+](https://www.python.org/downloads/) and [FFmpeg](https://ffmpeg.org/download.html).
 
 ```powershell
 npm.cmd ci
 npm.cmd run setup:env
 .\scripts\postgres.ps1 -Action Start
 npm.cmd run db:migrate
+```
+
+Open `.env` and add your own free keys. They stay in this file.
+
+| Setting | Where to get it |
+|---|---|
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/api-keys), billing off |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | [Cloudflare](https://dash.cloudflare.com/profile/api-tokens), token with the Workers AI permission |
+| `HF_TOKEN` (optional) | [Hugging Face](https://huggingface.co/settings/tokens), a read token gives more free video clips a day |
+
+Then start VeoX, create an account at http://127.0.0.1:5173, and allow that account to use your keys:
+
+```powershell
 npm.cmd run dev
+npm.cmd run cartoon:setup
 ```
 
-Use `npm.cmd ci` for the first install or after the dependency lockfile changes. On Windows, stop the running app with **Ctrl+C** before reinstalling. Vite can hold a native module open and cause `EPERM` when npm replaces `node_modules`.
+`cartoon:setup` installs the engine's libraries, downloads the in-between program and says what is missing. It prints no key. Restart `npm.cmd run dev` once afterwards.
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API listens on port 3000. PostgreSQL listens on port 55432. Open **Production activity** using the pulse icon to see **Database online** and **Worker online**. The [health endpoint](http://127.0.0.1:5173/api/health) returns those values as JSON. Click the project name for **New project** and saved work.
+## Use a stronger engine
 
-`setup:env` creates `.env` with generated credentials on the first run and preserves an existing file. The Windows script can download the pinned portable PostgreSQL 17.12 build from EDB on first use (about 386 MB for the archive). It compares its SHA-256 with the pinned checksum and uses only workspace directories. The database, binaries, local project manifests and logs are under `.local`. [PostgreSQL Windows downloads](https://www.postgresql.org/download/windows/)
+The film plan, the drawings and the checks stay the same. Only the step that moves a shot is exchanged. LTX-2.5 is open, so you can run a copy of its [Space](https://huggingface.co/spaces/Lightricks/LTX-2.5) on a GPU server and set `VEOX_VIDEO_URL` to it. Every shot then comes from the video model, without a daily limit. Another model needs one function with the same shape as `clip` in [clips.ts](server/director/clips.ts): a picture and a description in, an MP4 out. `VEOX_VIDEO=off` keeps every shot on your computer.
 
-If your terminal reports that `pwsh` is unrecognized, run `.\scripts\postgres.ps1 -Action Start` directly in the PowerShell window you already have open. Read `.local/postgres.log` for server output. Piping startup through `Tee-Object` on Windows can keep the pipeline open after PostgreSQL is ready.
+## Limits
 
-If PowerShell reports that script execution is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` in the current terminal and retry. This setting applies only to that terminal's PowerShell process.
+- Films are up to 15 seconds, 1080p, 24 frames a second, in a storybook cartoon style, with music and effects but without speech.
+- VeoX's own engine shows figures from the side. Turning around, hugging or complicated handwork look simple there. The video model does these better.
+- Free quotas are small and can change. Today they are enough for a few films a day.
 
-Stages 01–09 require zero external API keys. Keep the generated database URLs and session secret in the ignored `.env`. The voice feature uses Windows PowerShell and installed English (US) speech recognition. Text and the sample transcript also work without speech components. See [input handling](docs/SECURITY.md#creative-inputs).
+## Find your way
 
-On this machine the database and environment are initialized. Sign in from any browser to access your account. For earlier cookie-owned projects use the original browser and URL, open Library and explicitly import into the chosen workspace.
+| Folder | Inside |
+|---|---|
+| [`server/director`](server/director) | From a chat message to a finished film |
+| [`rendering/cartoon`](rendering/cartoon) | The animation engine and the sound |
+| [`web/src`](web/src) | The studio in the browser |
+| [`tests`](tests) | Checks that run without any key |
+| [`docs`](docs) | [Engine](docs/ENGINE.md), [security](docs/SECURITY.md), [decisions](docs/DECISIONS.md), [progress](docs/PROGRESS.md), [history of every stage](docs/history) |
 
-### Stop or restart
+`npm.cmd run test:cartoon` runs the engine tests. Coding agents start with [AGENTS.md](AGENTS.md). The storyboard, 2D and 3D editors of earlier stages are described in [the earlier studio](docs/history/EARLIER_STUDIO.md).
 
-Press **Ctrl+C** in the original terminal running `npm.cmd run dev`. If Windows asks `Terminate batch job (Y/N)?`, enter **Y** and press Enter. After the prompt returns, start the app again with `npm.cmd run dev`. Stop the managed database separately with the following command.
-
-```powershell
-.\scripts\postgres.ps1 -Action Stop
-```
-
-Start the database and run `npm.cmd run dev` again to reopen saved projects. Run `npm.cmd run db:migrate` whenever a new migration is added. Reapplying the same migration is safe.
-
-### If the web or API port is unavailable
-
-Wait a few seconds if another window is starting the app. Run the following in a second PowerShell terminal to inspect the default ports and health.
-
-```powershell
-Get-NetTCPConnection -State Listen -LocalPort 5173,3000,55432 -ErrorAction SilentlyContinue |
-    Select-Object LocalPort,OwningProcess
-Invoke-RestMethod http://127.0.0.1:5173/api/health
-```
-
-Port 5173 serves Vite, 3000 serves Fastify and 55432 serves PostgreSQL. With only the database running, the HTTP check will fail until you start the app. For an occupied port, use its current process ID in Task Manager to identify the owner. Stop a previous VeoX session in its own terminal. Leave unrelated applications alone. Keep Vite's lock and strict port checks enabled. The Python virtual environment does not affect this startup path.
-
-### Existing PostgreSQL or Docker
-
-For an existing PostgreSQL instance, set `DATABASE_URL` in your ignored `.env` and create a dedicated development database. Set `TEST_DATABASE_URL` to a different local database whose name ends in `_test`. Run the migration and dev commands above. Using an existing server replaces the portable database commands.
-
-The optional [Compose configuration](compose.yaml) starts PostgreSQL on the same port. With the portable database stopped, set `POSTGRES_PASSWORD` in the current shell to the password in your development URL, start with `docker compose up -d --wait`, and run the migration and dev commands. The Compose setup was supplied for Docker users and remains unverified on this machine. [PostgreSQL container documentation](https://hub.docker.com/_/postgres)
-
-### Verification
-
-```powershell
-npm.cmd run build
-npm.cmd run check:release
-npm.cmd run test:accounts
-npm.cmd run test:studio
-npm.cmd run test:dev
-npm.cmd run eval:creative
-npm.cmd run test:creative
-npm.cmd test
-npm.cmd run test:browser
-npm.cmd run test:voice
-npm.cmd run test:review
-npm.cmd run test:production
-npm.cmd run test:render
-npm.cmd run test:studio-render
-```
-
-The build type-checks and packages the web interface. The integration suite uses a disposable schema in the test database. Browser checks start an isolated built app and worker. The full `test:studio` command includes the individual browser commands listed for targeted reruns. Keep PostgreSQL online and allow several minutes with Chrome, FFmpeg and ffprobe installed. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome or Edge is installed elsewhere.
-
-The Python virtual environment under `.research` is for Stage 01 only. Stage 02 runs on Node.js. See [SECURITY.md](docs/SECURITY.md) for local browser identity and storage behavior and [PLAN.md](docs/PLAN.md) for the staged scope.
-
-## Render the Stage 03 proof
-
-With Chrome, FFmpeg and ffprobe installed, run these commands from the project root. Install dependencies first if they are missing. The output is `.local/stage-03/veox-stage-03.mp4`. The repeat command also compares the rendered frames and reports playback, resource and isolation checks.
-
-```powershell
-npm.cmd run test:render
-npm.cmd run render:repeat
-```
-
-[Rendering walkthrough and saved video](docs/history/STAGE_03.md)
+The LTX-2.5 weights have their own [licence](https://ltx.io/model/license), which is free for companies below 10 million dollars of yearly revenue.
