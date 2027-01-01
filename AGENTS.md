@@ -21,25 +21,25 @@
 
 ## The cartoon engine · read this before touching animation
 
-**Owner's goal.** One typed sentence in the VeoX chat becomes a beautiful, smooth 2D cartoon with sound. VeoX itself makes it. An agent must never make or repair a video by hand. Free services only, an ordinary laptop, no GPU, no video model.
+**Owner's goal.** Any sentence typed in the VeoX chat becomes an accurate, beautiful 10 to 15 second cartoon with sound: a person, an elephant, a kingfisher, a ball, anything. If the sentence says ball, there is a ball and it moves. VeoX itself makes the film. An agent must never make or repair a video by hand. Free services only, an ordinary laptop.
 
-**How it works.** A free image model draws the animal. VeoX measures the drawing, cuts it into layers, gives it bones and moves it with tested code. Gemini writes the story, points at body parts and counts tails. It returns data and never code.
+**How it works.** [docs/ENGINE.md](docs/ENGINE.md) explains it with a map of the files.
 
 ```text
-sentence → story.ts (Gemini: story as checked data) → FLUX draws the animal, and the place at the same time → story.ts (Gemini points at joints)
-  → rig.py (cut, bones, skin) → stage.js (every frame) → sound.py → FFmpeg → MP4 in the chat
+sentence → script.ts (Gemini: cast, places, shots as checked data) → FLUX draws the cast and places → Gemini looks for faults
+  → each shot: clips.ts (LTX-2.5, free quota) or engine.py (poses, cut-outs, in-betweens, paths) → sound.py → FFmpeg → MP4 in the chat
 ```
 
 | To change… | Edit | Then check |
 |---|---|---|
-| Which stories are accepted, the prompts | `server/director/story.ts` | `npm.cmd run test:cartoon` and a real Gemini call |
-| Order of work, retries, saved pictures | `server/director/cartoon.ts` | `npm.cmd run test:cartoon` |
-| Cutting, bones, skin, legs, ears, eyes | `rendering/cartoon/rig.py` | Look at frames of several different animals |
-| Movement, water, shadow, camera | `rendering/cartoon/stage.js` | Look at frames of several different animals |
+| The plan, every prompt, what is refused | `server/director/script.ts` | `npm.cmd run test:cartoon` and real Gemini calls with very different sentences |
+| Order of work, retries, what is kept | `server/director/cartoon.ts` | `npm.cmd run test:cartoon` |
+| The video model | `server/director/clips.ts` | `npm.cmd run test:cartoon`, one real clip |
+| Cutting, poses, paths, camera, effects | `rendering/cartoon/engine.py` | Look at frames with a person, an animal, a bird and a thing |
 | Music and effects | `rendering/cartoon/sound.py`, `cues()` in `rendering/cartoon.ts` | Listen, and decode the whole file |
 | Keys, private files, which studio runs | `server/director/local.ts`, `server/director/cloud.ts` | `npm.cmd run test:cartoon`, `npm.cmd run test:director` |
 
-Details, limits and evidence are in [docs/STAGE_15.md](docs/history/STAGE_15.md). `VEOX_STUDIO=preview` in `.env` brings back the older four-second Stage 14 preview.
+`VEOX_STUDIO=preview` in `.env` brings back the older four-second Stage 14 preview.
 
 ### What an agent may do without asking
 
@@ -47,23 +47,24 @@ The owner gave this permission on 1 January 2027, so that work does not stop for
 
 - Run every test, build and local server. Start the local PostgreSQL. Apply checked-in migrations to the local database.
 - Install pinned, free development tools inside this folder (`node_modules`, `.local`).
-- Call the configured free Gemini and Cloudflare keys for a few test films.
+- Call the configured free Gemini, Cloudflare and Hugging Face services for a few test films. Respect their limits: no second account, no changed address.
 - Fix a fault found in the engine, on a branch, with a test or frames that show it.
+- Push small, finished steps to the working branch.
 
 ### What still needs a clear yes from the owner
 
 - Anything that costs money, turns on billing, or adds a new provider or paid plan.
 - Deploying, publishing, sharing a film, or merging into `main`.
 - Deleting the owner's chats, films, accounts, database or uncommitted work.
-- Replacing the engine or starting a new kind of subject, such as birds or people.
+- Replacing the engine or sending the owner's text and pictures to a new company.
 
 ### Guardrails
 
 1. Never print, log, commit or ask for a key. Keys live only in the ignored `.env` file.
 2. Never run code that a model wrote during generation.
 3. Never say a check passed unless you ran it. If a real service was replaced by a stand-in, say so.
-4. A finished program is not a good film. Extract about nine frames and look: the feet stand on the ground, no leg is cut, torn, doubled or floating, the outline is whole, and the story happens in the order that was asked.
-5. Correct the cause in the code for every animal. Never tune the code to one drawing.
-6. Run tests against `TEST_DATABASE_URL` only. Keep test films out of the owner's library.
+4. A finished program is not a good film. Extract about nine frames and look: everybody from the sentence is there in the right number, nobody is cut, torn, doubled or floating, things touch where they should, and the story happens in the order that was asked.
+5. Correct the cause in the code for every film. Never tune the code to one sentence or one drawing.
+6. Run tests against `TEST_DATABASE_URL` only. Keep test films out of the owner's library and delete them afterwards.
 7. Stop only processes that you started.
-8. Read “Mistakes already found” in [docs/STAGE_15.md](docs/history/STAGE_15.md) before changing the engine.
+8. Read “Mistakes already found” in [docs/ENGINE.md](docs/ENGINE.md#mistakes-already-found) before changing the engine.
