@@ -19,6 +19,7 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 13 · Chat-directed animation | Implementation ready for review | [Inspect the blank workspace, progressive scenes, voice and text direction, revision behavior and hosted configuration](history/STAGE_13.md) |
 | 14 · Private hosted pilot | Local prompt preview available. Hosted accounts pending. | [Local preview and hosted setup](history/STAGE_14.md) |
 | 15 · Cartoon engine in the local studio | Implemented locally on its own branch. Owner review pending | [One sentence to a drawn, moving cartoon with sound. Inspect frames, not only test results](history/STAGE_15.md) |
+| 16 · Films from any sentence | In work on its own branch | [Type very different sentences. Everybody named is there in the right number, the story happens, and a change keeps the rest](ENGINE.md) |
 
 ## Stage 14 execution plan · 18 December
 
