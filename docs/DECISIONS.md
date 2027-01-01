@@ -126,3 +126,14 @@ The owner supplied a complete engine and authorized **Stage 15 · Cartoon engine
 - **Gemini returns data, never code.** VeoX counts the cast and the legs itself and refuses what the stage cannot play.
 - **The Stage 14 preview stays in the code.** The cartoon studio is now the local default. `VEOX_STUDIO=preview` selects the older preview. Its finished videos still open.
 - **Standing permission to test.** The owner asked agents to run tests, local servers and free installations without asking each time. The limits are in [AGENTS.md](../AGENTS.md).
+
+## Stage 16 · 1 January 2027 · Films from any sentence
+
+The Stage 15 puppet could only show one four-legged animal and left out a ball or a second elephant without saying so. The owner asked for accurate films of any subject, free of cost, close in feeling to studios such as Higgsfield, and gave a standing permission to research, install, test and build without questions in between.
+
+- **Two roads for movement.** An open video model when its free time lasts, and VeoX's own engine in every other case. Rejected: only the free video model (two clips a day without an account), a video model on this laptop (no suitable graphics card), paid video services (cost).
+- **LTX-2.5 through its makers' public Space.** Its weights are open, the clips have sound, and it follows a drawn first picture. The same code accepts an own server with `VEOX_VIDEO_URL`. Prompts and opening pictures now also go to Hugging Face. `VEOX_VIDEO=off` prevents that.
+- **Drawn poses instead of bones.** FLUX.2 klein redraws a figure from its first drawing. That works for a person, a bird and a bicycle, where a four-legged skeleton does not. RIFE adds the frames in between. The puppet code was removed.
+- **Count before drawing.** A plan without everything the sentence names is refused. What cannot be shown is said in the chat.
+- **A change renders at once.** The Export step is gone for cartoons, and only the files of the newest version are kept.
+- **No evasion of free limits.** One account for each service. A used-up allowance is reported.
