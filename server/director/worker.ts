@@ -37,7 +37,8 @@ export async function runDirector(pool:Pool,cloud:Cloud,stop:AbortSignal){
     signal.throwIfAborted();
   }
   try{
-    if(expired)throw new MediaError('The worker was interrupted. Choose Export to retry. Check provider quotas first.');
+    if(expired)throw new MediaError(chat.cartoon?'VeoX was closed in the middle of this film. Press Try again to go on from the finished parts.':
+      'The worker was interrupted. Choose Export to retry. Check provider quotas first.');
     await live();
     signal.throwIfAborted();
     if(!!chat.cartoon!==!!cloud.local)throw new MediaError('This chat belongs to another kind of studio. Start a new chat.');

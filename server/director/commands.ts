@@ -11,7 +11,7 @@ const uuid=new RegExp(uuidPattern);
 const bad=()=>new ProductionError(400,'Check the direction and scene settings.');
 const conflict=()=>new ProductionError(409,'This version changed. Reopen the chat to see the latest revision.');
 const tasks=['Script and transcript','Scene artwork','Narration and animation','Music and final video'];
-const cartoonTasks=['Story','Pictures','Animation','Sound and final video'];
+const cartoonTasks=['Script','Drawings','Animation','Sound and final film'];
 export function stage(chat:Conversation,status:Conversation['status']){
   chat.status=status;
   const current=['planning','illustrating','rendering','mixing','complete'].indexOf(status);
@@ -45,7 +45,7 @@ function apply(input:Submission,old?:State,{preview,cartoon}:Kind={}){
   if(cmd.kind==='cancel'){
     if(!inProgress(chat.status))throw conflict();
     stage(chat,'cancelled');
-    chat.messages.push({role:'assistant',text:'Stopped. Choose Export to resume the latest direction.'});
+    chat.messages.push({role:'assistant',text:chat.cartoon?'Stopped. Press Try again to go on from the finished parts.':'Stopped. Choose Export to resume the latest direction.'});
   }else if(cmd.kind==='export'){
     if(inProgress(chat.status)||chat.status==='complete')throw conflict();
     old.render=true;
@@ -53,7 +53,8 @@ function apply(input:Submission,old?:State,{preview,cartoon}:Kind={}){
   }else if(cmd.kind==='direct'||cmd.kind==='adjust'){
     const i=chat.scenes.findIndex(s=>s.id===cmd.sceneId);
     if((cmd.sceneId!==undefined&&i<0)||chat.scenes.some(s=>s.locked))throw bad();
-    old.render=false;
+    // A cartoon is made again at once. The other studio waits for Export, because its changes may cost money.
+    old.render=!!chat.cartoon;
     if(cmd.kind==='direct'){
       old.pending.push({text:cmd.text,sceneId:cmd.sceneId});
       chat.messages.push({role:'user',text:cmd.text,sceneId:cmd.sceneId});
