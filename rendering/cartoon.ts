@@ -16,7 +16,7 @@ export const sounds=['bark','meow','chirp','trumpet','roar','moo','laugh','splas
 export type Step={do:string;pose?:string;from:number;to:number;x:number;y:number;by?:number};
 export type Shot={
   seconds:number; camera:typeof cameras[number];
-  actors:{who:number;x:number;y:number;faces?:'left'|'right';steps:Step[]}[];
+  actors:{who:number;x:number;y:number;faces?:'left'|'right';line?:number;steps:Step[]}[];
   effects:{do:typeof effects[number];at:number;for:number;x:number;y:number}[];
   sounds:{name:typeof sounds[number];at:number}[];
 };

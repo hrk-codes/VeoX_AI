@@ -175,7 +175,7 @@ class Actor:
         width, height = box_[2] - box_[0], box_[3] - box_[1]
         self.scale = min(high / height, 0.8 * W / width)
         self.high, self.wide = height * self.scale, width * self.scale
-        self.pixels = {}
+        self.pixels, self.edges = {}, {}
         self.spans = spans(self.steps, member["pictures"])
         self.turns = self.facing()
 
@@ -290,7 +290,30 @@ class Actor:
             self.small = size / FINE
             image = cv2.resize(image, (size, size), interpolation=cv2.INTER_AREA if size < len(image) else cv2.INTER_CUBIC)
             self.pixels[file] = np.clip(image * self.tint, 0, 255).astype(np.uint8)
+        self.shown = file
         return self.pixels[file]
+
+    def outline(self, t):
+        """Points on the edge of the drawing shown now."""
+        image = self.picture(t)
+        if self.shown not in self.edges:
+            found, _ = cv2.findContours((image[:, :, 3] > 128).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            self.edges[self.shown] = np.concatenate(found)[:, 0].astype(float) if found else np.zeros((0, 2))
+        return self.edges[self.shown]
+
+
+def string(frame, holder, thing, zoom):
+    """A fishing line, a leash or the string of a kite: from the hand or the rod of one figure to the nearest edge of another."""
+    (_, m, shift, edge), (_, n, move, other) = holder, thing
+    if not len(edge) or not len(other):
+        return
+    start = m @ edge[np.argmax(edge @ (0.95, -0.3))] + shift  # every drawing faces right, so the hand or rod is its front
+    ends = other @ n.T + move
+    end = ends[np.argmin(np.sum((ends - start) ** 2, 1))]
+    long = np.linalg.norm(end - start)
+    u = np.linspace(0, 1, 24)[:, None]
+    curve = start + (end - start) * u + np.array([0, 0.06 * long]) * 4 * u * (1 - u)
+    cv2.polylines(frame, [np.round(curve * 16).astype(np.int32)], False, (70, 60, 60), max(2, round(2.2 * zoom)), cv2.LINE_AA, 4)
 
 
 def spans(steps, pictures):
@@ -491,7 +514,8 @@ def film(job, times, write):
                 wide, high = max(8, int(actor.wide * 1.25 * zoom * (0.6 + 0.4 * k))), max(4, int(actor.wide * 0.2 * zoom * (0.6 + 0.4 * k)))
                 dark = cv2.resize(shade, (wide, high)) * 0.42 * k
                 blend(frame, np.dstack([np.zeros((high, wide, 3), np.uint8), (dark * 255).astype(np.uint8)]), int(px - wide / 2), int(py - high / 2))
-        for actor, (x, y, lift, turn, sx, sy, _) in sorted(stand, key=near):
+        order, drawn = sorted(stand, key=near), {}
+        for actor, (x, y, lift, turn, sx, sy, _) in order:
             image = actor.picture(t)
             px, py = view(x / 100 * W, (y - lift) / 100 * H)
             size = actor.scale * zoom / actor.small
@@ -502,7 +526,14 @@ def film(job, times, write):
             c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
             m = np.array([[c, -s], [s, c]]) @ np.diag([size * sx * side, size * sy])
             shift = np.array([px, py - (by - pivot) * size * sy]) - m @ (bx, pivot)
+            drawn[actor.number] = image, m, shift, actor.outline(t)
+        for actor, _ in order:
+            image, m, shift, outline = drawn[actor.number]
+            line = actor.plan.get("line")
+            if line in drawn:
+                string(frame, drawn[line], drawn[actor.number], zoom)
             h, w = image.shape[:2]
+            bx = (actor.box[0] + actor.box[2]) / 2 * actor.small
             if actor.moves == "swim":
                 xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
                 back = np.clip((bx + 0.15 * w - xs) / (0.6 * w), 0, 1) ** 2
