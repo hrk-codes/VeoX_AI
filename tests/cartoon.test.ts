@@ -53,6 +53,9 @@ test('a script is made possible, but a missing subject is never accepted',()=>{
   crowd.wanted[0].count=20;
   crowd.shots[0].actors.push(elephant(5),elephant(65),elephant(95));
   assert.match(readScript(crowd)!.missing,/up to 6/);
+  // A string needs somebody else in the same shot who holds it.
+  const held=(line:number)=>{const s=structuredClone(script);Object.assign(s.shots[0].actors[3],{line});return readScript(s)!.shots[0].actors[3].line;};
+  assert.deepEqual([held(0),held(3),held(9)],[0,undefined,undefined]);
   // A ball does not walk, a pose nobody drew is dropped, and the longest film is 15 seconds.
   const odd=structuredClone(script);
   odd.shots[1].actors[1].steps=[{do:'walk',pose:'nothing',until:9,x:500,y:500}];
@@ -157,7 +160,7 @@ test('figures are cut out of their background, stand where the script says and h
     await writeFile(join(dir,'place.png'),await picture('1344x768','0x30a040'));
     const figures=[{who:0,size:40,moves:'walk' as const,pictures:{base:'who.png'}},{who:1,size:12,moves:'ball' as const,pictures:{base:'ball.png'}}];
     const stay=(who:number,x:number,y:number)=>({who,x,y,steps:[{do:'stay',from:0,to:3,x,y}]});
-    const shot={seconds:3,camera:'still' as const,actors:[stay(1,50,70),stay(0,20,86),stay(0,50,86),stay(0,80,86)],effects:[],sounds:[]};
+    const shot={seconds:3,camera:'still' as const,actors:[{...stay(1,50,70),line:1},stay(0,20,86),stay(0,50,86),stay(0,80,86)],effects:[],sounds:[]};
     const signal=AbortSignal.timeout(50000);
     await prepare(dir,figures,[shot],signal);
     await still(dir,shot,figures,'place.png',0,'still.jpg',signal);
@@ -168,6 +171,9 @@ test('figures are cut out of their background, stand where the script says and h
     // The space between the legs is open, and no magenta is left anywhere.
     assert.ok(green(at(38,86)),'between the legs: '+at(38,86));
     assert.ok(red(at(96,70)),'the small ball must be in front: '+at(96,70));
+    // The ball hangs on a string held by the first figure. It crosses the empty meadow between them.
+    const column=Array.from({length:30},(_,i)=>at(67,45+i)[1]);
+    assert.ok(Math.max(...column)-Math.min(...column)>12,'the string is missing: '+column);
     for(let i=0;i<rgb.length;i+=3)assert.ok(Math.min(rgb[i],rgb[i+2])-rgb[i+1]<40,'magenta is left');
   }finally{await rm(dir,{recursive:true,force:true,maxRetries:4});}
 });
