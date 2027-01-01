@@ -50,13 +50,15 @@ Mix counters are per browser owner and API process, retained for the 100 most re
 
 For a future fully costed batch, divide verified provider charges plus measured compute, storage and transfer charges, including failed attempts, by the number of completed videos. With no completions the ratio is undefined. Electricity, hardware, licensing, operator time and hosting have no supplied rates. No monthly account cap or production SLA is implied.
 
-## Cartoon studio requests · Stage 15
+## Cartoon studio requests · Stage 16
 
-| Action | Cloudflare pictures | Gemini requests |
+Everything uses free allowances, with billing off at every provider. Each service refuses when its allowance is used up, and nothing falls back to a paid route.
+
+| Service | Used for | Allowance on 1 January 2027 |
 |---|---|---|
-| New film | 2, or up to 4 when a drawing has to be replaced | 6, or 4 to 5 more for each replaced drawing |
-| Changed place | 1 | 2 |
-| Changed action, length or mood | 0 | 1 |
-| **Export** of a prepared draft | 0 | 0 |
+| Gemini Flash-Lite | Script, and one look at each group of drawings and clips | Enough for many films. The larger Flash models answered only 20 requests a day |
+| Cloudflare Workers AI | Every drawing | 10,000 units a day, about 80 drawings. Resets at 00:00 UTC. [Pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) |
+| Hugging Face Space | LTX-2.5 clips | 2 minutes of GPU time a day without an account, 5 with a free one. [Limits](https://huggingface.co/docs/hub/spaces-zerogpu) |
+| This computer | VeoX engine, music, effects, film | Unlimited |
 
-These are successful requests. A busy model is retried with another model. Everything else runs on the owner's computer. Keep billing off at both providers. Check their dashboards for current free allowances.
+A film needs one drawing for each figure, place and video shot. Shots made by the VeoX engine need about two to five more for each figure, for its poses. A change draws only what is new.
