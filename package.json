@@ -36,7 +36,7 @@
     "eval:creative": "node scripts/eval-creative.ts",
     "bench:production": "node scripts/benchmark.ts current",
     "eval:production": "node scripts/evaluate.ts",
-    "test:optimization": "node --test tests/optimization.test.ts",
+    "test:optimization": "node --env-file-if-exists=.env --test tests/optimization.test.ts",
     "test:dashboard": "node scripts/studio-tests.ts dashboard",
     "render:2d": "node scripts/film.ts",
     "render:3d": "node scripts/film.ts --3d",
