@@ -1,4 +1,4 @@
-"""python3 sound.py plan.json seconds out.wav - score and effects chosen by the plan, synthesised here."""
+"""sound.py plan.json seconds out.wav · music by mood and effects by name, all synthesised here, so there is nothing to license."""
 
 import json, sys, wave, numpy as np
 
@@ -94,30 +94,6 @@ def fx(n, t):
             add(t + k * 0.07, bell(m, 1.2), 0.085)
     elif n == "thud":
         add(t, np.sin(6.283 * 70 * T(0.25)) * np.exp(-T(0.25) * 16), 0.6)
-    elif n == "spray":
-        d = max(0.6, s["for"])
-        x = (
-            noise(d, 700, 9000)
-            * np.minimum(1, T(d) / 0.15)
-            * np.minimum(1, (d - T(d)) / 0.35)
-            * (0.75 + 0.25 * np.sin(6.283 * 1.1 * T(d)))
-        )
-        add(t, x[: len(x)], 0.17, 0.2)
-    elif n == "drops":
-        for k in range(int(s["for"] * 13)):
-            u = rng.uniform(0, s["for"])
-            q = rng.uniform(700, 1900)
-            add(t + u, slide(q, q * 1.7, 0.05), rng.uniform(0.02, 0.07), rng.uniform(-0.7, 0.7))
-    elif n == "slurp":
-        d = max(0.6, s["for"])
-        f = 180 + 260 * (T(d) / d)
-        add(
-            t,
-            noise(d, 250, 1600)
-            * np.sin(np.pi * T(d) / d)
-            * (0.55 + 0.45 * np.sin(np.cumsum(9 + 8 * T(d) / d) * 6.283 / SR)),
-            0.22,
-        )
     elif n == "trumpet":
         d = 1.05
         u = T(d) / d
@@ -125,10 +101,19 @@ def fx(n, t):
         p = np.cumsum(f) * 6.283 / SR
         x = sum((np.sin(p * k) * np.exp(-abs(k - 4) * 0.35) for k in range(1, 14)))
         add(t, np.tanh(x * 0.8) * np.minimum(1, T(d) / 0.04) * np.minimum(1, (d - T(d)) / 0.22), 0.15)
-    elif n == "wade":
-        add(t, noise(0.32, 250, 3200) * np.sin(np.pi * T(0.32) / 0.32) ** 2 * np.exp(-T(0.32) * 4), 0.2)
+    elif n == "roar":
+        d = 1.1
+        add(t, np.tanh(voice(150, 75, d, 16) * 1.6) * 0.5 + noise(d, 90, 1100) * np.sin(np.pi * T(d) / d) * 0.5, 0.4)
+    elif n == "moo":
+        add(t, voice(170, 125, 1.0, 9), 0.34)
+    elif n == "flap":
+        add(t, noise(0.14, 120, 1100) * np.sin(np.pi * T(0.14) / 0.14) ** 2, 0.16)
+    elif n == "engine":
+        d = max(0.5, s["for"])
+        add(t, np.tanh(sum(np.sin(6.283 * 62 * k * T(d)) / k for k in range(1, 7))) * (0.8 + 0.2 * np.sin(6.283 * 9 * T(d))) * np.minimum(1, T(d) / 0.3) * np.minimum(1, (d - T(d)) / 0.3), 0.09)
     elif n in ("rain", "wind"):
-        add(t, noise(max(0.5, sec - t), *((1500, 9000) if n == "rain" else (120, 700))), 0.08)
+        d = max(0.5, s["for"])
+        add(t, noise(d, *((1500, 9000) if n == "rain" else (120, 700))) * np.minimum(1, T(d) / 0.3) * np.minimum(1, (d - T(d)) / 0.3), 0.08)
 
 
 CH = {
@@ -153,6 +138,14 @@ while t < sec:
 for s in plan.get("sounds", [])[:80]:
     if 0 <= float(s["at"]) < sec:
         fx(s["name"], float(s["at"]))
+for clip in plan.get("clips", []):
+    # The own sound of a generated shot, with soft edges so that no cut clicks.
+    with wave.open(clip["file"]) as w:
+        own = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2) / 32768
+    edge = np.minimum(1, np.minimum(np.arange(len(own)), np.arange(len(own))[::-1]) / (0.05 * SR))
+    i = int(clip["at"] * SR)
+    own = own[: max(0, len(mix) - i)]
+    mix[i : i + len(own)] += own * edge[: len(own), None] * 1.3
 x = mix[:N]
 k = int(0.35 * SR)
 x[-k:] *= (np.linspace(1, 0, k) ** 0.7)[:, None]
