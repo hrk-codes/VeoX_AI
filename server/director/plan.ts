@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import type {Conversation,Shot} from '../../shared/director.ts';
 import {decode,MediaError,post} from '../media/providers.ts';
 import type {Cloud} from './cloud.ts';
-import type {Cartoon} from './story.ts';
+import type {Cartoon} from './cartoon.ts';
 
 export type Design={
   original:number; title:string; transcript:string; seconds:number; art:string;
