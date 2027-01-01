@@ -48,16 +48,16 @@ flowchart TD
 
 | Step | Inspect | What happens |
 |---|---|---|
-| Direction | [directions](../shared/film.ts) → [planFilm](../server/creative/film.ts) | The local planner matches a subject, constructs ordered layers, and fits timing to 5–60 seconds. Other subjects use a text-and-shape treatment from the storyboard planner. |
-| Data | [validateFilm](../rendering/film.ts) | Enforce a fixed 1280 × 720, 30 fps surface, up to 12 scenes and 24 layers per scene, a 60-second ceiling, valid colours, plain text, chart ranges and known properties. |
-| Preview | [FilmEditor](../web/src/FilmEditor.tsx) → [paintFilm](../shared/paint.js) | Compute the scene and local frame. Apply camera, layer poses, easing, type entrances, vector paths, chart or character motion. The screen repaints from the frame number, so a backward seek needs no simulation replay. |
-| Timing | [retime](../server/creative/film.ts) and [paintFilm](../shared/paint.js) | The interval includes start and excludes end. A 180-frame scene covers 0–179. Global frame 225 maps to local frame 45 in scene two. Incoming transitions use the first 20 frames or one third of a short shot, whichever is shorter. |
-| Capture | [registerStudy](../server/api/study.ts) → [compileFilm](../rendering/template.ts) → [renderFilm](../rendering/hyperframes.ts) | Validate data again, embed escaped JSON with trusted code, seek one frame, verify the painted index, then feed its PNG to the encoder. |
-| Verification | [CLI](../scripts/film.ts) → [inspectVideo, decodeHashes and verifyPlayback](../rendering/verify.ts) | Check stream properties and every timestamp, decode all frames, compare frame hashes, seek to seven playback samples and wait for Chrome to reach the end at 4×. |
+| Direction | [directions](../../shared/film.ts) → [planFilm](../../server/creative/film.ts) | The local planner matches a subject, constructs ordered layers, and fits timing to 5–60 seconds. Other subjects use a text-and-shape treatment from the storyboard planner. |
+| Data | [validateFilm](../../rendering/film.ts) | Enforce a fixed 1280 × 720, 30 fps surface, up to 12 scenes and 24 layers per scene, a 60-second ceiling, valid colours, plain text, chart ranges and known properties. |
+| Preview | [FilmEditor](../../web/src/FilmEditor.tsx) → [paintFilm](../../shared/paint.js) | Compute the scene and local frame. Apply camera, layer poses, easing, type entrances, vector paths, chart or character motion. The screen repaints from the frame number, so a backward seek needs no simulation replay. |
+| Timing | [retime](../../server/creative/film.ts) and [paintFilm](../../shared/paint.js) | The interval includes start and excludes end. A 180-frame scene covers 0–179. Global frame 225 maps to local frame 45 in scene two. Incoming transitions use the first 20 frames or one third of a short shot, whichever is shorter. |
+| Capture | [registerStudy](../../server/api/study.ts) → [compileFilm](../../rendering/template.ts) → [renderFilm](../../rendering/hyperframes.ts) | Validate data again, embed escaped JSON with trusted code, seek one frame, verify the painted index, then feed its PNG to the encoder. |
+| Verification | [CLI](../../scripts/film.ts) → [inspectVideo, decodeHashes and verifyPlayback](../../rendering/verify.ts) | Check stream properties and every timestamp, decode all frames, compare frame hashes, seek to seven playback samples and wait for Chrome to reach the end at 4×. |
 
 ## Reproduce in Windows PowerShell
 
-For a fresh installation read the [setup instructions](../README.md). For this initialized machine use Node 24, Chrome, FFmpeg with libx264 and ffprobe. No Python environment, migration or new package is needed for this stage.
+For a fresh installation read the [setup instructions](../../README.md). For this initialized machine use Node 24, Chrome, FFmpeg with libx264 and ffprobe. No Python environment, migration or new package is needed for this stage.
 
 ```powershell
 Set-Location -LiteralPath 'D:\VeoX AI'

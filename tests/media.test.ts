@@ -62,7 +62,7 @@ test('simulated provider REST responses flow through real image animation, timin
     const audio=join(dir,'fixture.wav');
     await runTool(ff,['-v','error','-f','lavfi','-i','sine=frequency=400:duration=1','-ar','24000',audio]);
     const data=(await readFile(audio)).toString('base64');
-    const image=(await readFile('docs/stage-09/studio.png')).toString('base64');
+    const image=(await readFile('docs/history/stage-09/studio.png')).toString('base64');
     const sent:string[]=[];
     const transport:typeof fetch=async(url,init)=>{
       const body=init!.body;
@@ -84,7 +84,7 @@ test('simulated provider REST responses flow through real image animation, timin
       return Response.json({steps:[{type:'model_output',content:[{type:'audio',data}]}],usage:{total_tokens:30}});
     };
     const job={dir,cache:join(dir,'cache'),ready,providers:providers(mock,transport),signal,
-      source:{sourceId:'test',bytes:await readFile('docs/stage-07-demo.mp4'),lengths:[60,60,60],width:960,height:540},
+      source:{sourceId:'test',bytes:await readFile('docs/history/stage-07/demo.mp4'),lengths:[60,60,60],width:960,height:540},
       track:{...defaultTrack(['Test.','','Test.']),artwork:'a firefly',edit:'at sunset',voice:'gemini' as const,freeOnly:true}};
     await assert.rejects(produceMedia({...job,track:{...job.track,maxRequests:2}}),/Reserve 3/);
     assert.equal(sent.length,0);

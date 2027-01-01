@@ -2,9 +2,9 @@
 
 Select **New storyboard → Educational → Create storyboard** in the [local studio](http://127.0.0.1:5173). Wait for three illustrated cards. The center shows the selected still, its card shows the decision, and the timeline shows its duration. **Creative brief** opens the full written plan. A saved Stage 05 storyboard gains previews on first open.
 
-![Edited middle scene with approved opening and closing cards](stage-06-after.png)
+![Edited middle scene with approved opening and closing cards](stage-06/after.png)
 
-[Before editing](stage-06-before.png) · [Edit controls](stage-06-edit.png) · [Actual PNG](stage-06-preview.png) · [Cost and approval](stage-06-approval.png) · [Mobile](stage-06-mobile.png)
+[Before editing](stage-06/before.png) · [Edit controls](stage-06/edit.png) · [Actual PNG](stage-06/preview.png) · [Cost and approval](stage-06/approval.png) · [Mobile](stage-06/mobile.png)
 
 ## Repeat the experiment
 
@@ -16,7 +16,7 @@ Select **New storyboard → Educational → Create storyboard** in the [local st
 
 ### Observed image reuse
 
-The Chrome test read the three files and computed SHA-256. These prefixes summarize the [full terminal output](stage-06-terminal.txt). Only the middle image was generated for the edit and again for its explicit regeneration.
+The Chrome test read the three files and computed SHA-256. These prefixes summarize the [full terminal output](stage-06/terminal.txt). Only the middle image was generated for the edit and again for its explicit regeneration.
 
 | Scene | Before | After edit | Decision at revision 4 |
 |---|---|---|---|
@@ -28,19 +28,19 @@ The Chrome test read the three files and computed SHA-256. These prefixes summar
 
 ## Trace the code
 
-[Flowchart](../ARCHITECTURE.md#stage-06-scene-review) · [Shared review types](../shared/review.ts) · [Database migration](../server/db/migrations/003_previews.sql)
+[Flowchart](../ARCHITECTURE.md#stage-06-scene-review) · [Shared review types](../../shared/review.ts) · [Database migration](../../server/db/migrations/003_previews.sql)
 
 | Step | Source | What to inspect |
 |---|---|---|
-| Show the board | [Board and usePictures](../web/src/Review.tsx) | The project revision requests image metadata. The browser must load the selected image before enabling approval. |
-| Draw a still | [pictureInput and renderPictures](../rendering/previews.ts) · [Canvas template](../rendering/template/preview.js) | The template hash, title, beat, description, cast, setting, objects, camera, palette and variant determine a key. Audio, narration, duration and absolute position are independent of this still. |
-| Reuse verified files | [previews](../server/projects/review.ts) · [registerReview](../server/api/review.ts) | Missing images render in one isolated browser batch. A project lock protects publication. PNG reads check the owner, file size and digest. |
-| Commit changes | [changeScene and sceneHistory](../server/projects/review.ts) | Scene UUIDs persist across project revisions. The API validates the scene and recomputes contiguous frame offsets. The latest manifest job runs in the [worker](../server/jobs/queue.ts). |
-| Reproduce | [Browser workflow](../tests/review.test.ts) · [Database checks](../tests/foundation.test.ts) | Verify stale writes, owner isolation, missing images, version history, file digests and approval locks. |
+| Show the board | [Board and usePictures](../../web/src/Review.tsx) | The project revision requests image metadata. The browser must load the selected image before enabling approval. |
+| Draw a still | [pictureInput and renderPictures](../../rendering/previews.ts) · [Canvas template](../../rendering/template/preview.js) | The template hash, title, beat, description, cast, setting, objects, camera, palette and variant determine a key. Audio, narration, duration and absolute position are independent of this still. |
+| Reuse verified files | [previews](../../server/projects/review.ts) · [registerReview](../../server/api/review.ts) | Missing images render in one isolated browser batch. A project lock protects publication. PNG reads check the owner, file size and digest. |
+| Commit changes | [changeScene and sceneHistory](../../server/projects/review.ts) | Scene UUIDs persist across project revisions. The API validates the scene and recomputes contiguous frame offsets. The latest manifest job runs in the [worker](../../server/jobs/queue.ts). |
+| Reproduce | [Browser workflow](../../tests/review.test.ts) · [Database checks](../../tests/foundation.test.ts) | Verify stale writes, owner isolation, missing images, version history, file digests and approval locks. |
 
 ## Run from the workspace root
 
-For an older checkout, follow the [upgrade steps](../README.md#start-on-windows). In PowerShell, start the database and run the migration before launching the studio.
+For an older checkout, follow the [upgrade steps](../../README.md#start-on-windows). In PowerShell, start the database and run the migration before launching the studio.
 
 ```powershell
 .\scripts\postgres.ps1 -Action Start

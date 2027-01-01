@@ -1,10 +1,10 @@
 # Release and recovery runbook
 
-For the current pilot, follow the [Oracle and Neon setup](../docs/STAGE_14.md). Migrate through 007. Supply a separate Oracle bucket request URL for each role. Keep billing at zero. Set the free-only flag after checking the plans. The following R2 and Lyria instructions describe the earlier profile and do not apply to this pilot.
+For the current pilot, follow the [Oracle and Neon setup](../docs/history/STAGE_14.md). Migrate through 007. Supply a separate Oracle bucket request URL for each role. Keep billing at zero. Set the free-only flag after checking the plans. The following R2 and Lyria instructions describe the earlier profile and do not apply to this pilot.
 
 ## Stage 13 · Hosted chat profile
 
-The following is configuration guidance for an approved pilot. No remote service or budget has been activated. The [review guide](../docs/STAGE_13.md) covers development and verification without any provider secrets.
+The following is configuration guidance for an approved pilot. No remote service or budget has been activated. The [review guide](../docs/history/STAGE_13.md) covers development and verification without any provider secrets.
 
 1. Use the restricted database identities, HTTPS origin, API session secret, proxy and runtime tools below. Apply migration 006 on a backed-up managed PostgreSQL instance and apply [the grants](roles.sql). The `director_access` view exposes only workspace identifiers and cloud eligibility to the worker. The API and worker share the database and private object bucket. The shared local media volume requirement below applies to the older studio. The current config parser still requires an absolute private `ASSET_ROOT` in production. Keep temporary worker directories private and disposable.
 2. Build with `VEOX_DIRECTOR_ENABLED=1` and run `npm.cmd run check:release` with the same flag. Verify that no sample videos are packaged. Set this flag on both production services with `NODE_ENV=production`. Never include storage tokens or production database secrets in the frontend build process.
@@ -40,7 +40,7 @@ These are preparation steps. No remote infrastructure or public endpoint was cre
 4. Start `node server/jobs/start.ts` and `node server/api/start.ts --built` as supervised services. Keep the API on loopback port 3000. Configure a private reverse proxy using the [Caddy template](Caddyfile) only after domain approval. Set `VEOX_DOMAIN` on that proxy. Preserve Origin, cookies, byte ranges and streaming. Require trusted TLS, source-aware edge limits, adequate render timeouts and host firewall rules. The API counts login traffic behind a proxy at the shared peer IP. Its in-memory rate counters are single-process safeguards. Do not scale to multiple API replicas without coordinated limits.
 5. Run `npm.cmd run check:release` with API settings. Confirm the elevated role flag is false. Check that the worker cannot read the accounts table, the cookie has Secure, anonymous project calls return 401, cross-account projects return 404, playback ranges work, a new project survives restart and both heartbeats are healthy. Confirm the application and browser do not expose service credentials.
 6. Forward redacted JSON logs to an approved private sink. Alert on worker offline for more than 15 seconds, persistent 5xx, repeated 429, stalled leases, renderer crashes and low disk. Set OS CPU, RAM, network and disk limits. The worker is separate, but standalone films and mixes still execute through the API process. This setup does not provide a VM boundary per job.
-7. Before public use, resolve the remaining [release gates](../docs/RELEASE_12.md). These include proxy and role validation on the target host. Roll back by stopping writes and starting the previous compatible build against a separately restored snapshot. Never point old code at an incompatible database or edit applied migrations.
+7. Before public use, resolve the remaining [release gates](../docs/history/RELEASE_12.md). These include proxy and role validation on the target host. Roll back by stopping writes and starting the previous compatible build against a separately restored snapshot. Never point old code at an incompatible database or edit applied migrations.
 
 ## Backup and recovery
 

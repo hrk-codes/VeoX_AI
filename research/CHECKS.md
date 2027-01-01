@@ -1,6 +1,6 @@
 # Stage 01 · Check the source yourself
 
-Start in PowerShell. This guide uses the local snapshots that were inspected on 15 December 2026. You can compare each step with the [recorded output](terminal.txt) and open the exact GitHub lines in [UPSTREAM_SOURCES.md](../UPSTREAM_SOURCES.md). The diagrams show the proposal. The commands below exercise research checks only.
+Start in PowerShell. This guide uses the local snapshots that were inspected on 15 December 2026. You can compare each step with the [recorded output](terminal.txt) and open the exact GitHub lines in [UPSTREAM_SOURCES.md](../docs/UPSTREAM_SOURCES.md). The diagrams show the proposal. The commands below exercise research checks only.
 
 ## 1 · Run the same checks
 

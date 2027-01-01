@@ -44,13 +44,13 @@ flowchart TD
 
 | Step | Source | In → out |
 |---|---|---|
-| Local studio | [localStudio](../server/director/local.ts), [setup](../server/director/cloud.ts) | `.env` keys and the private asset folder → the storage and permission interface that the chat already uses. It is absent in production |
-| Story | [writeStory and readStory](../server/director/story.ts) | Directions → title, animal, place and a list of allowed actions. Anything outside the list is rejected |
-| Pictures | [produceCartoon](../server/director/cartoon.ts) | Two prompts → two PNGs. Each is kept until its own prompt changes |
-| Joints | [findParts](../server/director/story.ts) | Animal picture → three sets of points. The cutter uses the median |
-| Puppet | [rig.py](../rendering/cartoon/rig.py) | Picture and points → layers, bones and how strongly each piece of skin follows each bone |
-| Film | [stage.js](../rendering/cartoon/stage.js), [film](../rendering/cartoon.ts) | Story data and the puppet → frames. A frame depends only on its time |
-| Sound | [sound.py](../rendering/cartoon/sound.py), [cues](../rendering/cartoon.ts) | Actions and mood → synthesised score and effects |
+| Local studio | [localStudio](../../server/director/local.ts), [setup](../../server/director/cloud.ts) | `.env` keys and the private asset folder → the storage and permission interface that the chat already uses. It is absent in production |
+| Story | [writeStory and readStory](https://github.com/hrk-codes/VeoX_AI/blob/b4103c6/server/director/story.ts) | Directions → title, animal, place and a list of allowed actions. Anything outside the list is rejected |
+| Pictures | [produceCartoon](../../server/director/cartoon.ts) | Two prompts → two PNGs. Each is kept until its own prompt changes |
+| Joints | [findParts](https://github.com/hrk-codes/VeoX_AI/blob/b4103c6/server/director/story.ts) | Animal picture → three sets of points. The cutter uses the median |
+| Puppet | [rig.py](https://github.com/hrk-codes/VeoX_AI/blob/b4103c6/rendering/cartoon/rig.py) | Picture and points → layers, bones and how strongly each piece of skin follows each bone |
+| Film | [stage.js](https://github.com/hrk-codes/VeoX_AI/blob/b4103c6/rendering/cartoon/stage.js), [film](../../rendering/cartoon.ts) | Story data and the puppet → frames. A frame depends only on its time |
+| Sound | [sound.py](../../rendering/cartoon/sound.py), [cues](../../rendering/cartoon.ts) | Actions and mood → synthesised score and effects |
 
 Gemini never supplies code. It returns data that must match a schema. The motion, the water and the drawing code are VeoX source files.
 

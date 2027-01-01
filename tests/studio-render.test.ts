@@ -35,7 +35,7 @@ test('Export renders the trusted study through Fastify, downloads it and plays t
     assert.equal((await decodeHashes(file)).length, spec.frames);
     const bytes = await readFile(file);
     console.log(info, 'SHA-256', createHash('sha256').update(bytes).digest('hex'));
-    console.log('Matches tracked MP4 on this machine:', bytes.equals(await readFile('docs/stage-03-demo.mp4')));
+    console.log('Matches tracked MP4 on this machine:', bytes.equals(await readFile('docs/history/stage-03/demo.mp4')));
     await page.keyboard.press('Escape');
     await page.getByRole('button', {name: 'Play', exact: true}).click();
     await page.waitForFunction(() => {

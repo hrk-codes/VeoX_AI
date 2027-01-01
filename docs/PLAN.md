@@ -1,6 +1,6 @@
 # Stage plan
 
-Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authorizes one stage at a time. Review the [engineering rules](AGENTS.md) before starting. Each stage ends with evidence, a teaching walkthrough, documentation updates and an explicit stop.
+Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authorizes one stage at a time. Review the [engineering rules](../AGENTS.md) before starting. Each stage ends with evidence, a teaching walkthrough, documentation updates and an explicit stop.
 
 | Stage | State | What the owner should be able to verify |
 |---|---|---|
@@ -16,9 +16,9 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 10 · Multimedia and generative intelligence | Delivered for creative review | Local mix, Cloudflare images and edits, Gemini narration, timed captions and cost evidence |
 | 11 · Optimization, cost intelligence and evaluations | Delivered for review | Verify one-scene regeneration, cost limits, cache integrity, dashboard and evaluation evidence |
 | 12 · Production-grade SaaS | Local build delivered for final review | Verify registration, isolated libraries, simulated billing, quotas, exports and release gates |
-| 13 · Chat-directed animation | Implementation ready for review | [Inspect the blank workspace, progressive scenes, voice and text direction, revision behavior and hosted configuration](docs/STAGE_13.md) |
-| 14 · Private hosted pilot | Local prompt preview available. Hosted accounts pending. | [Local preview and hosted setup](docs/STAGE_14.md) |
-| 15 · Cartoon engine in the local studio | Implemented locally on its own branch. Owner review pending | [One sentence to a drawn, moving cartoon with sound. Inspect frames, not only test results](docs/STAGE_15.md) |
+| 13 · Chat-directed animation | Implementation ready for review | [Inspect the blank workspace, progressive scenes, voice and text direction, revision behavior and hosted configuration](history/STAGE_13.md) |
+| 14 · Private hosted pilot | Local prompt preview available. Hosted accounts pending. | [Local preview and hosted setup](history/STAGE_14.md) |
+| 15 · Cartoon engine in the local studio | Implemented locally on its own branch. Owner review pending | [One sentence to a drawn, moving cartoon with sound. Inspect frames, not only test results](history/STAGE_15.md) |
 
 ## Stage 14 execution plan · 18 December
 
@@ -34,16 +34,16 @@ Stage 14 covers the private pilot. The owner approved preparation only. Paid hos
 
 1. Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), the [architecture](ARCHITECTURE.md) and [decision record](DECISIONS.md).
 2. Walk the [actual execution paths](UPSTREAM_SOURCES.md). Compare branches, release tags, npm archives and local binaries. Separate source analysis from executed checks.
-3. Follow [research/CHECKS.md](research/CHECKS.md) to reproduce approval failures, frame-range behavior and the Three.js loading finding.
+3. Follow [research/CHECKS.md](../research/CHECKS.md) to reproduce approval failures, frame-range behavior and the Three.js loading finding.
 4. Decide whether to approve the proposed foundation. Research completion does not start implementation.
 
 ## Stage 02 · Engineering foundation
 
-The owner authorized this stage on 15 December 2026. The [walkthrough](docs/STAGE_02.md) contains the flowchart, screenshot, source references and manual checks.
+The owner authorized this stage on 15 December 2026. The [walkthrough](history/STAGE_02.md) contains the flowchart, screenshot, source references and manual checks.
 
 **Inputs.** Re-read the standing instructions, current context, approved research, decisions, product requirements and architecture. Inspect local tool availability again. Resolve any amendment to D01–D03 before choosing dependencies.
 
-**Work sequence.** Establish the approved frontend, API and worker boundaries. Introduce configuration validation, private asset storage, logs with request and job IDs and clear error handling. Add database migrations, project and scene persistence, a durable job path and tests. Keep creative and rendering boundaries small. The setup command creates the ignored local `.env`. See `README.md`, `SECURITY.md` and local infrastructure configuration.
+**Work sequence.** Establish the approved frontend, API and worker boundaries. Introduce configuration validation, private asset storage, logs with request and job IDs and clear error handling. Add database migrations, project and scene persistence, a durable job path and tests. Keep creative and rendering boundaries small. The setup command creates the ignored local `.env`. See `README.md`, `docs/SECURITY.md` and local infrastructure configuration.
 
 **Demonstration.** Start from the documented setup. Apply migrations. Open the actual URL, create a project with a scene, inspect the saved record, restart and retrieve it. Run a harmless background job and check health. Delete the disposable project and show it cannot be retrieved. Test invalid input, ownership isolation, a worker retry, and storage failure. Use test data for destructive checks.
 
@@ -51,7 +51,7 @@ The owner authorized this stage on 15 December 2026. The [walkthrough](docs/STAG
 
 ## Stage 03 · Rendering validation
 
-The owner authorized this stage on 15 December 2026. See the [rendered video, complete stack and source walkthrough](docs/STAGE_03.md).
+The owner authorized this stage on 15 December 2026. See the [rendered video, complete stack and source walkthrough](history/STAGE_03.md).
 
 **Inputs.** Re-read approved results. Confirm the engine, exact packages, transitive licenses, Chrome build, codec configuration and isolation strategy. Prioritize HyperFrames if those checks support it.
 
@@ -63,39 +63,39 @@ The owner authorized this stage on 15 December 2026. See the [rendered video, co
 
 ## Stage 04 · Professional creative workspace
 
-The owner requested the start of Phase B on 15 December 2026. [Visual review](docs/STAGE_04.md) covers the connected local editor and [design language](DESIGN.md).
+The owner requested the start of Phase B on 15 December 2026. [Visual review](history/STAGE_04.md) covers the connected local editor and [design language](DESIGN.md).
 
 ## Stage 05 · Creative intelligence
 
-The owner requested the next stage on 15 December 2026. Follow the [walkthrough](docs/STAGE_05.md) from an instruction to a validated, saved plan. Review the four [fixture evaluations](EVALS.md), voice correction, timeline and JSON export. The default provider is a development fixture.
+The owner requested the next stage on 15 December 2026. Follow the [walkthrough](history/STAGE_05.md) from an instruction to a validated, saved plan. Review the four [fixture evaluations](EVALS.md), voice correction, timeline and JSON export. The default provider is a development fixture.
 
 ## Stage 06 · Progressive visualization and human control
 
-On 16 December 2026 the owner requested one next step after assessing Stages 04–07. Stage 06 adds local illustrated previews, single-scene edits, revision history, feedback and approval locks. [Compare the PNGs and verify the workflow](docs/STAGE_06.md).
+On 16 December 2026 the owner requested one next step after assessing Stages 04–07. Stage 06 adds local illustrated previews, single-scene edits, revision history, feedback and approval locks. [Compare the PNGs and verify the workflow](history/STAGE_06.md).
 
 ## Stage 07 · Autonomous production orchestration
 
-On 16 December 2026 the owner requested the next stage and continued the interrupted work. [Inspect the studio, real export and recovery tests](docs/STAGE_07.md). The local worker serves three execution modes and validates a silent MP4.
+On 16 December 2026 the owner requested the next stage and continued the interrupted work. [Inspect the studio, real export and recovery tests](history/STAGE_07.md). The local worker serves three execution modes and validates a silent MP4.
 
 ## Stage 08 · Advanced 2D production
 
-On 16 December 2026 the owner requested the next build. [Review the three films](docs/STAGE_08.md), inspect the prompt and layer data, edit in the studio and verify a new export. Stop for creative approval. The other supplied briefs remain future work.
+On 16 December 2026 the owner requested the next build. [Review the three films](history/STAGE_08.md), inspect the prompt and layer data, edit in the studio and verify a new export. Stop for creative approval. The other supplied briefs remain future work.
 
 ## Stage 09 · 3D video production
 
-On 16 December 2026 the owner asked for the next stage after Stage 08. [Review the two videos and reproduce an edit](docs/STAGE_09.md). The editor shares the existing film timeline and exporter. Stop for visual review. Leave provider credentials unset.
+On 16 December 2026 the owner asked for the next stage after Stage 08. [Review the two videos and reproduce an edit](history/STAGE_09.md). The editor shares the existing film timeline and exporter. Stop for visual review. Leave provider credentials unset.
 
 ## Stage 10 · Multimedia and generative intelligence
 
-The owner authorized Stage 10 on 16 December 2026 and selected free-tier Cloudflare images and edits plus Gemini narration. [Review the live demonstration and reproduce the checks](docs/STAGE_10.md). Stop for creative review. Paid generation and Stage 11 remain outside this stage.
+The owner authorized Stage 10 on 16 December 2026 and selected free-tier Cloudflare images and edits plus Gemini narration. [Review the live demonstration and reproduce the checks](history/STAGE_10.md). Stop for creative review. Paid generation and Stage 11 remain outside this stage.
 
 ## Stage 11 · Optimization, cost intelligence and evaluations
 
-Authorized on 16 December 2026. [Compare the two renders](docs/STAGE_11.md) and verify the [measurement limits](COST_MODEL.md). Stop for human review before Stage 12.
+Authorized on 16 December 2026. [Compare the two renders](history/STAGE_11.md) and verify the [measurement limits](COST_MODEL.md). Stop for human review before Stage 12.
 
 ## Stage 12 · Final local review
 
-On 17 December 2026 the owner authorized Stage 12 with local authentication, private workspaces and simulated subscriptions. [Manual acceptance steps](docs/STAGE_12.md) · [Release gates](docs/RELEASE_12.md). Stop for final approval. No public release or real billing.
+On 17 December 2026 the owner authorized Stage 12 with local authentication, private workspaces and simulated subscriptions. [Manual acceptance steps](history/STAGE_12.md) · [Release gates](history/RELEASE_12.md). Stop for final approval. No public release or real billing.
 
 ## Standing teaching format
 

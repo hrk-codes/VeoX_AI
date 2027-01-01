@@ -1,10 +1,10 @@
 # Stage 07 · From a prompt to a playable video
 
-16 December 2026 · [Verified MP4](stage-07-demo.mp4) · [Rendering](stage-07-live.png) · [Playback](stage-07-playback.png) · [Recorded test output](stage-07-terminal.txt)
+16 December 2026 · [Verified MP4](stage-07/demo.mp4) · [Rendering](stage-07/live.png) · [Playback](stage-07/playback.png) · [Recorded test output](stage-07/terminal.txt)
 
 The studio turns a saved storyboard into a silent, illustrated H.264 video. The demonstration used the development planner, real PNG assets, HyperFrames, Chrome and FFmpeg. The only inputs to motion rendering are the source image, scene timing and a trusted local effect. No language model, paid generation or external publishing was used.
 
-![Chrome during the second scene, with the first 60 frames saved](stage-07-live.png)
+![Chrome during the second scene, with the first 60 frames saved](stage-07/live.png)
 
 ## Try the workflow
 
@@ -46,15 +46,15 @@ flowchart TD
   C --> R
 ```
 
-1. [PromptForm](../web/src/Creative.tsx) sends the instruction and optional scoped permission. [registerCreative](../server/api/creative.ts) validates the request. [createStoryboard](../server/projects/repository.ts) serializes equal request IDs before planning. It persists the brief, timeline, manifest job and optional initial run together. A planning failure leaves no saved production.
-2. [previews](../server/projects/review.ts) shares a project lock across concurrent preview requests. It verifies approval digests before reusing images. [createRun and controlRun](../server/jobs/production.ts) check rejection, approval, mode, scope and sequence. The [production table](../server/db/migrations/004_production.sql) anchors state to a specific immutable project revision.
-3. [runProductionStep](../server/jobs/produce.ts) claims one phase or segment. A ten-second renewable ownership lease lets another worker recover abandoned work. Project and token checks guard each commit. Approval waits do not consume attempts. A phase gets at most three attempts before manual intervention. Retries wait two then four seconds.
-4. [renderClip](../rendering/hyperframes.ts) seeks [the trusted scene template](../rendering/template/clip.js) at a scene-relative offset. Each segment covers at most 240 frames and ends at a scene boundary. Reported progress can include in-flight frames. Cancel discards only the uncommitted portion of a render. Resume restarts that segment or restores a pending approval. Assembly checks stored hashes and uses stream copy. [inspectVideo](../rendering/verify.ts) checks timing, stream properties and frame count. A separate FFmpeg decode must also succeed.
-5. [registerProduction](../server/api/production.ts) serves the owner’s progress stream and private video with byte ranges. [ProductionPanel](../web/src/Production.tsx) shows live images, rendered frames, checkpoints, controls and playback. SSE reconnection receives the full current state and recorded history.
+1. [PromptForm](../../web/src/Creative.tsx) sends the instruction and optional scoped permission. [registerCreative](../../server/api/creative.ts) validates the request. [createStoryboard](../../server/projects/repository.ts) serializes equal request IDs before planning. It persists the brief, timeline, manifest job and optional initial run together. A planning failure leaves no saved production.
+2. [previews](../../server/projects/review.ts) shares a project lock across concurrent preview requests. It verifies approval digests before reusing images. [createRun and controlRun](../../server/jobs/production.ts) check rejection, approval, mode, scope and sequence. The [production table](../../server/db/migrations/004_production.sql) anchors state to a specific immutable project revision.
+3. [runProductionStep](../../server/jobs/produce.ts) claims one phase or segment. A ten-second renewable ownership lease lets another worker recover abandoned work. Project and token checks guard each commit. Approval waits do not consume attempts. A phase gets at most three attempts before manual intervention. Retries wait two then four seconds.
+4. [renderClip](../../rendering/hyperframes.ts) seeks [the trusted scene template](../../rendering/template/clip.js) at a scene-relative offset. Each segment covers at most 240 frames and ends at a scene boundary. Reported progress can include in-flight frames. Cancel discards only the uncommitted portion of a render. Resume restarts that segment or restores a pending approval. Assembly checks stored hashes and uses stream copy. [inspectVideo](../../rendering/verify.ts) checks timing, stream properties and frame count. A separate FFmpeg decode must also succeed.
+5. [registerProduction](../../server/api/production.ts) serves the owner’s progress stream and private video with byte ranges. [ProductionPanel](../../web/src/Production.tsx) shows live images, rendered frames, checkpoints, controls and playback. SSE reconnection receives the full current state and recorded history.
 
 ## Reproduce from the workspace root
 
-Use Node 24 and the existing local setup. For a new checkout follow [first install](../README.md#first-install-on-a-fresh-checkout). Chrome or Edge, FFmpeg with libx264 and ffprobe are required. Set `VEOX_CHROME_PATH`, `VEOX_FFMPEG_PATH` and `VEOX_FFPROBE_PATH` in the ignored local environment when the programs are outside the normal search paths. This workspace already has the media tools configured.
+Use Node 24 and the existing local setup. For a new checkout follow [first install](../../README.md#first-install-on-a-fresh-checkout). Chrome or Edge, FFmpeg with libx264 and ffprobe are required. Set `VEOX_CHROME_PATH`, `VEOX_FFMPEG_PATH` and `VEOX_FFPROBE_PATH` in the ignored local environment when the programs are outside the normal search paths. This workspace already has the media tools configured.
 
 With the studio stopped, run the following in PowerShell. Migration 004 adds the production table and queue indexes. Applying migrations a second time reported that the database was current.
 
@@ -94,11 +94,11 @@ Get-FileHash .\docs\stage-07-demo.mp4 -Algorithm SHA256
 
 ## Inspect the evidence
 
-- [Chrome test](../tests/production.test.ts) submitted the prompt, replayed the request, then interrupted scene two after observing 75 frames of progress. Only frames 1–60 had committed. After reload the owner resumed. The first segment retained its file ID and SHA-256. The remaining saves covered 61–120 and 121–180. All three source image references stayed identical. A second browser identity received HTTP 404. The test also checked byte ranges, playback to the end, frame variation in all scenes and dialog width at 390 pixels.
-- [Database and API tests](../tests/foundation.test.ts) used a unique disposable schema in the test database. The crash test killed a separate worker holding a real lease, waited for expiry, and checked recovery. The three ENOENT errors in the log come from deliberately removing a test PNG. The worker stopped retrying. Restoring the original bytes and resuming produced a verified video. Other checks exercise manual and assisted decisions, stale actions, conflicts, duplicate planning, permission failures and deletion.
-- The [six-second file](stage-07-demo.mp4) is 736,460 bytes, 960 × 540, 30 fps, 180 decoded frames, H.264 yuv420p. Its SHA-256 is `bc1e6fdbcd5f5927d8ab8b30cc09b5f30d8b97730a2cbe747bf6145c69fb9b5a`. The digest identifies this saved artifact. Different local encoders may yield different bytes. A separate single-scene request of 8.033 seconds joined 240 frames and one trailing frame, then verified all 241.
+- [Chrome test](../../tests/production.test.ts) submitted the prompt, replayed the request, then interrupted scene two after observing 75 frames of progress. Only frames 1–60 had committed. After reload the owner resumed. The first segment retained its file ID and SHA-256. The remaining saves covered 61–120 and 121–180. All three source image references stayed identical. A second browser identity received HTTP 404. The test also checked byte ranges, playback to the end, frame variation in all scenes and dialog width at 390 pixels.
+- [Database and API tests](../../tests/foundation.test.ts) used a unique disposable schema in the test database. The crash test killed a separate worker holding a real lease, waited for expiry, and checked recovery. The three ENOENT errors in the log come from deliberately removing a test PNG. The worker stopped retrying. Restoring the original bytes and resuming produced a verified video. Other checks exercise manual and assisted decisions, stale actions, conflicts, duplicate planning, permission failures and deletion.
+- The [six-second file](stage-07/demo.mp4) is 736,460 bytes, 960 × 540, 30 fps, 180 decoded frames, H.264 yuv420p. Its SHA-256 is `bc1e6fdbcd5f5927d8ab8b30cc09b5f30d8b97730a2cbe747bf6145c69fb9b5a`. The digest identifies this saved artifact. Different local encoders may yield different bytes. A separate single-scene request of 8.033 seconds joined 240 frames and one trailing frame, then verified all 241.
 
-![Chrome playing the verified export](stage-07-playback.png)
+![Chrome playing the verified export](stage-07/playback.png)
 
 **Manual failure check.** Create a disposable storyboard with automatic production unchecked. Reject one scene. Open **Export** and select autonomous mode. Expect a rejection warning and a disabled start button. Resolve that scene through review. On a separate automatic run, cancel after one segment is saved, reload and reopen **Export**. Expect **Resume production** and the same saved segment count. Closing a dialog alone leaves the worker running.
 

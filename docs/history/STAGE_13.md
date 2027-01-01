@@ -40,16 +40,16 @@ flowchart TD
 
 | Boundary | Source and behavior |
 |---|---|
-| Browser | [Shell](../web/src/Accounts.tsx) opens [Director](../web/src/Director.tsx). [VoiceInput](../web/src/VoiceInput.tsx) collects up to 60 seconds after permission. [Panels](../web/src/DirectorPanels.tsx) handles secrets and manual edits. The browser uses same-origin requests and session cookies. |
-| API | [registerDirector](../server/api/director.ts) checks the authenticated active workspace. The 2 MiB transcription route returns editable text. Media reads require session ownership and an exact asset reference. The API currently buffers the object before serving byte ranges. |
-| Durable state | [Migration 006](../server/db/migrations/006_director.sql) adds three tables and a restricted access view. [submit](../server/director/commands.ts) serializes workspace commands, checks revision numbers and fingerprints requests to make a retry safe. Prior payloads are retained on the server. |
-| Background execution | [runDirector](../server/director/worker.ts) claims a job with a PostgreSQL row lock. A unique lease fences each write. The worker checks access and cancellation every two seconds, times out after 30 minutes and marks expired work failed without automatic provider retries. |
-| AI and keys | [cloudConfig and credentials](../server/director/cloud.ts) use a separate host key with AES-256-GCM, a random nonce and workspace and service as authenticated data. [plan](../server/director/plan.ts) validates model JSON. [providers](../server/media/providers.ts) handles FLUX and speech. No model-supplied script executes. |
-| Render | [produce and composition](../server/director/render.ts) create timed layers, generate narration, derive duration from the actual audio, render each shot, mix music and check decoding. [compileFilm](../rendering/template.ts) embeds normalized artwork for an isolated Chrome session. [Canvas](../shared/paint.js) and [Three.js](../shared/world-render.js) use the existing trusted runtime. Temporary worker files are removed on normal success or exception. |
+| Browser | [Shell](../../web/src/Accounts.tsx) opens [Director](../../web/src/Director.tsx). [VoiceInput](../../web/src/VoiceInput.tsx) collects up to 60 seconds after permission. [Panels](../../web/src/DirectorPanels.tsx) handles secrets and manual edits. The browser uses same-origin requests and session cookies. |
+| API | [registerDirector](../../server/api/director.ts) checks the authenticated active workspace. The 2 MiB transcription route returns editable text. Media reads require session ownership and an exact asset reference. The API currently buffers the object before serving byte ranges. |
+| Durable state | [Migration 006](../../server/db/migrations/006_director.sql) adds three tables and a restricted access view. [submit](../../server/director/commands.ts) serializes workspace commands, checks revision numbers and fingerprints requests to make a retry safe. Prior payloads are retained on the server. |
+| Background execution | [runDirector](../../server/director/worker.ts) claims a job with a PostgreSQL row lock. A unique lease fences each write. The worker checks access and cancellation every two seconds, times out after 30 minutes and marks expired work failed without automatic provider retries. |
+| AI and keys | [cloudConfig and credentials](../../server/director/cloud.ts) use a separate host key with AES-256-GCM, a random nonce and workspace and service as authenticated data. [plan](../../server/director/plan.ts) validates model JSON. [providers](../../server/media/providers.ts) handles FLUX and speech. No model-supplied script executes. |
+| Render | [produce and composition](../../server/director/render.ts) create timed layers, generate narration, derive duration from the actual audio, render each shot, mix music and check decoding. [compileFilm](../../rendering/template.ts) embeds normalized artwork for an isolated Chrome session. [Canvas](../../shared/paint.js) and [Three.js](../../shared/world-render.js) use the existing trusted runtime. Temporary worker files are removed on normal success or exception. |
 
 ## Reproduce the checks
 
-Use PowerShell from the repository root with Node 24, the existing npm dependencies, separate loopback test PostgreSQL, Chrome with WebGL 2 and FFmpeg. See [setup](../README.md) and [host settings](../deploy/README.md). Stop writers and take a verified backup before applying pending migrations. The development database here already has migration 006.
+Use PowerShell from the repository root with Node 24, the existing npm dependencies, separate loopback test PostgreSQL, Chrome with WebGL 2 and FFmpeg. See [setup](../../README.md) and [host settings](../../deploy/README.md). Stop writers and take a verified backup before applying pending migrations. The development database here already has migration 006.
 
 ```powershell
 npm.cmd run typecheck
@@ -61,7 +61,7 @@ npm.cmd run test:studio
 Invoke-RestMethod 'http://127.0.0.1:5173/api/health'
 ```
 
-The health command expects the development server to be running. Use `npm.cmd run dev` in another terminal if it is stopped. For just the empty workspace browser check use `npm.cmd run test:studio -- director-browser`. [Integration test](../tests/director.test.ts) uses a disposable PostgreSQL schema, in-memory object storage and injected provider responses. It tests real browser and renderer code. [Home test](../tests/director-browser.test.ts) checks registration and the disabled state.
+The health command expects the development server to be running. Use `npm.cmd run dev` in another terminal if it is stopped. For just the empty workspace browser check use `npm.cmd run test:studio -- director-browser`. [Integration test](../../tests/director.test.ts) uses a disposable PostgreSQL schema, in-memory object storage and injected provider responses. It tests real browser and renderer code. [Home test](../../tests/director-browser.test.ts) checks registration and the disabled state.
 
 To inspect the hosted client bundle without launching a service or granting provider access, run this in a separate PowerShell session.
 

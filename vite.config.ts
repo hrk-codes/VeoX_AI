@@ -26,7 +26,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {'/api': 'http://' + localHost + ':' + (process.env.API_PORT ?? 3000)},
     fs: {
-      allow: ['web', 'shared', 'node_modules', 'docs/stage-03-demo.mp4',
+      allow: ['web', 'shared', 'node_modules', 'docs/history/stage-03/demo.mp4',
         'rendering/fixtures/stage-03.json', 'rendering/composition.ts'].map(path => resolve(rootDir, path)),
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.local/**', '**/.research/**'],
     },

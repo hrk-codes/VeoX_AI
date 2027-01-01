@@ -2,13 +2,13 @@
 
 The proof turns a structured JSON composition into a ten-second motion graphics video. It has three scenes, animated titles, moving graphics and two background dissolves. It exercises HyperFrames timing, browser capture and video encoding from the terminal.
 
-[Play the MP4](stage-03-demo.mp4) · [Frame contact sheet](stage-03-contact-sheet.png) · [Verification report](stage-03-verification.json) · [Terminal log](stage-03-terminal.txt)
+[Play the MP4](stage-03/demo.mp4) · [Frame contact sheet](stage-03/contact-sheet.png) · [Verification report](stage-03/verification.json) · [Terminal log](stage-03/terminal.txt)
 
 ## Full flow through Stage 03
 
-![Technical flowchart of research, the local project workspace, and isolated video rendering](architecture-through-stage-03.png)
+![Technical flowchart of research, the local project workspace, and isolated video rendering](stage-03/architecture-through-stage-03.png)
 
-[Editable flowchart](architecture-through-stage-03.svg) · [Architecture and trade-offs](../ARCHITECTURE.md)
+[Editable flowchart](stage-03/architecture-through-stage-03.svg) · [Architecture and trade-offs](../ARCHITECTURE.md)
 
 | Stage | Stack | What it delivers |
 |---|---|---|
@@ -20,11 +20,11 @@ Stage 02 stores scene revisions and a rational project clock. Stage 03 reads a s
 
 ## Input, process and output
 
-1. The [fixture](../rendering/fixtures/stage-03.json) defines a 1920 × 1080 canvas, 30 fps, 300 frames and three half-open scene intervals. The 15-frame transitions begin at frames 102 and 201 and blend the incoming background over the outgoing one.
-2. [parseComposition](../rendering/composition.ts) checks dimensions, timing, scene kinds and text. The contract accepts structured values. It rejects unknown fields, executable input and markup. The renderer interface accepts that composition and a destination path.
-3. [compileHyperFrames](../rendering/template.ts) builds the HTML using a trusted [Canvas 2D drawing script](../rendering/template/motion.js). Chrome receives one document through Playwright's in-memory request fulfillment. The document and browser stay offline.
-4. [HyperFramesRenderer](../rendering/hyperframes.ts) waits for HyperFrames readiness, seeks to each frame, reads its canvas pixels and streams lossless PNG frames to FFmpeg. Reading canvas pixels avoids asynchronous screenshot composition. FFmpeg compresses the stream with libx264 and writes a fast-start H.264 MP4.
-5. [verify.ts](../rendering/verify.ts) counts decoded frames with ffprobe, checks their timestamps and runs a full FFmpeg decode. Chrome seeks into the scenes and plays through the export. The repeat test compares all decoded frame hashes and measures PSNR on any mismatches. The report preserves both the frame match count and the minimum visual comparison result when applicable.
+1. The [fixture](../../rendering/fixtures/stage-03.json) defines a 1920 × 1080 canvas, 30 fps, 300 frames and three half-open scene intervals. The 15-frame transitions begin at frames 102 and 201 and blend the incoming background over the outgoing one.
+2. [parseComposition](../../rendering/composition.ts) checks dimensions, timing, scene kinds and text. The contract accepts structured values. It rejects unknown fields, executable input and markup. The renderer interface accepts that composition and a destination path.
+3. [compileHyperFrames](../../rendering/template.ts) builds the HTML using a trusted [Canvas 2D drawing script](../../rendering/template/motion.js). Chrome receives one document through Playwright's in-memory request fulfillment. The document and browser stay offline.
+4. [HyperFramesRenderer](../../rendering/hyperframes.ts) waits for HyperFrames readiness, seeks to each frame, reads its canvas pixels and streams lossless PNG frames to FFmpeg. Reading canvas pixels avoids asynchronous screenshot composition. FFmpeg compresses the stream with libx264 and writes a fast-start H.264 MP4.
+5. [verify.ts](../../rendering/verify.ts) counts decoded frames with ffprobe, checks their timestamps and runs a full FFmpeg decode. Chrome seeks into the scenes and plays through the export. The repeat test compares all decoded frame hashes and measures PSNR on any mismatches. The report preserves both the frame match count and the minimum visual comparison result when applicable.
 
 The clip is a silent motion study. The timeline starts at 0 s, changes scenes at 3.4 s and 6.7 s, and ends at 10 s. The last displayed frame has timestamp 9.966667 s.
 
@@ -41,7 +41,7 @@ The clip is a silent motion study. The timeline starts at 0 s, changes scenes at
 | FFmpeg reported peak RSS | 489,072 KiB | 489,116 KiB |
 | H.264 MP4 output bytes | 2,797,975 | 2,797,975 |
 
-Chrome 158.0.8127.109 played to the end and decoded images at seven seek positions, including both dissolves. Both passes had identical lossless capture hashes and matching decoded hashes for all 300 frames. Screenshot-based capture earlier in development varied across runs. Direct Canvas 2D reads removed that discrepancy on this machine. Encoding overlapped capture, so the durations do not add together. [Raw measurements](stage-03-verification.json)
+Chrome 158.0.8127.109 played to the end and decoded images at seven seek positions, including both dissolves. Both passes had identical lossless capture hashes and matching decoded hashes for all 300 frames. Screenshot-based capture earlier in development varied across runs. Direct Canvas 2D reads removed that discrepancy on this machine. Encoding overlapped capture, so the durations do not add together. [Raw measurements](stage-03/verification.json)
 
 ## Run it and check the result
 
@@ -68,7 +68,7 @@ Look for video size 1920 × 1080, frame rate 30/1, 300 decoded frames and 10 sec
 
 The same browser context policy runs the isolation probes and the rendering page. A sandboxed frame has an opaque origin. CSP admits only the exact checked-in script and pinned runtime byte hashes. The browser gets a minimal environment, a fresh context, no app cookies, offline request handling and no server exposing workspace files. The proof tested denial of a harmless host file, a local network endpoint and outbound fetches. Those probes ran before the video capture.
 
-The renderer accepts bounded structured JSON. Arbitrary uploads and executable templates are outside the supported surface. The browser-level controls are verified for this proof. Production work involving hostile inputs still needs a separately evaluated OS or VM execution boundary. [Source](../rendering/isolation.ts)
+The renderer accepts bounded structured JSON. Arbitrary uploads and executable templates are outside the supported surface. The browser-level controls are verified for this proof. Production work involving hostile inputs still needs a separately evaluated OS or VM execution boundary. [Source](../../rendering/isolation.ts)
 
 PNG frames stream directly to FFmpeg. Measurements show elapsed render time including in-process checks, frame-capture time, sampled combined browser working set, sampled Node RSS, Chromium process CPU time, FFmpeg benchmark timings and final file size. Working-set samples can include shared pages and miss short-lived peaks. The profile is a local CPU baseline. Exact output across hardware, browser versions or operating systems requires separate verification.
 

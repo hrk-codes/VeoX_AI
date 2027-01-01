@@ -1,6 +1,6 @@
 # Stage 11 · Change one scene, keep the other two
 
-[Open the local studio](http://127.0.0.1:5173/) · [Original](../web/public/stage-11/original.mp4) · [Edited](../web/public/stage-11/edited.mp4) · [Costs](../COST_MODEL.md) · [Evaluations](../EVALS.md)
+[Open the local studio](http://127.0.0.1:5173/) · [Original](../../web/public/stage-11/original.mp4) · [Edited](../../web/public/stage-11/edited.mp4) · [Costs](../COST_MODEL.md) · [Evaluations](../EVALS.md)
 
 ![Three illustrated shots, measured times and verification results](stage-11/dashboard.png)
 
@@ -71,12 +71,12 @@ The first evaluation reads recorded evidence. The benchmark creates and drops a 
 
 | Start here | Follow the data |
 |---|---|
-| [Benchmark](../scripts/benchmark.ts) | `measure` runs the real worker. It locks the outer shots before the edit, verifies previous file IDs and compares decoded shot hashes. |
-| [Render identity](../rendering/cache.ts) · [clip animation](../rendering/template/clip.js) | `segmentKey` hashes only the dependencies relevant to local frame playback plus renderer identity. |
-| [Worker](../server/jobs/produce.ts) | `lookup` verifies an earlier completed segment. `advance` renders misses. `finish` checks the current revision and lease before saving either result. |
-| [Standalone base](../server/media/base.ts) | `silentBase` hashes the compiled film and stores one verified master with an atomic rename. |
-| [Mix](../server/media/produce.ts) · [controls](../web/src/Soundtrack.tsx) | `produceMedia` reserves unique misses, verifies bytes, enforces the cap and records fresh token usage. |
-| [Evaluation](../scripts/evaluate.ts) · [audio](../scripts/verify-media.ts) | Test storyboard constraints, real frame hashes, playback, timestamps, AAC duration and caption cues. |
-| [API](../server/api/evaluations.ts) · [dashboard](../web/src/Evaluations.tsx) | `GET /api/evaluations` provides private counters. Recorded examples come only from [public demo files](../web/public/stage-11/). |
+| [Benchmark](../../scripts/benchmark.ts) | `measure` runs the real worker. It locks the outer shots before the edit, verifies previous file IDs and compares decoded shot hashes. |
+| [Render identity](../../rendering/cache.ts) · [clip animation](../../rendering/template/clip.js) | `segmentKey` hashes only the dependencies relevant to local frame playback plus renderer identity. |
+| [Worker](../../server/jobs/produce.ts) | `lookup` verifies an earlier completed segment. `advance` renders misses. `finish` checks the current revision and lease before saving either result. |
+| [Standalone base](../../server/media/base.ts) | `silentBase` hashes the compiled film and stores one verified master with an atomic rename. |
+| [Mix](../../server/media/produce.ts) · [controls](../../web/src/Soundtrack.tsx) | `produceMedia` reserves unique misses, verifies bytes, enforces the cap and records fresh token usage. |
+| [Evaluation](../../scripts/evaluate.ts) · [audio](../../scripts/verify-media.ts) | Test storyboard constraints, real frame hashes, playback, timestamps, AAC duration and caption cues. |
+| [API](../../server/api/evaluations.ts) · [dashboard](../../web/src/Evaluations.tsx) | `GET /api/evaluations` provides private counters. Recorded examples come only from [public demo files](../../web/public/stage-11/). |
 
 Stage 11 ends with review. Stage 12 would address production SaaS readiness and requires separate authorization.

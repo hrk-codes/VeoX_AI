@@ -133,7 +133,7 @@ def probes():
 
 
 def check_links():
-    content = (ROOT / "UPSTREAM_SOURCES.md").read_text(encoding="utf-8")
+    content = (ROOT / "docs" / "UPSTREAM_SOURCES.md").read_text(encoding="utf-8")
     links = re.findall(r"https://github.com/([^/]+/[^/]+)/blob/([0-9a-f]{40})/([^#)\s]+)#L(\d+)(?:-L(\d+))?", content)
     counts = {p["repo"]: 0 for p in PINS}
     for repo, commit, path, start, end in links:

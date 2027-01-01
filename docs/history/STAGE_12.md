@@ -1,6 +1,6 @@
 # Stage 12 · Accounts, private workspaces and test billing
 
-**17 December 2026 · Local review build** · [Open VeoX](http://127.0.0.1:5173/) · [Release report](RELEASE_12.md) · [Operations](../deploy/README.md)
+**17 December 2026 · Local review build** · [Open VeoX](http://127.0.0.1:5173/) · [Release report](RELEASE_12.md) · [Operations](../../deploy/README.md)
 
 ![Local registration screen using the Stage 09 Sun Gate render](stage-12/register.png)
 
@@ -74,7 +74,7 @@ Expect database and worker online, then **401**. The terminal has no browser coo
 4. For 2D, open **2D studio**, enter “A 5 second firefly story”, click **Plan film**, edit a layer and render the MP4. For **3D studio**, choose a product or landscape, move the camera and render. Both use 1280 × 720. These are separate exports. The 3D viewport requires WebGL 2.
 5. In **Soundtrack & AI visuals**, select **No voice** and music for a purely local test. Save the separate copy. Operator-controlled cloud generation is disabled on new accounts. Simulated upgrades do not enable it.
 
-[Play the verified six-second export](stage-07-demo.mp4) · [See the Stage 12 export screen](stage-12/playback.png)
+[Play the verified six-second export](stage-07/demo.mp4) · [See the Stage 12 export screen](stage-12/playback.png)
 
 ## 4 · Inspect usage and test billing
 
@@ -106,12 +106,12 @@ The browser suite launches an isolated copy of the compiled UI, API, worker, tem
 
 | Source | What to inspect |
 |---|---|
-| [Migration 005](../server/db/migrations/005_accounts.sql) | The composite session foreign key prevents a workspace from belonging to another account. |
-| [Account routes](../server/api/accounts.ts) · [session](../server/api/session.ts) | Follow registration, password verification, session lookup, legacy import and the replay-safe test event. |
-| [Account UI](../web/src/Accounts.tsx) · [editor](../web/src/App.tsx) | Follow sign-in, active workspace selection and the account panel. |
-| [Project limits](../server/projects/limits.ts) · [production](../server/jobs/production.ts) | Follow the workspace lock, UTC counter and transaction rollback on quota failure. |
-| [Worker](../server/jobs/start.ts) · [capture isolation](../rendering/isolation.ts) | Follow heartbeats, cancellation, offline browser contexts and restricted subprocess environments. |
-| [Release UI](../server/api/static.ts) · [deployment checks](../scripts/release.ts) | Inspect the built-file inventory and environment checks. |
-| [Security tests](../tests/accounts.test.ts) · [browser test](../tests/accounts-browser.test.ts) | Compare two users, parallel quota claims, rejected tampering and the end-to-end account flow. |
+| [Migration 005](../../server/db/migrations/005_accounts.sql) | The composite session foreign key prevents a workspace from belonging to another account. |
+| [Account routes](../../server/api/accounts.ts) · [session](../../server/api/session.ts) | Follow registration, password verification, session lookup, legacy import and the replay-safe test event. |
+| [Account UI](../../web/src/Accounts.tsx) · [editor](../../web/src/App.tsx) | Follow sign-in, active workspace selection and the account panel. |
+| [Project limits](../../server/projects/limits.ts) · [production](../../server/jobs/production.ts) | Follow the workspace lock, UTC counter and transaction rollback on quota failure. |
+| [Worker](../../server/jobs/start.ts) · [capture isolation](../../rendering/isolation.ts) | Follow heartbeats, cancellation, offline browser contexts and restricted subprocess environments. |
+| [Release UI](../../server/api/static.ts) · [deployment checks](../../scripts/release.ts) | Inspect the built-file inventory and environment checks. |
+| [Security tests](../../tests/accounts.test.ts) · [browser test](../../tests/accounts-browser.test.ts) | Compare two users, parallel quota claims, rejected tampering and the end-to-end account flow. |
 
 Stop here for final product review. No public launch or real billing is authorized.

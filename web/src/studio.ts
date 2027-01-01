@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {parseComposition} from '../../rendering/composition.ts';
 import source from '../../rendering/fixtures/stage-03.json?raw';
 import type {JobStatus, Project} from '../../shared/projects.ts';
-export {default as original} from '../../docs/stage-03-demo.mp4?url';
+export {default as original} from '../../docs/history/stage-03/demo.mp4?url';
 
 export const study = parseComposition(JSON.parse(source));
 export const statusLabel: Record<JobStatus, string> = {

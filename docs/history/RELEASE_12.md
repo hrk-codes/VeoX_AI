@@ -2,7 +2,7 @@
 
 **17 December 2026 · Local acceptance passed. Public launch remains on hold.**
 
-[Manual guide and flowchart](STAGE_12.md) · [Registration](stage-12/register.png) · [Library](stage-12/library.png) · [Test billing](stage-12/usage.png) · [Terminal evidence](stage-12/checks.txt) · [Runbook](../deploy/README.md)
+[Manual guide and flowchart](STAGE_12.md) · [Registration](stage-12/register.png) · [Library](stage-12/library.png) · [Test billing](stage-12/usage.png) · [Terminal evidence](stage-12/checks.txt) · [Runbook](../../deploy/README.md)
 
 ## Delivered
 
@@ -25,7 +25,7 @@
 
 Run the shorthand entries with `npm.cmd run`. These are aggregated test results from this stage. The last complete browser run took 242.5 seconds. It used disposable test accounts and separate focused journeys. No live cloud use was necessary. Voice checks used synthesized input through Chrome and Windows, leaving physical microphone quality untested.
 
-The resumed six-second storyboard export had 180 decoded H.264 frames at 960 × 540 and 30 fps. The browser cancelled at frame 75, retained the first 60 frames, reopened and completed the movie. Its SHA-256 matched the [existing sample](stage-07-demo.mp4) exactly, so the repository reuses that video. The browser also rendered an edited 2D film, a WebGL scene with a verified material change, a local narrated mix and the 300-frame motion study.
+The resumed six-second storyboard export had 180 decoded H.264 frames at 960 × 540 and 30 fps. The browser cancelled at frame 75, retained the first 60 frames, reopened and completed the movie. Its SHA-256 matched the [existing sample](stage-07/demo.mp4) exactly, so the repository reuses that video. The browser also rendered an edited 2D film, a WebGL scene with a verified material change, a local narrated mix and the 300-frame motion study.
 
 ![Resumed storyboard export in Chrome](stage-12/playback.png)
 
@@ -44,7 +44,7 @@ Local tests and simulated plan changes generated $0 in external charges. CPU, GP
 
 Before any public use, obtain separate approval and complete these checks.
 
-1. Provision restricted service identities and verify [database grants](../deploy/roles.sql) against the actual host. The development database user has elevated privileges. The studio is currently bound to HTTP loopback only. Validate the proxy, HTTPS, updates, network controls and service supervision. Caddy and the production role templates were not deployed.
+1. Provision restricted service identities and verify [database grants](../../deploy/roles.sql) against the actual host. The development database user has elevated privileges. The studio is currently bound to HTTP loopback only. Validate the proxy, HTTPS, updates, network controls and service supervision. Caddy and the production role templates were not deployed.
 2. Decide on verified email, password recovery, MFA, registration abuse prevention, deletion and retention rules. Workspaces are private to one account. Team invitations, SSO and real payment processing are outside this local setup.
 3. Deploy coordinated rate limiting before scaling beyond one API process. Establish render admission, CPU and memory budgets, storage limits and monitoring under realistic concurrent traffic. The renderer uses trusted templates in an offline browser. Standalone renders and mixing share the API host. No hostile executable upload or per-tenant VM isolation is provided.
 4. Establish encrypted off-host backups with scheduled drills and recovery targets. Confirm commercial rights for FFmpeg builds, H.264, speech and other providers. The included notices are an engineering inventory.

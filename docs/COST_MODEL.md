@@ -10,7 +10,7 @@ The local storyboard budget is **$0 in external charges**. A separate mix can us
 
 ## Measured cost of a revision
 
-One six-second 960 × 540 project at 30 fps on 16 December 2026. [Baseline](web/public/stage-11/before.json) · [Optimized](web/public/stage-11/after.json) · [Evaluation method](EVALS.md)
+One six-second 960 × 540 project at 30 fps on 16 December 2026. [Baseline](../web/public/stage-11/before.json) · [Optimized](../web/public/stage-11/after.json) · [Evaluation method](EVALS.md)
 
 | Work per finished video | Captured | Reused | Render phase | Total | Node CPU | External |
 |---|---:|---:|---:|---:|---:|---:|
@@ -40,7 +40,7 @@ The edit saved 10.619 seconds against the earlier edit. Against a new full rende
 3. Media survives a failed later step. A user-authorized retry with the same inputs checks it again. A damaged provider asset stops the mix to prevent surprise regeneration. A damaged local segment from an older render can be recaptured without external charges.
 4. `reportedTokens` sums new reported totals only. A cached asset retains its historical usage. `unmeteredSpeech` records missing totals on new hosted voice results. `externalRequests` counts new successful requests in the completed report. `billedUSD` is unknown for hosted requests. The estimate assumes free plans. Check the provider dashboards for actual billing.
 
-**Historical example.** The [Stage 10 recording](docs/stage-10/cloud/verification.json) includes 363 Gemini tokens over five successful lines, one rate-limit response and two images. Four cached lines contributed 267 historical tokens to the resumed mix. Its new line contributed 96. Stage 11 made no new hosted calls to measure this.
+**Historical example.** The [Stage 10 recording](history/stage-10/cloud/verification.json) includes 363 Gemini tokens over five successful lines, one rate-limit response and two images. Four cached lines contributed 267 historical tokens to the resumed mix. Its new line contributed 96. Stage 11 made no new hosted calls to measure this.
 
 ## How to read Workspace
 

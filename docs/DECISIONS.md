@@ -14,7 +14,7 @@ The owner then chose zero spend and asked to see the workflow before proceeding 
 
 The owner explicitly approved implementing a hosted VeoX API and worker with managed PostgreSQL and object storage, the existing editable Canvas and Three.js renderer, Gemini for planning, speech and voice commands, Cloudflare artwork and a music API. The owner requested English UI and replies, a blank first chat, automatic first generation, scene directions during production and manual adjustments only after completion. The earlier explicit Export choice applies to revised renders. The screenshot supplies layout inspiration only.
 
-Implementation choices within this scope are a private Cloudflare R2 adapter and Gemini API Lyria for instrumental music, keeping user credentials to two provider connections. New chats are separate from the prior studio. Neither live spending, external publication, provisioning, account enablement, a data transfer nor a public launch was approved. None was performed. No new package, subscription or provider agreement was added. [Stage 13 review](docs/STAGE_13.md)
+Implementation choices within this scope are a private Cloudflare R2 adapter and Gemini API Lyria for instrumental music, keeping user credentials to two provider connections. New chats are separate from the prior studio. Neither live spending, external publication, provisioning, account enablement, a data transfer nor a public launch was approved. None was performed. No new package, subscription or provider agreement was added. [Stage 13 review](history/STAGE_13.md)
 
 **15 December 2026 · Research, foundation and rendering proof**
 
@@ -60,7 +60,7 @@ See [source and licensing evidence](UPSTREAM_SOURCES.md). This is engineering ri
 
 On 15 December 2026 the owner requested “now start to build phase B” with a one-stage review gate. This authorizes the professional creative workspace. The following reversible implementation choices are for visual review.
 
-- Reuse the existing React, Fastify and HyperFrames stack. The studio starts with the checked-in [Stage 03 video](docs/STAGE_03.md). A separate explicit action renders only its trusted fixture and returns a temporary MP4. A single in-process guard limits local concurrency. Durable production workflows remain deferred.
+- Reuse the existing React, Fastify and HyperFrames stack. The studio starts with the checked-in [Stage 03 video](history/STAGE_03.md). A separate explicit action renders only its trusted fixture and returns a temporary MP4. A single in-process guard limits local concurrency. Durable production workflows remain deferred.
 - Keep the sample distinct from saved projects. The current project schema has opening-scene metadata and an empty layer list. Substituting the demo for those scenes would misrepresent their content.
 - Keep assistant text and microphone recordings local and temporary. No new package, AI provider, billing, hosted storage, publishing, schema migration or Stage 05 implementation was authorized or added.
 
@@ -82,7 +82,7 @@ Implementation choices use existing offline Chrome, Canvas 2D, Playwright, Postg
 
 On 16 December 2026 the owner requested the next stage after Stage 06 and asked to continue building. This authorizes the supplied Stage 07 workflow and its local verification. Scope ends at review. There was no new authorization for a renderer change, model selection, external service, spending, hosting, licensing change or publication.
 
-Implementation choices retain PostgreSQL, private files and the existing HyperFrames, Chrome and FFmpeg pipeline. A storyboard revision gets one production run. Manual and assisted modes require approval of every scene and a motion decision. Manual mode also requires composition and export approval. An explicit autonomous grant covers illustrated motion on one storyboard at a $0 external limit. Approval never transfers to a revised production. The first delivery uses silent 960 × 540 video, preserving the existing illustrated preview resolution. Sound directions stay in the plan. [Workflow and checks](docs/STAGE_07.md)
+Implementation choices retain PostgreSQL, private files and the existing HyperFrames, Chrome and FFmpeg pipeline. A storyboard revision gets one production run. Manual and assisted modes require approval of every scene and a motion decision. Manual mode also requires composition and export approval. An explicit autonomous grant covers illustrated motion on one storyboard at a $0 external limit. Approval never transfers to a revised production. The first delivery uses silent 960 × 540 video, preserving the existing illustrated preview resolution. Sound directions stay in the plan. [Workflow and checks](history/STAGE_07.md)
 
 ## D10 · Stage 08 advanced 2D production
 
@@ -100,7 +100,7 @@ The question about free API keys is a request for guidance. Provider selection, 
 
 On 16 December 2026 the owner explicitly requested Stage 10 and chose “Cloudflare Free images and edits + Gemini free-tier narration”. The scope covers image directions, a generated reference for the closing edit and selected script lines for speech. It grants no paid usage, public distribution, model training, voice cloning or hosting change. Cloud actions require a free-plan confirmation per mix. The local CLI sample was tested with Windows speech and original procedural audio. This separate offline check makes no claim about either provider's results.
 
-Use FLUX.2 Klein 4B for generation and reference editing and Gemini 3.8 Flash-Lite TTS with the prebuilt Kore voice. Preserve the current timeline and keep source renders immutable. Use FFmpeg for still motion, sound and container assembly. A separate hosted generative video model and commercial release remain undecided. [Provider evidence](UPSTREAM_SOURCES.md) · [Manual checks](docs/STAGE_10.md)
+Use FLUX.2 Klein 4B for generation and reference editing and Gemini 3.8 Flash-Lite TTS with the prebuilt Kore voice. Preserve the current timeline and keep source renders immutable. Use FFmpeg for still motion, sound and container assembly. A separate hosted generative video model and commercial release remain undecided. [Provider evidence](UPSTREAM_SOURCES.md) · [Manual checks](history/STAGE_10.md)
 
 On 16 December 2026 the owner confirmed billing disabled and explicitly requested completion using real generation. This authorized the Stage 10 demonstration with the two selected providers. Both returned usable assets. The 429 during generation prompted a local limit of four uncached voice requests per 62 seconds per process. This is a precaution and does not define a provider quota. No automatic retries, charges or distribution were authorized.
 
@@ -114,7 +114,7 @@ Keep the existing zero external production budget and explicit per-mix cloud con
 
 The owner approved local password accounts, private workspaces and the built-in subscription simulator with no new keys or external services. Retain PostgreSQL, loopback API, current renderer and private files. A browser owner becomes a workspace only through an explicit import of its signed legacy projects. Authentication is local. No hosting change, Stripe connection, public launch, paid API usage or real billing was approved.
 
-For the rehearsal use three private workspaces per account, 12-hour sessions, Free and Studio test limits and a single API process. These are adjustable implementation defaults, not pricing decisions. New accounts have no right to use the operator's provider credentials. See [cost rules](COST_MODEL.md) and [remaining decisions](docs/RELEASE_12.md).
+For the rehearsal use three private workspaces per account, 12-hour sessions, Free and Studio test limits and a single API process. These are adjustable implementation defaults, not pricing decisions. New accounts have no right to use the operator's provider credentials. See [cost rules](COST_MODEL.md) and [remaining decisions](history/RELEASE_12.md).
 
 ## Stage 15 · 1 January 2027 · Picture puppet cartoons
 
@@ -125,4 +125,4 @@ The owner supplied a complete engine and authorized **Stage 15 · Cartoon engine
 - **Python only for picture geometry and sound**, in a private environment under `.local`. It receives no key and runs in isolated mode.
 - **Gemini returns data, never code.** VeoX counts the cast and the legs itself and refuses what the stage cannot play.
 - **The Stage 14 preview stays in the code.** The cartoon studio is now the local default. `VEOX_STUDIO=preview` selects the older preview. Its finished videos still open.
-- **Standing permission to test.** The owner asked agents to run tests, local servers and free installations without asking each time. The limits are in [AGENTS.md](AGENTS.md).
+- **Standing permission to test.** The owner asked agents to run tests, local servers and free installations without asking each time. The limits are in [AGENTS.md](../AGENTS.md).

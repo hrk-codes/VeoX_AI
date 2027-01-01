@@ -1,6 +1,6 @@
 # Stage 09 · Make and direct a 3D shot
 
-16 December 2026 · Local visual review · [Start the studio](../README.md#start-on-windows) · [Test log](stage-09/verification.txt) · [Render log](stage-09/render.log)
+16 December 2026 · Local visual review · [Start the studio](../../README.md#start-on-windows) · [Test log](stage-09/verification.txt) · [Render log](stage-09/render.log)
 
 Open [VeoX AI](http://127.0.0.1:5173) and choose **3D studio**. On smaller screens use the project name → **Open 3D studio**. No API keys, Python environment or new database migration are required. Keep the existing local `.env` private. The videos are silent.
 
@@ -53,19 +53,19 @@ The film timeline is shared by Stage 08 and Stage 09. Saved projects use a diffe
 
 | Step | Open this code | What to check |
 |---|---|---|
-| 1. Request | [FilmEditor](../web/src/FilmEditor.tsx) and [registerStudy](../server/api/study.ts) | The 3D editor sends `three: true` with the prompt to `POST /api/films/plan`. |
-| 2. Plan | [planWorld](../server/creative/world.ts), [World](../shared/world.ts) and [Shot](../shared/film.ts) | The product has 120 frames per shot. The desert has 17 objects and four camera keys. Its camera travels from Z = 7 to Z = −26. |
-| 3. Validate | [validateFilm](../rendering/film.ts) | A world has 1–32 named objects, built-in geometry and textures, and 2–16 keys per track. Keys increase from 0 to 1. Extra script fields and remote textures fail. |
-| 4. Edit | [WorldControls](../web/src/WorldControls.tsx) | A finish edit changes the selected object's material. A camera edit changes the active shot. The camera and object keys have separate selectors. |
-| 5. Draw | [paintFilm](../shared/paint.js) and [createStage](../shared/world-render.js) | At frame 150, the product is in shot two at local frame 30. The painter samples the scene at that position, then draws the title over it. Seek backward to repeat the same pose. |
-| 6. Export | [compileFilm](../rendering/template.ts), [capture](../rendering/hyperframes.ts) and [isolation](../rendering/isolation.ts) | Vite bundles only the trusted local renderer. Initial draw and readback prepare each world. HyperFrames requests each frame in order from isolated Chrome. PNG pixels feed FFmpeg. |
-| 7. Check | [Film CLI](../scripts/film.ts), [media checks](../rendering/verify.ts) and [browser test](../tests/world-browser.test.ts) | Inspect timestamps, decode each frame, count distinct hashes and play through the end. The edit test separately checks the downloaded file. |
+| 1. Request | [FilmEditor](../../web/src/FilmEditor.tsx) and [registerStudy](../../server/api/study.ts) | The 3D editor sends `three: true` with the prompt to `POST /api/films/plan`. |
+| 2. Plan | [planWorld](../../server/creative/world.ts), [World](../../shared/world.ts) and [Shot](../../shared/film.ts) | The product has 120 frames per shot. The desert has 17 objects and four camera keys. Its camera travels from Z = 7 to Z = −26. |
+| 3. Validate | [validateFilm](../../rendering/film.ts) | A world has 1–32 named objects, built-in geometry and textures, and 2–16 keys per track. Keys increase from 0 to 1. Extra script fields and remote textures fail. |
+| 4. Edit | [WorldControls](../../web/src/WorldControls.tsx) | A finish edit changes the selected object's material. A camera edit changes the active shot. The camera and object keys have separate selectors. |
+| 5. Draw | [paintFilm](../../shared/paint.js) and [createStage](../../shared/world-render.js) | At frame 150, the product is in shot two at local frame 30. The painter samples the scene at that position, then draws the title over it. Seek backward to repeat the same pose. |
+| 6. Export | [compileFilm](../../rendering/template.ts), [capture](../../rendering/hyperframes.ts) and [isolation](../../rendering/isolation.ts) | Vite bundles only the trusted local renderer. Initial draw and readback prepare each world. HyperFrames requests each frame in order from isolated Chrome. PNG pixels feed FFmpeg. |
+| 7. Check | [Film CLI](../../scripts/film.ts), [media checks](../../rendering/verify.ts) and [browser test](../../tests/world-browser.test.ts) | Inspect timestamps, decode each frame, count distinct hashes and play through the end. The edit test separately checks the downloaded file. |
 
 Three.js r187 builds meshes with actual depth, a perspective camera, environment reflections, procedural surface detail and shadows. The renderer samples positions and rotations from the requested time using cubic interpolation. It can revisit earlier frames without replaying the entire move. The preview follows elapsed time and can skip frames on slow devices. Export waits for each frame.
 
 ## Reproduce in PowerShell
 
-On this initialized machine, use the current server or start it from the project root. For a fresh installation or upgrading an earlier checkout see [Windows setup](../README.md#start-on-windows). Stop the studio before reinstalling dependencies on Windows.
+On this initialized machine, use the current server or start it from the project root. For a fresh installation or upgrading an earlier checkout see [Windows setup](../../README.md#start-on-windows). Stop the studio before reinstalling dependencies on Windows.
 
 ```powershell
 Set-Location 'D:\VeoX AI'

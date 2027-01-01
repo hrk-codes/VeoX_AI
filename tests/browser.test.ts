@@ -187,7 +187,7 @@ test('studio plays the shipped MP4 and synchronizes scene selection, seeking, dr
     await button('Export').click();
     const mp4 = page.waitForEvent('download');
     await page.getByText('Download sample MP4').click();
-    assert.ok((await readFile(await (await mp4).path())).equals(await readFile('docs/stage-03-demo.mp4')));
+    assert.ok((await readFile(await (await mp4).path())).equals(await readFile('docs/history/stage-03/demo.mp4')));
     await page.keyboard.press('Escape');
     await page.locator('.card').nth(0).click();
     await settled();
