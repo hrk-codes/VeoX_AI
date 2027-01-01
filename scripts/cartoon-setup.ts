@@ -3,8 +3,8 @@ import {existsSync} from 'node:fs';
 import {readConfig} from '../server/config.ts';
 import {openPool} from '../server/db/pool.ts';
 import {availability} from '../server/media/providers.ts';
-import {browserPath,mediaTool,runTool} from '../rendering/tools.ts';
-import {python,requirements,venv} from '../rendering/cartoon.ts';
+import {mediaTool,runTool} from '../rendering/tools.ts';
+import {fetcher,python,requirements,rife,rifeReady,venv} from '../rendering/cartoon.ts';
 
 // Prepares the local cartoon studio. Safe to run again. Sends nothing to a provider and prints no key.
 const email=process.argv[2]?.toLowerCase();
@@ -20,12 +20,20 @@ if(!process.env.VEOX_PYTHON_PATH&&!existsSync(python())){
 }
 console.log('Python libraries for the cartoon engine…');
 execFileSync(python(),['-m','pip','install','--quiet','--disable-pip-version-check','--only-binary',':all:','-r',requirements],{stdio:'inherit',windowsHide:true});
-execFileSync(python(),['-I','-c','import cv2,numpy,skimage.graph'],{stdio:'inherit',windowsHide:true});
-browserPath();
+execFileSync(python(),['-I','-c','import cv2,numpy'],{stdio:'inherit',windowsHide:true});
+if(!rifeReady()){
+  // Without it the engine still works. It then changes poses at once, without frames in between.
+  if(process.platform!=='win32')console.log('In-between frames: put rife-ncnn-vulkan and its model into .local/rife (optional).');
+  else try{
+    console.log('In-between program (17 MB)…');
+    execFileSync(python(),['-I',fetcher,rife],{stdio:'inherit',windowsHide:true});
+  }catch{console.log('In-between frames: could not be downloaded. Films work without them. Run this again later.');}
+}
 await runTool(await mediaTool('ffmpeg'),['-version']);
 await runTool(await mediaTool('ffprobe'),['-version']);
-console.log('Python, browser and FFmpeg: ready');
+console.log('Python and FFmpeg: ready');
 const {gemini,cloudflare}=availability();
+console.log('Hugging Face token in .env:',process.env.HF_TOKEN?.trim()?'found':'none · optional, HF_TOKEN gives more free video clips a day');
 console.log('Gemini key in .env:',gemini?'found':'MISSING · GEMINI_API_KEY');
 console.log('Cloudflare key in .env:',cloudflare?'found':'MISSING · CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN');
 

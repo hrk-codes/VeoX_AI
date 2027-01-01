@@ -28,6 +28,7 @@ const folder=fileURLToPath(new URL('./cartoon/',import.meta.url));
 const run=promisify(execFile);
 export const fps=24;
 export const requirements=join(folder,'requirements.txt');
+export const fetcher=join(folder,'fetch.py');
 export const venv=fileURLToPath(new URL('../.local/cartoon-venv/',import.meta.url));
 // RIFE draws the frames between two poses on any Vulkan graphics chip. Without it the engine changes pose at once.
 export const rife=fileURLToPath(new URL('../.local/rife/',import.meta.url));
