@@ -60,10 +60,11 @@ export async function produceCartoon(state:State,cloud:Cloud,keys:Credentials,si
     const old=film.pictures??{};
     const pictures:Record<string,string>=film.pictures={...old};
     const used=new Set<string>();
+    const idOf=(prompt:string,references:{id:string}[],width:number)=>hash(prompt,references.map(r=>r.id),width);
 
     // Draws what is missing, looks at it with Gemini, and draws the faulty ones again.
     async function draw(items:Drawing[],references:{id:string;bytes:Buffer}[],width:number,height:number){
-      const ids=items.map(i=>hash(i.prompt,references.map(r=>r.id),width));
+      const ids=items.map(i=>idOf(i.prompt,references,width));
       ids.forEach(id=>used.add(id));
       const result:Buffer[]=[],notes:string[]=[];
       let open=items.map((_,i)=>i).filter(i=>!pictures[ids[i]]);
@@ -171,6 +172,17 @@ export async function produceCartoon(state:State,cloud:Cloud,keys:Credentials,si
       }
     }
 
+    // Names come from Gemini, so files get plain numbers. "~" marks the second moment of a pose.
+    function posesOf(who:number,shots:number[]){
+      const member=script.cast[who];
+      const steps=shots.flatMap(i=>script.shots[i].actors.filter(a=>a.who===who).flatMap(a=>a.steps));
+      const others=script.cast.filter(c=>c!==member&&c.size<25).map(c=>c.name);
+      return [...member.poses.flatMap((p,k)=>steps.some(s=>s.pose===p.name)?[{name:'pose'+k,how:p.how},...(p.then?[{name:'pose'+k+'~',how:p.then}]:[])]:[]),
+        ...autoPoses(member,new Set(steps.map(s=>s.do)))].map(p=>({...p,prompt:posePrompt(p.how,others)}));
+    }
+    // Poses of shots that stay as they are cost nothing to keep and save drawings at the next change.
+    for(const who of whos)for(const p of posesOf(who,[...script.shots.keys()]))used.add(idOf(p.prompt,[bases.get(who)!],768));
+
     // 4. The VeoX engine. It can always make the shot, and it always shows the right number of everything.
     const rest=waiting();
     if(rest.length){
@@ -181,13 +193,9 @@ export async function produceCartoon(state:State,cloud:Cloud,keys:Credentials,si
       const needed=[...new Set(rest.flatMap(i=>script.shots[i].actors.map(a=>a.who)))];
       const figures:Figure[]=await Promise.all(needed.map(async who=>{
         const member=script.cast[who];
-        const steps=rest.flatMap(i=>script.shots[i].actors.filter(a=>a.who===who).flatMap(a=>a.steps));
-        // Names come from Gemini, so files get plain numbers. "~" marks the second moment of a pose.
-        const poses=[...member.poses.flatMap((p,k)=>steps.some(s=>s.pose===p.name)?[{name:'pose'+k,how:p.how},...(p.then?[{name:'pose'+k+'~',how:p.then}]:[])]:[]),
-          ...autoPoses(member,new Set(steps.map(s=>s.do)))];
-        const others=script.cast.filter(c=>c!==member&&c.size<25).map(c=>c.name);
+        const poses=posesOf(who,rest);
         const base=bases.get(who)!;
-        const drawn=await draw(poses.map(p=>({name:p.name,prompt:posePrompt(p.how,others),
+        const drawn=await draw(poses.map(p=>({name:p.name,prompt:p.prompt,
           wanted:'exactly one '+member.name+' alone on a plain magenta background, whole body inside the picture, '+p.how})),[base],768,768);
         const files:Record<string,string>={base:'who'+who+'.png'};
         await writeFile(inDir(files.base),base.bytes);
