@@ -70,6 +70,8 @@ The rendering CLI uses an offline Chrome context, a fresh sandboxed frame, a Con
 
 ## Local cartoon studio
 
-The three provider keys stay in the ignored `.env` file. The API refuses keys typed in the browser for this studio. The worker reads the keys, then removes them from its environment, so Chrome, FFmpeg and Python never inherit them. Python runs in isolated mode in a private folder. Gemini supplies data that must match a schema. No generated code is executed. An account cannot use the owner's keys until the owner runs `npm.cmd run cartoon:setup` for it. Prompts go to Gemini and picture descriptions go to Cloudflare. Free tiers may use submitted content, so use non-sensitive text.
+The provider keys stay in the ignored `.env` file. The API refuses keys typed in the browser for this studio. The worker reads the keys, then removes them from its environment, so FFmpeg, RIFE and Python never inherit them. Python runs in isolated mode in a private folder. Gemini supplies data that must match a schema, and every number is limited again. No generated code is executed. An account cannot use the owner's keys until the owner runs `npm.cmd run cartoon:setup` for it.
+
+Prompts go to Gemini, picture descriptions go to Cloudflare, and opening pictures with a shot description go to the LTX-2.5 Space on Hugging Face. Set `VEOX_VIDEO=off` to leave out the last one. Free services may use submitted content, so use non-sensitive text. The Hugging Face token is sent only to the one configured server, redirects are refused, and answers are limited in size and checked to be MP4. The in-between program is downloaded once during setup and each file must match a recorded SHA-256 value.
 
 If you find a security issue, share a private report with the project owner. Include the relevant path and observed behavior. Exclude credentials, browser cookies and real project data.
