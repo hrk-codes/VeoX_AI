@@ -5,6 +5,7 @@ import {canGenerate,credentials} from './cloud.ts';
 import type {Cloud} from './cloud.ts';
 import {stage} from './commands.ts';
 import {produce} from './render.ts';
+import {produceCartoon} from './cartoon.ts';
 import {MediaError} from '../media/providers.ts';
 
 // A lease is unique per attempt. A user command invalidates the previous attempt atomically.
@@ -39,7 +40,8 @@ export async function runDirector(pool:Pool,cloud:Cloud,stop:AbortSignal){
     if(expired)throw new MediaError('The worker was interrupted. Choose Export to retry. Check provider quotas first.');
     await live();
     signal.throwIfAborted();
-    await produce(state,cloud,await credentials(pool,cloud,workspace),signal,save);
+    if(!!chat.cartoon!==!!cloud.local)throw new MediaError('This chat belongs to another kind of studio. Start a new chat.');
+    await (chat.cartoon?produceCartoon:produce)(state,cloud,await credentials(pool,cloud,workspace),signal,save);
     signal.throwIfAborted();
   }catch(error){
     const failedStep=chat.tasks.find(task=>task.state==='running')?.name??'Preview';

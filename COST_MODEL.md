@@ -49,3 +49,14 @@ Open **Settings → Costs & performance → Workspace**. The API scopes producti
 Mix counters are per browser owner and API process, retained for the 100 most recent owners. They reset on restart or eviction. Attempts count entries into the hosted generation path, including a call stopped while waiting for pacing. Asset counts include local voice. Keep the downloaded reports for longer retention. These counters are not a billing ledger.
 
 For a future fully costed batch, divide verified provider charges plus measured compute, storage and transfer charges, including failed attempts, by the number of completed videos. With no completions the ratio is undefined. Electricity, hardware, licensing, operator time and hosting have no supplied rates. No monthly account cap or production SLA is implied.
+
+## Cartoon studio requests · Stage 15
+
+| Action | Cloudflare pictures | Gemini requests |
+|---|---|---|
+| New film | 2, or up to 4 when a drawing has to be replaced | 6, or 4 to 5 more for each replaced drawing |
+| Changed place | 1 | 2 |
+| Changed action, length or mood | 0 | 1 |
+| **Export** of a prepared draft | 0 | 0 |
+
+These are successful requests. A busy model is retried with another model. Everything else runs on the owner's computer. Keep billing off at both providers. Check their dashboards for current free allowances.

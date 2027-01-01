@@ -1,5 +1,11 @@
 # VeoX AI · Start here
 
+**Stage 15 · Cartoon engine in the local studio · 1 January 2027**
+
+The local app now turns one sentence into a drawn, moving cartoon with sound. [Walkthrough and evidence](docs/STAGE_15.md) · [Engine map and guardrails for agents](AGENTS.md) · [Why a picture puppet](DECISIONS.md). Live Gemini and Cloudflare made cat, elephant, cow, lion, horse and rabbit films in 31 to 62 seconds. Stage 14 hosting is unchanged and still waits for accounts.
+
+## Earlier context
+
 **Stage 14 · Free private pilot preparation · 18 December 2026**
 
 [Setup and evidence](docs/STAGE_14.md) covers Oracle Always Free, Neon Free, three workspace credentials and noncommercial use. The new app mark stays out of the 1080p output. Hosted jobs use Oracle private storage, Gemini planning and speech, Cloudflare art and Freesound CC0 previews. The live host and keys are pending. Enable only the free pilot profile once verified. Keep billing disabled. The next task is remote verification within Stage 14.

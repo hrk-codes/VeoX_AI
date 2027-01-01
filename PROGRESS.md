@@ -1,4 +1,14 @@
-# Progress · 26 December 2026
+# Progress · 1 January 2027
+
+**Stage 15 · Cartoon engine in the local studio. Ready for owner review.**
+
+One sentence in the chat becomes a drawn, moving cartoon with sound, made by VeoX's own engine with free Gemini and Cloudflare requests. Live films of a cat, an elephant, a cow, a lion, a horse and a rabbit took 31 to 62 seconds on the owner's computer. Frame inspection found faults that the tests had missed. They were repaired in the engine, not in the videos. [Walkthrough, results, limits and mistakes already found](docs/STAGE_15.md) · [Guardrails for agents](AGENTS.md)
+
+Passed on 1 January 2027, after the last code change: typecheck, build, 6 cartoon, 6 account, 19 foundation, 4 Director, 1 development and 2 browser tests. The automated tests use stand-ins for both providers. The films used the real services.
+
+The cutter handles one four-legged animal seen from the side. People, birds, several characters, several scenes and voice need the owner's approval first. No paid plan, deployment or production data was used.
+
+## 26 December 2026
 
 **Stage 14 · Local prompt preview**
 

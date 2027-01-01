@@ -30,13 +30,13 @@ export function Connections({setup,workspace,update}:{setup?:Setup;workspace:str
     <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get a Gemini API key</a>
   </>;
   return <>
-    <p>{setup?.available?'Connect the services for this workspace. Enter keys only in the secure fields below.':'This workspace needs cloud access to create a video.'}</p>
+    <p>{setup?.cartoon?'This studio runs on your computer. It reads your free Gemini and Cloudflare keys from the .env file. Your prompts and pictures go to those two services. Keep billing off.':setup?.available?'Connect the services for this workspace. Enter keys only in the secure fields below.':'This workspace needs cloud access to create a video.'}</p>
     {setup?.pilot&&<>
       <p>Use a Gemini key for planning, speech and voice input. For images, enter your Cloudflare account ID and Workers AI token as ID:token. Music uses a Freesound API key.</p>
       <label className="vx-confirm"><input type="checkbox" checked={confirmed} onChange={e=>confirmFree(e.target.checked)}/>
         I’ve checked that billing is off and will only use Freesound for private, noncommercial tests.</label>
     </>}
-    {setup?.available&&!setup.pilot&&<p>One Gemini key covers planning, speech, voice input and Lyria. Enter Cloudflare as account ID:token. Saved keys are encrypted. Providers may charge for generation and transcription.</p>}
+    {setup?.available&&!setup.pilot&&!setup.cartoon&&<p>One Gemini key covers planning, speech, voice input and Lyria. Enter Cloudflare as account ID:token. Saved keys are encrypted. Providers may charge for generation and transcription.</p>}
     {(!setup||setup.message)&&<p className="vx-note">{setup?.message??'Checking the studio API…'}</p>}
     {setup?.connections.map(c=><div className="vx-connection" key={c.service}>
       <div className="row"><strong>{c.service}</strong>

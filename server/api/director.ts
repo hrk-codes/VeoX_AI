@@ -28,10 +28,11 @@ export function registerDirector(app:FastifyInstance,pool:Pool,cloud?:Cloud){
     if(!rows.length)throw missing();
     return rows[0].chat;
   }
-  app.get('/api/director/connections',async req=>setup(pool,active(req),cloud?.preview||identity(req).cloud?cloud:undefined));
+  app.get('/api/director/connections',async req=>setup(pool,active(req),cloud,!!cloud?.preview||identity(req).cloud));
   app.post<{Body:{service:keyof Credentials;key:string;freeConfirmed?:boolean}}>('/api/director/connections',async req=>{
     const workspace=active(req),host=enabled(req,false);
     if(host.preview)throw new ProductionError(400,'Preview settings are managed in .env.');
+    if(host.local)throw new ProductionError(400,'This studio reads its keys from the .env file.');
     const {service,key}=req.body??{};
     if(!(host.oracle?['planning','visuals','music']:['planning','visuals']).includes(service)||typeof key!=='string')throw new ProductionError(400,'Check the connection fields.');
     if(key&&host.oracle&&req.body.freeConfirmed!==true)
@@ -48,7 +49,7 @@ export function registerDirector(app:FastifyInstance,pool:Pool,cloud?:Cloud){
     const workspace=active(req);
     if(!['cancel','adjust'].includes(req.body?.command?.kind))
       await credentials(pool,enabled(req),workspace);
-    return submit(pool,workspace,req.body,cloud?.preview?.mode);
+    return submit(pool,workspace,req.body,{preview:cloud?.preview?.mode,cartoon:!!cloud?.local});
   });
   app.get<{Params:Id&{file:string}}>('/api/director/chats/:id/media/:file',async(req,reply)=>{
     const {id,file}=req.params;

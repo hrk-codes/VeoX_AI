@@ -11,9 +11,11 @@ export type Cloud={
   put:(name:string,data:Buffer,signal:AbortSignal)=>Promise<void>;
   get:(name:string,signal:AbortSignal)=>Promise<Buffer>;
   send:typeof fetch;
+  local?:{planning:string;visuals:string;ready:()=>boolean};
 };
 export function canGenerate(cloud:Cloud){
   if(cloud.preview)return !cloud.billing;
+  if(cloud.local)return !!cloud.local.planning&&!!cloud.local.visuals&&cloud.local.ready();
   return cloud.oracle ? !!cloud.freeOnly&&!cloud.billing : cloud.billing&&!cloud.freeOnly;
 }
 export function cloudConfig(env=process.env,send:typeof fetch=fetch):Cloud|undefined{
@@ -53,8 +55,20 @@ export function cloudConfig(env=process.env,send:typeof fetch=fetch):Cloud|undef
       if(!par&&(!result.length||JSON.parse(result.toString()).success!==true))throw new Error('Upload failed');
     },get:object};
 }
-export async function setup(pool:Pool,workspace:string,cloud?:Cloud):Promise<Setup>{
-  if(cloud?.preview)return {available:true,preview:cloud.preview.mode,connections:[]};
+function localSetup({planning,visuals,ready}:NonNullable<Cloud['local']>,allowed:boolean):Setup{
+  const engine=ready();
+  const missing=[!planning&&'GEMINI_API_KEY',!visuals&&'CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN'].filter(Boolean).join(', ');
+  const connection=(service:Setup['connections'][number]['service'],provider:string,connected:boolean)=>({service,provider,connected,acceptsKey:false});
+  return {available:true,cartoon:true,
+    message:missing?'Add '+missing+' to the .env file in the VeoX folder, then restart VeoX.':
+      !engine||!allowed?'One step left. Run npm.cmd run cartoon:setup in the VeoX folder, then restart VeoX.':undefined,
+    connections:[connection('planning','Gemini',!!planning),connection('visuals','Cloudflare FLUX',!!visuals),
+      connection('transcription','Gemini',!!planning),connection('rendering','VeoX cartoon engine',engine&&allowed)]};
+}
+export async function setup(pool:Pool,workspace:string,host?:Cloud,allowed=true):Promise<Setup>{
+  if(host?.preview)return {available:true,preview:host.preview.mode,connections:[]};
+  if(host?.local)return localSetup(host.local,allowed);
+  const cloud=allowed?host:undefined;
   const keys=cloud?(await pool.query('SELECT service FROM director_keys WHERE workspace_id=$1',[workspace])).rows.map(r=>r.service):[];
   const names={planning:'Gemini',speech:'Gemini TTS',visuals:'Cloudflare FLUX',transcription:'Gemini',music:cloud?.oracle?'Freesound CC0':'Lyria',rendering:cloud?.oracle?'VeoX + Oracle':'VeoX + R2'};
   return {available:!!cloud,pilot:!!cloud?.oracle,message:!cloud?'Cloud generation is offline for this account. The host must enable the API, worker and private storage first.':
@@ -81,6 +95,10 @@ export async function credentials(pool:Pool,cloud:Cloud,workspace:string,voiceOn
   if(cloud.preview){
     if(voiceOnly&&!cloud.preview.planningKey)throw new ProductionError(409,'Use a typed prompt or connect Gemini for voice input.');
     return {planning:cloud.preview.planningKey,visuals:'',music:''};
+  }
+  if(cloud.local){
+    if(!canGenerate(cloud))throw new ProductionError(409,'Finish the setup shown in Connections.');
+    return {planning:cloud.local.planning,visuals:cloud.local.visuals,music:''};
   }
   const result:Credentials={planning:'',visuals:'',music:''};
   const {rows}=await pool.query<{service:keyof Credentials;sealed:Buffer}>(

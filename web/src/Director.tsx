@@ -20,6 +20,12 @@ const ideas=[
   ['board','Explain an idea','Explain how a solar eclipse works in 30 seconds with clear animation and English narration.'],
 ] as const;
 
+const cartoonIdeas=[
+  ['spark','Elephant at the river','An elephant sprays water from its trunk. The water splashes all around.'],
+  ['spark','Playful puppy','A small brown puppy runs across a sunny meadow and jumps with joy. 8 seconds.'],
+  ['spark','Cat at night','A white cat walks along a moonlit village street, looks up at the moon and calls.'],
+] as const;
+
 export function Director({account,signIn,signOut,initialPrompt,initialStyle,remember}:Props){
   const workspace=account?.active??'';
   const [panel,show]=useState<Panel>();
@@ -44,6 +50,7 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
   const revision=chat?.revision;
   const headers={'X-VeoX-Workspace':workspace};
   const connected=!!setup?.available;
+  const cartoon=chat?chat.cartoon:setup?.cartoon;
   const active=account?.workspaces.find(w=>w.id===workspace);
 
   function update(value:Conversation){
@@ -165,7 +172,7 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
       {s.appearance.text&&<small>On screen · {s.appearance.text}</small>}
       {s.locked? <small>Locked</small>:<div className="vx-tools">
         <button disabled={busy} onClick={()=>focusScene(s.id)}><Icon name="chat" size={15}/>Direct scene</button>
-        {editable&&<button disabled={busy} onClick={()=>{select(s.id);show('Edit scene');}}>
+        {editable&&!chat.cartoon&&<button disabled={busy} onClick={()=>{select(s.id);show('Edit scene');}}>
           <Icon name="sliders" size={15}/>Edit</button>}
       </div>}
     </div>
@@ -175,9 +182,9 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
     <textarea aria-label="Message VeoX" ref={input} rows={2} maxLength={3000} value={prompt} disabled={busy}
       onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send();}}}
       onChange={e=>write(e.target.value)}
-      placeholder={scene?'What should change in this scene?':chat?'Describe a change or add another scene…':'Describe the video you want to make…'}/>
+      placeholder={scene?'What should change in this scene?':chat?(cartoon?'Describe a change…':'Describe a change or add another scene…'):'Describe the video you want to make…'}/>
     <div className="vx-tools">
-      {chat?<small>{chat.style} · Revision {revision}</small>:<div className="vx-style" aria-label="Animation style">
+      {chat||cartoon?<small>{chat?(cartoon?'Cartoon':chat.style)+' · Revision '+revision:'Cartoon · one four-legged animal'}</small>:<div className="vx-style" aria-label="Animation style">
         {styles.map(s=><button key={s} disabled={busy} onClick={()=>choose(s)} aria-pressed={style===s}>
           <Icon size={16} name={s==='2D'?'board':s==='3D'?'cube':'spark'}/>{s}</button>)}
       </div>}
@@ -227,9 +234,9 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
           {composer}
           <small className="vx-format">{setup?.preview
             ?(setup.preview==='gemini'?'Gemini planning + local render':'Local preview · No keys needed')+' · 1080p · 4s'
-            :'1080p · 30 fps · Landscape · 15–30s by default'}</small>
-          <div className="vx-ideas">{ideas.map(([icon,label,value])=><button key={label} disabled={busy}
-            onClick={()=>{write(value);choose(icon==='cube'?'3D':icon==='spark'?'2D':'Auto');input.current?.focus();}}>
+            :'1080p · 30 fps · Landscape · '+(cartoon?'4–15s, 8s by default':'15–30s by default')}</small>
+          <div className="vx-ideas">{(cartoon?cartoonIdeas:ideas).map(([icon,label,value])=><button key={label} disabled={busy}
+            onClick={()=>{write(value);choose(cartoon?'Auto':icon==='cube'?'3D':icon==='spark'?'2D':'Auto');input.current?.focus();}}>
             <Icon name={icon} size={16}/>{label}</button>)}</div>
           {busy&&<p role="status">Contacting your studio…</p>}
           {error&&<p role="alert">{error}</p>}
@@ -268,7 +275,7 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
     {chat&&inspect&&<aside className="vx-inspect">
       <div className="row"><h2>Production</h2><button aria-label="Close production" onClick={()=>setInspect(false)}><Icon name="close"/></button></div>
       <h4>Background tasks</h4>
-      {chat.scenes.length>0&&<small className="vx-count">{chat.scenes.filter(s=>s.preview).length} of {chat.scenes.length} illustrations ready · {+chat.scenes.reduce((n,s)=>n+s.seconds,0).toFixed(1)}s</small>}
+      {chat.scenes.length>0&&<small className="vx-count">{chat.scenes.filter(s=>s.preview).length} of {chat.scenes.length} {cartoon?'scene':'illustrations'} ready · {+chat.scenes.reduce((n,s)=>n+s.seconds,0).toFixed(1)}s</small>}
       {chat.tasks.map((t,i)=><div className="vx-task" key={i} data-state={t.state}>
         <Icon name={t.state==='done'?'check':t.state==='running'?'activity':'clock'}/>{t.name}<small>{t.state}</small>
       </div>)}

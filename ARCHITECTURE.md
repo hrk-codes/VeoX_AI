@@ -204,3 +204,21 @@ Lock the Chrome sandbox on and fail closed if the environment cannot support it.
 ### Alternatives and remaining uncertainty
 
 Remotion provides a useful frame-driven React model but adds a separate licensing decision. A direct browser capture implementation gives more control while making timing, browser compatibility and retries our responsibility. FFmpeg alone suits conventional cuts and audio but would require extra layout and animation tooling for the requested editing experience. Evaluate alternatives only if HyperFrames fails licensing, isolation, performance or fidelity checks. Bring evidence and obtain approval before changing the selected engine.
+
+## Local cartoon studio · Stage 15
+
+`developmentStudio` in [local.ts](server/director/local.ts) gives the API and the worker the same studio. It is absent in production. The chat, queue, leases, permission check and private media route are those of Stages 13 and 14. A chat is marked `cartoon` when it is created and then always uses [produceCartoon](server/director/cartoon.ts).
+
+```mermaid
+flowchart LR
+  Chat --> API --> Queue[(PostgreSQL)] --> Worker
+  Worker --> Gemini
+  Worker --> FLUX[Cloudflare FLUX]
+  Worker --> Cut[rig.py: layers, bones, skin]
+  Cut --> Stage[stage.js in isolated Chrome]
+  Stage --> Encode[FFmpeg]
+  Sound[sound.py] --> Encode
+  Encode --> Private[(.local/assets/director)] --> Chat
+```
+
+Each finished step is saved with the prompt that made it. A change repeats only the steps whose prompt changed. A frame depends only on its time, so several browsers draw parts of one film together. [Walkthrough](docs/STAGE_15.md)

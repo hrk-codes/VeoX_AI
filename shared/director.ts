@@ -4,7 +4,7 @@ export const services = ['planning','visuals','speech','music','transcription','
 export type Service = typeof services[number];
 export type Connection = {service:Service; provider:string; connected:boolean; acceptsKey:boolean};
 export type PreviewMode = 'local'|'gemini';
-export type Setup = {available:boolean; pilot?:boolean; preview?:PreviewMode; message?:string; connections:Connection[]};
+export type Setup = {available:boolean; pilot?:boolean; preview?:PreviewMode; cartoon?:boolean; message?:string; connections:Connection[]};
 export type Status = 'planning'|'illustrating'|'rendering'|'mixing'|'draft'|'complete'|'failed'|'cancelled';
 export type Summary = {id:string; title:string; status:Status; revision:number; editable?:boolean};
 export type Appearance = {
@@ -15,6 +15,7 @@ export type Shot = {
   appearance:Appearance; locked?:boolean;
 };
 export type Conversation = Summary & {
+  cartoon?:boolean;
   style:Style;
   preview?:PreviewMode;
   messages:{role:'user'|'assistant'; text:string; sceneId?:string}[];

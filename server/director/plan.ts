@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import type {Conversation,Shot} from '../../shared/director.ts';
 import {decode,MediaError,post} from '../media/providers.ts';
 import type {Cloud} from './cloud.ts';
+import type {Cartoon} from './story.ts';
 
 export type Design={
   original:number; title:string; transcript:string; seconds:number; art:string;
@@ -15,6 +16,7 @@ export type State={
   chat:Conversation; music:string; designs:Design[]; render:boolean;
   pending:{text:string;sceneId?:string}[];
   score?:string; scoreCredit?:Conversation['musicCredit']; voices:Record<string,string>;
+  cartoon?:Cartoon;
 };
 const record=(properties:Record<string,unknown>)=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
 const copy=(maxLength:number,minLength=1)=>({type:'string',maxLength,minLength,pattern:'^[^<>\\x00-\\x1f]*$'});

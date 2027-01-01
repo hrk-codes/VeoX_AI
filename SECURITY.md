@@ -68,4 +68,8 @@ The studio serves the tracked video, trusted fixture and parser alongside the ap
 
 The rendering CLI uses an offline Chrome context, a fresh sandboxed frame, a Content Security Policy that authorizes known script hashes, and an explicit browser environment without app credentials. It rejects composition input outside the structured schema and checks that its isolated scripts cannot access a host file, reach the local network canary or issue outbound fetches. Those checks cover the local proof. A deployment that accepts executable or hostile uploads needs an independent OS or VM isolation review. [Stage 03 isolation](docs/STAGE_03.md)
 
+## Local cartoon studio
+
+The three provider keys stay in the ignored `.env` file. The API refuses keys typed in the browser for this studio. The worker reads the keys, then removes them from its environment, so Chrome, FFmpeg and Python never inherit them. Python runs in isolated mode in a private folder. Gemini supplies data that must match a schema. No generated code is executed. An account cannot use the owner's keys until the owner runs `npm.cmd run cartoon:setup` for it. Prompts go to Gemini and picture descriptions go to Cloudflare. Free tiers may use submitted content, so use non-sensitive text.
+
 If you find a security issue, share a private report with the project owner. Include the relevant path and observed behavior. Exclude credentials, browser cookies and real project data.

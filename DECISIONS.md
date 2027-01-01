@@ -115,3 +115,14 @@ Keep the existing zero external production budget and explicit per-mix cloud con
 The owner approved local password accounts, private workspaces and the built-in subscription simulator with no new keys or external services. Retain PostgreSQL, loopback API, current renderer and private files. A browser owner becomes a workspace only through an explicit import of its signed legacy projects. Authentication is local. No hosting change, Stripe connection, public launch, paid API usage or real billing was approved.
 
 For the rehearsal use three private workspaces per account, 12-hour sessions, Free and Studio test limits and a single API process. These are adjustable implementation defaults, not pricing decisions. New accounts have no right to use the operator's provider credentials. See [cost rules](COST_MODEL.md) and [remaining decisions](docs/RELEASE_12.md).
+
+## Stage 15 · 1 January 2027 · Picture puppet cartoons
+
+The owner supplied a complete engine and authorized **Stage 15 · Cartoon engine in the local studio**. One sentence becomes a drawn, moving 2D cartoon with sound on the owner's own computer.
+
+- **Picture puppet.** A free image model supplies the beauty, tested VeoX code supplies the motion. Rejected: video models (paid or need a GPU), a language model that writes animation code for each scene (slow, different every time, often broken), one fixed skeleton with changed faces.
+- **Free services only.** Gemini for the story and body points, Cloudflare FLUX.2 klein for two pictures. Billing stays off. No paid plan, GPU, deployment or new npm package.
+- **Python only for picture geometry and sound**, in a private environment under `.local`. It receives no key and runs in isolated mode.
+- **Gemini returns data, never code.** VeoX counts the cast and the legs itself and refuses what the stage cannot play.
+- **The Stage 14 preview stays in the code.** The cartoon studio is now the local default. `VEOX_STUDIO=preview` selects the older preview. Its finished videos still open.
+- **Standing permission to test.** The owner asked agents to run tests, local servers and free installations without asking each time. The limits are in [AGENTS.md](AGENTS.md).

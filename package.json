@@ -19,6 +19,8 @@
     "backup:verify": "node scripts/recovery.ts verify",
     "check:release": "node scripts/release.ts",
     "check:hosted": "node scripts/check-hosted.ts",
+    "cartoon:setup": "node scripts/cartoon-setup.ts",
+    "test:cartoon": "node --test tests/cartoon.test.ts",
     "cloud:access": "node scripts/cloud-access.ts",
     "dev:api": "node server/api/start.ts",
     "dev:worker": "node server/jobs/start.ts",

@@ -11,18 +11,21 @@ const uuid=new RegExp(uuidPattern);
 const bad=()=>new ProductionError(400,'Check the direction and scene settings.');
 const conflict=()=>new ProductionError(409,'This version changed. Reopen the chat to see the latest revision.');
 const tasks=['Script and transcript','Scene artwork','Narration and animation','Music and final video'];
+const cartoonTasks=['Story','Pictures','Animation','Sound and final video'];
 export function stage(chat:Conversation,status:Conversation['status']){
   chat.status=status;
   const current=['planning','illustrating','rendering','mixing','complete'].indexOf(status);
   if(current<0){
     for(const t of chat.tasks)if(t.state==='running')t.state=status==='failed'?'failed':'waiting';
   }else{
-    const labels=chat.preview?[chat.preview==='gemini'?'Gemini storyboard':'Local storyboard',
+    const labels=chat.cartoon?cartoonTasks:chat.preview?[chat.preview==='gemini'?'Gemini storyboard':'Local storyboard',
       'Preview artwork','Render animation','Package video and captions']:tasks;
     chat.tasks=labels.map((name,i)=>({name,state:i<current?'done':i===current?'running':'waiting'}));
   }
 }
-function apply(input:Submission,old?:State,preview?:PreviewMode){
+// The studio that receives the command decides the kind of a new chat.
+export type Kind={preview?:PreviewMode;cartoon?:boolean};
+function apply(input:Submission,old?:State,{preview,cartoon}:Kind={}){
   const cmd=input.command;
   if(!cmd||!['create','direct','adjust','cancel','export'].includes(cmd.kind))throw bad();
   if(cmd.kind==='create'||cmd.kind==='direct'){
@@ -31,7 +34,7 @@ function apply(input:Submission,old?:State,preview?:PreviewMode){
   if(cmd.kind==='create'){
     if(old||input.id!==undefined||input.revision!==undefined||!styles.includes(cmd.style))throw bad();
     const chat:Conversation={id:randomUUID(),title:cmd.text.trim().slice(0,70),revision:1,status:'planning',style:cmd.style,preview,
-      messages:[{role:'user',text:cmd.text}],scenes:[],tasks:[]};
+      messages:[{role:'user',text:cmd.text}],scenes:[],tasks:[],...(cartoon?{cartoon}:{})};
     stage(chat,'planning');
     return {chat,render:true,music:'',designs:[],pending:[{text:cmd.text}],voices:{}} satisfies State;
   }
@@ -56,7 +59,7 @@ function apply(input:Submission,old?:State,preview?:PreviewMode){
       chat.messages.push({role:'user',text:cmd.text,sceneId:cmd.sceneId});
       stage(chat,'planning');
     }else{
-      if(i<0||!(chat.status==='complete'||chat.status==='draft'&&chat.editable))throw conflict();
+      if(chat.cartoon||i<0||!(chat.status==='complete'||chat.status==='draft'&&chat.editable))throw conflict();
       const a=cmd.appearance;
       if(!a||typeof a.text!=='string'||a.text.length>120||/[<>\x00-\x1f]/.test(a.text)||
         typeof a.color!=='string'||!/^#[0-9a-f]{6}$/i.test(a.color)||
@@ -75,7 +78,8 @@ function apply(input:Submission,old?:State,preview?:PreviewMode){
   chat.revision++;
   return old;
 }
-export async function submit(pool:Pool,workspace:string,input:Submission,preview?:PreviewMode){
+export async function submit(pool:Pool,workspace:string,input:Submission,kind:Kind={}){
+  const {preview}=kind;
   if(!input||input.workspace!==workspace||typeof input.requestId!=='string'||!uuid.test(input.requestId)||
     input.id!==undefined&&(typeof input.id!=='string'||!uuid.test(input.id)))throw bad();
   const hash=createHash('sha256').update(JSON.stringify(input)).digest('hex');
@@ -87,12 +91,12 @@ export async function submit(pool:Pool,workspace:string,input:Submission,preview
     const id=prior?.chat_id??input.id;
     const old:State|undefined=id?(await c.query('SELECT payload FROM director_chats WHERE workspace_id=$1 AND id=$2 FOR UPDATE',
       [workspace,id])).rows[0]?.payload:undefined;
-    if(old&&!!old.chat.preview!==!!preview)throw new ProductionError(409,'Open a new chat for this preview mode.');
+    if(old&&!!old.chat.preview!==!!preview&&input.command?.kind!=='cancel')throw new ProductionError(409,'Open a new chat for this preview mode.');
     if(old?.chat.preview==='gemini'&&preview==='local'&&['direct','export'].includes(input.command?.kind))
       throw new ProductionError(409,'Reconnect Gemini for this chat, or start a local preview in a new chat.');
     if(prior&&old)return old.chat;
     const previous=old?JSON.stringify(old):null;
-    const state=apply(input,old,preview);
+    const state=apply(input,old,kind);
     const queued=inProgress(state.chat.status);
     await c.query(old?
       'UPDATE director_chats SET payload=$3,queued=$4,lease=NULL,expires=NULL,updated=now() WHERE id=$1 AND workspace_id=$2':

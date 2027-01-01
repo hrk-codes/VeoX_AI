@@ -5,8 +5,8 @@ import {openPool} from '../db/pool.ts';
 import {LocalStorage} from '../storage/local.ts';
 import {runProductionStep} from './produce.ts';
 import {canGenerate,cloudConfig} from '../director/cloud.ts';
-import {localPreview} from '../director/preview.ts';
 import {runDirector} from '../director/worker.ts';
+import {developmentStudio} from '../director/local.ts';
 import {heartbeat, runNextJob} from './queue.ts';
 
 const config = workerConfig();
@@ -41,7 +41,7 @@ async function produce() {
 }
 
 async function direct(){
-  const cloud=cloudConfig()??localPreview(config.databaseUrl,config.assetRoot,config.geminiKey);
+  const cloud=cloudConfig()??developmentStudio(config,config.keys,config.geminiKey);
   if(!cloud||!canGenerate(cloud))return;
   while(!controller.signal.aborted){
     try{

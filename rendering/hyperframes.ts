@@ -107,7 +107,8 @@ export class HyperFramesRenderer implements Renderer {
     let timedOut = false;
     const started = performance.now();
     const interrupt = () => {
-      encoder?.child.kill();
+      // FFmpeg answers a polite stop only after its next picture, which never comes.
+      encoder?.child.kill('SIGKILL');
       void browser?.close().catch(() => {});
     };
     signal?.addEventListener('abort',interrupt,{once:true});
@@ -183,7 +184,7 @@ export class HyperFramesRenderer implements Renderer {
     } finally {
       signal?.removeEventListener('abort',interrupt);
       clearTimeout(deadline);
-      if (encoder?.child.exitCode === null && encoder.child.signalCode === null) encoder.child.kill();
+      if (encoder?.child.exitCode === null && encoder.child.signalCode === null) encoder.child.kill('SIGKILL');
       await browser?.close().catch(() => {});
       await encoder?.finished.catch(() => {});
       await Promise.all([

@@ -1,5 +1,14 @@
 # VeoX AI
 
+**Stage 15 · Cartoon engine** · Type one sentence, get a drawn, moving 2D cartoon with sound. [How it works, limits and evidence](docs/STAGE_15.md) · [Rules for coding agents](AGENTS.md)
+
+```powershell
+.\scripts\postgres.ps1 -Action Start
+npm.cmd run dev
+```
+
+Open http://127.0.0.1:5173. The `.env` file needs `GEMINI_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Run `npm.cmd run cartoon:setup` once. It says which of them is missing and prints no key. Today the engine animates one four-legged animal for 4 to 15 seconds.
+
 **Stage 14 · [Free private pilot setup](docs/STAGE_14.md)** · Oracle Always Free, Neon Free and the three credential fields. The 1080p export workflow passed isolated checks. Account setup and live generation are pending. Use migration 007 for hosted music keys. Private noncommercial use only.
 
 **Stage 13 · Chat-first animation** · [Open the development preview](http://127.0.0.1:5173/) · [Flowchart, screenshots, checks and limitations](docs/STAGE_13.md) · [Hosted configuration](deploy/README.md)
