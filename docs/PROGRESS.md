@@ -1,6 +1,20 @@
 # Progress · 1 January 2027
 
-**Stage 15 · Cartoon engine in the local studio. Ready for owner review.**
+**Stage 16 · Films from any sentence. Built, final live films pending.**
+
+VeoX now writes a script for any subject, draws the cast, checks the drawings, and moves each shot with a video model or its own engine. [How it works](ENGINE.md) · [Why two engines](DECISIONS.md)
+
+| Checked on 1 January 2027 | Result |
+|---|---|
+| Typecheck, build | Passed |
+| Tests: 7 cartoon, 6 account, 19 foundation, 4 Director, 1 development, 5 media, 2 browser | Passed. Outside services are stand-ins in these tests |
+| Real scripts for eleven different sentences in Bengali, Banglish and English | All accepted, each answered in 3 to 6 seconds |
+| LTX-2.5 with real drawings | Two clips of 4 seconds in 11 and 25 seconds. Then the free quota of the day was used up |
+| A ten-second fishing film from real drawings, VeoX engine | 34 seconds on the owner's laptop, without the time for drawing. The fishing line was switched on by hand in this test |
+| A whole film from a new sentence, live | **Pending.** The free drawings of the day were used up by tests |
+| FLUX.2 klein on the laptop's own graphics chip, as a way around the daily limit | Rejected. 80 seconds for a new drawing, and more than 7 minutes for one step of a pose |
+
+## Stage 15 · Cartoon engine in the local studio
 
 One sentence in the chat becomes a drawn, moving cartoon with sound, made by VeoX's own engine with free Gemini and Cloudflare requests. Live films of a cat, an elephant, a cow, a lion, a horse and a rabbit took 31 to 62 seconds on the owner's computer. Frame inspection found faults that the tests had missed. They were repaired in the engine, not in the videos. [Walkthrough, results, limits and mistakes already found](history/STAGE_15.md) · [Guardrails for agents](../AGENTS.md)
 
