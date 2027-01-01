@@ -20,7 +20,7 @@ const number={type:'number'},index={type:'integer',minimum:0,maximum:7};
 export const doing=['stay','walk','run','fly','swim','slide','roll','hop','arc','bounce','tug','held'] as const;
 type Draft=Omit<Script,'shots'>&{
   wanted:{name:string;count:number;cast:number}[];
-  shots:(Omit<Script['shots'][number],'actors'>&{actors:{who:number;x:number;y:number;faces?:'left'|'right';
+  shots:(Omit<Script['shots'][number],'actors'>&{actors:{who:number;x:number;y:number;faces?:'left'|'right';line?:number;
     steps:{do:typeof doing[number];pose?:string;until:number;x?:number;y?:number;by?:number}[]}[]})[];
 };
 const form=record({
@@ -30,9 +30,9 @@ const form=record({
     poses:list(record({name:copy(40),how:copy(300),then:copy(300,0)}),0,4)}),0,6),
   places:list(copy(500),1,3),
   shots:list(record({title:copy(90),about:copy(700),place:index,seconds:number,camera:{enum:cameras},
-    actors:list(record({who:index,x:number,y:number,faces:{type:'string',enum:['left','right']},
+    actors:list(record({who:index,x:number,y:number,faces:{type:'string',enum:['left','right']},line:{type:'integer'},
       steps:list(record({do:{enum:doing},pose:{type:'string'},until:number,x:number,y:number,by:{type:'integer'}},
-        ['pose','x','y','by']),1,6)},['faces']),0,8),
+        ['pose','x','y','by']),1,6)},['faces','line']),0,8),
     effects:list(record({do:{enum:effects},at:number,for:number,x:number,y:number}),0,12),
     sounds:list(record({name:{enum:sounds},at:number}),0,20)}),1,5),
 });
@@ -102,12 +102,12 @@ export function readScript(answer:unknown):Script|undefined{
   const shrink=Math.min(1,15/total);
   const shots=answer.shots.map(shot=>{
     const seconds=Math.round(clamp(shot.seconds,2.5,5)*shrink*24)/24;
-    const actors=shot.actors.map(({who,x,y,faces,steps})=>{
+    const actors=shot.actors.map(({who,x,y,faces,line,steps},me)=>{
       const {moves,poses}=cast[who];
       const end=Math.max(.1,steps.at(-1)!.until);
       let at=0,last={x:clamp(x,-40,140),y:clamp(y,5,99)};
       const start=last;
-      return {who,...start,faces:faces??undefined,steps:steps.map((step,i)=>{
+      return {who,...start,faces:faces??undefined,...(line!==undefined&&line!==me&&line>=0&&line<shot.actors.length?{line}:{}),steps:steps.map((step,i)=>{
         const until=i===steps.length-1?seconds:clamp(step.until/end*seconds,at+.2,seconds);
         let action=step.do;
         // A bird does not stroll through the sky, and a ball has no legs.
@@ -159,6 +159,8 @@ export function writeScript(cloud:Cloud,key:string,signal:AbortSignal,directions
     '"actors": one entry for every individual visible in this shot, [{"who": cast index, "x","y": where its feet or lowest point are at the start, "faces": "left" or "right", "steps": [...]}]. '+
       'x is 0 left to 100 right, y is 0 top to 100 bottom. Ground is usually y 78 to 92, and a larger y is nearer to the viewer. Flying things have a small y. x below -10 or above 110 is outside the picture, to enter or leave. '+
       'Spread the actors so that they do not cover each other: at least 22 apart, for big ones 32, which then must be smaller if there are three.',
+    'A thing on a string also has "line": the index in this actors list of the one who holds the string. The engine draws the string: fishing line, kite string, balloon string, leash, rope. '+
+      'So a pose never shows a string. Someone fishing has a small red float on the water on their line while they wait, and then the caught fish on their line instead.',
     '"steps" follow each other: [{"do", "pose": a pose name of this subject or null, "until": second in this shot when it ends, "x","y": where it is then, "by"}]. "do" is one of: '+
       '"stay" (stands or sits in its pose), "walk", "run", "fly", "swim", "slide" (glides, drives, floats), "roll" (a ball on the ground), "hop" (jumps along or on the spot), '+
       '"arc" (is thrown or leaps in one high curve to x,y), "bounce" (falls and bounces to x,y), "tug" (pulls or shakes hard in its pose), '+
