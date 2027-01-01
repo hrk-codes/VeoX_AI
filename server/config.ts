@@ -71,11 +71,11 @@ export function workerConfig(){
   const connection=databaseUrl('DATABASE_URL');
   const geminiKey=previewGeminiKey();
   // The local cartoon studio receives the provider keys directly. Child processes never inherit them.
-  const {GEMINI_API_KEY,CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN}=process.env;
-  for(const key of ['CLOUDFLARE_ACCOUNT_ID','CLOUDFLARE_API_TOKEN','GEMINI_API_KEY','SESSION_SECRET','TEST_DATABASE_URL','DATABASE_URL'])
+  const {GEMINI_API_KEY,CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN,HF_TOKEN,VEOX_VIDEO,VEOX_VIDEO_URL}=process.env;
+  for(const key of ['HF_TOKEN','CLOUDFLARE_ACCOUNT_ID','CLOUDFLARE_API_TOKEN','GEMINI_API_KEY','SESSION_SECRET','TEST_DATABASE_URL','DATABASE_URL'])
     delete process.env[key];
   return {databaseUrl:connection,assetRoot:assetDirectory(),logLevel:process.env.LOG_LEVEL??'info',geminiKey,
-    keys:{GEMINI_API_KEY,CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN}};
+    keys:{GEMINI_API_KEY,CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN,HF_TOKEN,VEOX_VIDEO,VEOX_VIDEO_URL}};
 }
 
 export function readConfig(options: {test?: boolean} = {}) {

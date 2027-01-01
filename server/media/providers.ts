@@ -28,7 +28,7 @@ type Generated={bytes:Buffer;usage:Record<string,number>};
 type Identity={model:string;rights:string};
 export interface Illustration extends Identity {
   generate(prompt:string,signal:AbortSignal):Promise<Generated>;
-  edit(prompt:string,reference:Buffer,signal:AbortSignal):Promise<Generated>;
+  edit(prompt:string,references:Buffer|Buffer[],signal:AbortSignal,seed?:number):Promise<Generated>;
 }
 export interface Narrator extends Identity {
   speak(text:string,dir:string,signal:AbortSignal):Promise<Generated>;
@@ -76,18 +76,19 @@ export function decode(data:unknown){
 }
 export function providers(env=process.env,send:typeof fetch=fetch,artSize={width:1280,height:720}):Providers {
   const model='@cf/black-forest-labs/flux-2-klein-4b';
-  async function draw(prompt:string,signal:AbortSignal,reference?:Buffer){
+  async function draw(prompt:string,signal:AbortSignal,references:Buffer[]=[],seed?:number){
     const body=new FormData();
     body.set('prompt',prompt);body.set('width',String(artSize.width));body.set('height',String(artSize.height));
-    if(reference)body.set('input_image_0',new Blob([new Uint8Array(reference)],{type:'image/png'}),'reference.png');
+    if(seed!==undefined)body.set('seed',String(seed));
+    references.forEach((r,i)=>body.set('input_image_'+i,new Blob([new Uint8Array(r)],{type:'image/png'}),'reference.png'));
     const response=await post('Cloudflare','https://api.cloudflare.com/client/v4/accounts/'+env.CLOUDFLARE_ACCOUNT_ID+'/ai/run/'+model,
       {headers:{Authorization:'Bearer '+env.CLOUDFLARE_API_TOKEN},body},signal,send);
     const bytes=decode(response?.result?.image);
-    return {bytes,usage:{images:1,referenceImages:Number(!!reference),...artSize}};
+    return {bytes,usage:{images:1,referenceImages:references.length,...artSize}};
   }
   return {
     art:{model,rights:'FLUX.2 klein 4B weights Apache-2.0. Cloudflare terms apply. Review output and reference rights.',
-      generate:draw,edit:(prompt,ref,signal)=>draw(prompt,signal,ref)},
+      generate:(prompt,signal)=>draw(prompt,signal),edit:(prompt,refs,signal,seed)=>draw(prompt,signal,[refs].flat(),seed)},
     gemini:{
       model:'gemini-3.8-flash-lite-tts',rights:'Gemini API terms. Free-tier data policies apply. Review synthesized speech before release.',
       async speak(text,_dir,signal){
