@@ -3,6 +3,8 @@ import type {Pool} from 'pg';
 import {services} from '../../shared/director.ts';
 import type {PreviewMode,Setup} from '../../shared/director.ts';
 import {ProductionError} from '../jobs/production.ts';
+import {publicModel} from './clips.ts';
+import type {VideoModel} from './clips.ts';
 
 export type Credentials={planning:string;visuals:string;music:string};
 export type Cloud={
@@ -12,6 +14,8 @@ export type Cloud={
   get:(name:string,signal:AbortSignal)=>Promise<Buffer>;
   send:typeof fetch;
   local?:{planning:string;visuals:string;ready:()=>boolean};
+  remove?:(name:string)=>Promise<void>;
+  video?:VideoModel;
 };
 export function canGenerate(cloud:Cloud){
   if(cloud.preview)return !cloud.billing;
@@ -55,7 +59,7 @@ export function cloudConfig(env=process.env,send:typeof fetch=fetch):Cloud|undef
       if(!par&&(!result.length||JSON.parse(result.toString()).success!==true))throw new Error('Upload failed');
     },get:object};
 }
-function localSetup({planning,visuals,ready}:NonNullable<Cloud['local']>,allowed:boolean):Setup{
+function localSetup({planning,visuals,ready}:NonNullable<Cloud['local']>,allowed:boolean,video?:VideoModel):Setup{
   const engine=ready();
   const missing=[!planning&&'GEMINI_API_KEY',!visuals&&'CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN'].filter(Boolean).join(', ');
   const connection=(service:Setup['connections'][number]['service'],provider:string,connected:boolean)=>({service,provider,connected,acceptsKey:false});
@@ -63,11 +67,14 @@ function localSetup({planning,visuals,ready}:NonNullable<Cloud['local']>,allowed
     message:missing?'Add '+missing+' to the .env file in the VeoX folder, then restart VeoX.':
       !engine||!allowed?'One step left. Run npm.cmd run cartoon:setup in the VeoX folder, then restart VeoX.':undefined,
     connections:[connection('planning','Gemini',!!planning),connection('visuals','Cloudflare FLUX',!!visuals),
-      connection('transcription','Gemini',!!planning),connection('rendering','VeoX cartoon engine',engine&&allowed)]};
+      connection('transcription','Gemini',!!planning),connection('rendering','VeoX engine on this computer',engine&&allowed)],
+    video:!video?'Off. Every shot is animated by the VeoX engine.':
+      video.url!==publicModel?'Your own LTX-2.5 server, then the VeoX engine.':
+      'LTX-2.5, '+(video.token?'free quota of your Hugging Face account':'about two free clips a day without a Hugging Face token')+'. Then the VeoX engine.'};
 }
 export async function setup(pool:Pool,workspace:string,host?:Cloud,allowed=true):Promise<Setup>{
   if(host?.preview)return {available:true,preview:host.preview.mode,connections:[]};
-  if(host?.local)return localSetup(host.local,allowed);
+  if(host?.local)return localSetup(host.local,allowed,host.video);
   const cloud=allowed?host:undefined;
   const keys=cloud?(await pool.query('SELECT service FROM director_keys WHERE workspace_id=$1',[workspace])).rows.map(r=>r.service):[];
   const names={planning:'Gemini',speech:'Gemini TTS',visuals:'Cloudflare FLUX',transcription:'Gemini',music:cloud?.oracle?'Freesound CC0':'Lyria',rendering:cloud?.oracle?'VeoX + Oracle':'VeoX + R2'};
