@@ -1,8 +1,8 @@
 # VeoX AI · Start here
 
-**Stage 15 · Cartoon engine in the local studio · 1 January 2027**
+**Stage 16 · Films from any sentence · 1 January 2027**
 
-The local app now turns one sentence into a drawn, moving cartoon with sound. [Walkthrough and evidence](history/STAGE_15.md) · [Engine map and guardrails for agents](../AGENTS.md) · [Why a picture puppet](DECISIONS.md). Live Gemini and Cloudflare made cat, elephant, cow, lion, horse and rabbit films in 31 to 62 seconds. Stage 14 hosting is unchanged and still waits for accounts.
+The local app turns any sentence into a drawn, moving film of up to 15 seconds with sound. [How the engine works](ENGINE.md) · [Guardrails for agents](../AGENTS.md) · [What was checked](PROGRESS.md) · [Why two engines](DECISIONS.md). It replaces the one-animal puppet of [Stage 15](history/STAGE_15.md). Stage 14 hosting is unchanged and still waits for accounts.
 
 ## Earlier context
 
