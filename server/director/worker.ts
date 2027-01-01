@@ -13,9 +13,10 @@ export async function runDirector(pool:Pool,cloud:Cloud,stop:AbortSignal){
   const lease=randomUUID();
   const {rows}=await pool.query<{workspace_id:string;payload:State;expired:boolean}>(`
     WITH next AS (SELECT id,lease IS NOT NULL AS expired FROM director_chats
-      WHERE queued OR expires<now() ORDER BY updated LIMIT 1 FOR UPDATE SKIP LOCKED)
+      WHERE (queued OR expires<now()) AND ((payload->'chat'->>'preview') IS NOT NULL)=$2
+      ORDER BY updated LIMIT 1 FOR UPDATE SKIP LOCKED)
     UPDATE director_chats d SET queued=false,lease=$1,expires=now()+interval '45 seconds'
-    FROM next WHERE next.id=d.id RETURNING workspace_id,payload,next.expired`,[lease]);
+    FROM next WHERE next.id=d.id RETURNING workspace_id,payload,next.expired`,[lease,!!cloud.preview]);
   if(!rows.length)return false;
   const {workspace_id:workspace,payload:state,expired}=rows[0];
   const {chat}=state;
@@ -23,8 +24,8 @@ export async function runDirector(pool:Pool,cloud:Cloud,stop:AbortSignal){
   const signal=AbortSignal.any([controller.signal,stop,AbortSignal.timeout(1800000)]);
   const live=async()=>{
     const result=await pool.query(`UPDATE director_chats SET expires=now()+interval '45 seconds'
-      WHERE id=$1 AND lease=$2 AND EXISTS(SELECT 1 FROM director_access WHERE workspace_id=$3 AND cloud_enabled)`,
-      [chat.id,lease,workspace]);
+      WHERE id=$1 AND lease=$2 AND ($4::boolean OR EXISTS(SELECT 1 FROM director_access WHERE workspace_id=$3 AND cloud_enabled))`,
+      [chat.id,lease,workspace,!!cloud.preview]);
     if(!result.rowCount)controller.abort();
   };
   const timer=setInterval(()=>{void live().catch(()=>controller.abort());},2000);
@@ -41,8 +42,11 @@ export async function runDirector(pool:Pool,cloud:Cloud,stop:AbortSignal){
     await produce(state,cloud,await credentials(pool,cloud,workspace),signal,save);
     signal.throwIfAborted();
   }catch(error){
+    const failedStep=chat.tasks.find(task=>task.state==='running')?.name??'Preview';
     stage(chat,'failed');
-    chat.error=error instanceof MediaError?error.message:'Generation stopped. Check the worker, access, storage and provider keys before retrying.';
+    chat.error=error instanceof MediaError?error.message:cloud.preview
+      ?failedStep+' stopped. Check the local worker, Chromium, FFmpeg and preview storage.'
+      :'Generation stopped. Check the worker, access, storage and provider keys before retrying.';
   }finally{clearInterval(timer);}
   await pool.query('UPDATE director_chats SET payload=$1,lease=NULL,expires=NULL,updated=now() WHERE id=$2 AND lease=$3',[state,chat.id,lease]);
   return true;

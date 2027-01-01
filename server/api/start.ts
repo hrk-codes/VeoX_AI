@@ -1,12 +1,13 @@
-import {localHost, readConfig,checkRole} from '../config.ts';
+import {localHost, readConfig,checkRole,previewGeminiKey} from '../config.ts';
 import {openPool} from '../db/pool.ts';
 import {cloudConfig} from '../director/cloud.ts';
+import {localPreview} from '../director/preview.ts';
 import {buildApp} from './app.ts';
 import {registerBuild} from './static.ts';
 
 const config = readConfig();
 const pool = openPool(config.databaseUrl);
-const app = buildApp(config, pool);
+const app = buildApp(config,pool,undefined,cloudConfig()??localPreview(config.databaseUrl,config.assetRoot,previewGeminiKey()));
 pool.on('error', error => app.log.error({code: (error as NodeJS.ErrnoException).code}, 'idle PostgreSQL connection failed'));
 
 async function stop() {

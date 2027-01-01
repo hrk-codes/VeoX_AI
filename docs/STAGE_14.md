@@ -2,6 +2,21 @@
 
 18 December 2026 · Implementation tested with isolated provider responses. Live activation waits for free accounts and credentials.
 
+## Try a prompt locally
+
+Sign in at [VeoX](http://127.0.0.1:5173/) and send “Animate a blue ball rising across the screen.” Open **Production** to see the storyboard, preview artwork, animation and export. The local template creates a silent four-second 1080p MP4 with captions. After a revision, choose **Export** to make the new clip.
+
+For cloud storyboarding and microphone transcription, obtain a key from [Google AI Studio](https://aistudio.google.com/api-keys) on a project that has no billing attached. Set the following in the local `.env` and restart VeoX.
+
+```dotenv
+GEMINI_API_KEY=your_api_key
+VEOX_PREVIEW_GEMINI_FREE=1
+```
+
+The app shows **Gemini planning + local render** when the key is configured. Start a new chat to use it. The preview uses local shapes and captions in both modes. The key's eligibility is checked by Gemini when the API is called. A rejected request shows the provider's HTTP status under the failed step.
+
+The API binds to loopback and the preview requires a loopback database. The scene jobs use the existing queue and renderer, with media saved in the private local asset directory. Hosted jobs retain their separate provider and access requirements. To verify from the repository root, run `npm.cmd run build` and `npm.cmd run test:director` with the development test database available.
+
 ## What you need to do
 
 1. Sign up for [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/). Choose a home region near you. [Card verification](https://www.oracle.com/cloud/free/faq/) can place a temporary hold. Stay on the free account. Skip paid upgrades and stop if the console shows a charge. Do not rely on trial credits.

@@ -11,6 +11,7 @@ import {openPool} from '../server/db/pool.ts';
 import {migrate} from '../server/db/migrate.ts';
 import {runDirector} from '../server/director/worker.ts';
 import {canGenerate,cloudConfig} from '../server/director/cloud.ts';
+import {localPreview} from '../server/director/preview.ts';
 import {soundtrack} from '../server/director/freesound.ts';
 import {music} from '../server/director/plan.ts';
 import type {Cloud} from '../server/director/cloud.ts';
@@ -19,6 +20,94 @@ import type {Conversation} from '../shared/director.ts';
 import {registerBuild} from '../server/api/static.ts';
 import {chromium} from 'playwright-core';
 import {browserPath} from '../rendering/tools.ts';
+
+test('a signed-in local prompt renders a private preview and exposes Gemini quota failures',{timeout:120000},async()=>{
+  const config={...readConfig({test:true}),logLevel:'silent'};
+  const admin=openPool(config.databaseUrl);
+  const schema='preview_'+randomUUID().replaceAll('-','');
+  const url=new URL(config.databaseUrl);
+  url.searchParams.set('options','-c search_path='+schema);
+  const db=openPool(url.toString());
+  const dir=await mkdtemp(join(tmpdir(),'test-veox-preview-'));
+  const preview=localPreview(url.toString(),dir,'',async()=>{throw new Error('Unexpected provider call');})!;
+  const app=buildApp(config,db,undefined,preview);
+  const stop=AbortSignal.timeout(110000);
+  let created=false;
+  try{
+    assert.match((await admin.query('SELECT current_database() AS name')).rows[0].name,/_test$/);
+    await admin.query('CREATE SCHEMA '+schema);created=true;
+    await migrate(db);
+    registerBuild(app);
+    config.origin=await app.listen({host:'127.0.0.1',port:0});
+    const browser=await chromium.launch({executablePath:browserPath(),chromiumSandbox:true});
+    try{
+      const page=await browser.newPage({baseURL:config.origin,viewport:{width:1440,height:900}});
+      await page.goto(config.origin);
+      await page.getByRole('button',{name:'Sign in',exact:true}).click();
+      await page.getByRole('button',{name:'Create account',exact:true}).click();
+      await page.getByLabel('Display name').fill('VeoX Preview');
+      await page.getByLabel('Email').fill(randomUUID()+'@example.test');
+      await page.getByLabel('Password').fill(randomUUID());
+      await page.getByRole('button',{name:'Create account',exact:true}).click();
+      await page.getByText('Local preview · No keys needed · 1080p · 4s').waitFor();
+      await page.getByLabel('Message VeoX').fill('Animate a blue ball rising across the screen');
+      const submitted=page.waitForResponse(r=>r.url().endsWith('/api/director/commands'));
+      await page.getByRole('button',{name:'Create video'}).click();
+      const result=await submitted;
+      assert.equal(result.status(),200);
+      const chat=await result.json() as Conversation;
+      assert.equal(chat.preview,'local');
+      assert.equal(await runDirector(db,preview,stop),true);
+      await page.getByText('Your silent preview is ready.',{exact:false}).waitFor();
+      const video=page.locator('video');
+      await video.waitFor();
+      await page.waitForFunction(()=>(document.querySelector('video')?.readyState??0)>=2);
+      assert.deepEqual(await video.evaluate((item:HTMLVideoElement)=>[item.videoWidth,item.videoHeight,item.duration]),[1920,1080,4]);
+      const source=await video.getAttribute('src');
+      assert.equal((await app.inject({url:source!})).statusCode,401);
+      const evidence=process.env.VEOX_DIRECTOR_REVIEW_DIR;
+      if(evidence){
+        await mkdir(evidence,{recursive:true});
+        const media=await page.request.get(source!);
+        assert.equal(media.status(),200);
+        await writeFile(join(evidence,'local-preview.mp4'),await media.body());
+        await video.evaluate((item:HTMLVideoElement)=>new Promise<void>(resolve=>{
+          item.addEventListener('seeked',()=>resolve(),{once:true});
+          item.currentTime=2;
+        }));
+        await page.screenshot({path:join(evidence,'local-preview.png')});
+      }
+      const signedIn=await page.request.get('/api/account');
+      const {active:workspace}=await signedIn.json();
+      let calls=0;
+      const gemini=localPreview(url.toString(),dir,'fake-preview-key',async(request,init)=>{
+        assert.match(String(request),/\/models\/gemini-3\.5-flash-lite:generateContent$/);
+        assert.equal(new Headers(init?.headers).get('x-goog-api-key'),'fake-preview-key');
+        calls++;
+        return new Response(null,{status:429});
+      })!;
+      preview.preview=gemini.preview;
+      const failed=await page.request.post('/api/director/commands',{
+        headers:{'x-veox-request':'1','x-veox-workspace':workspace},
+        data:{workspace,requestId:randomUUID(),command:{kind:'create',style:'2D',text:'A sunrise'}},
+      });
+      assert.equal(failed.status(),200);
+      assert.equal(await runDirector(db,gemini,stop),true);
+      const check=await page.request.get('/api/director/chats/'+(await failed.json()).id, {
+        headers:{'x-veox-workspace':workspace},
+      });
+      const failure=await check.json() as Conversation;
+      assert.equal(failure.status,'failed');
+      assert.match(failure.error??'',/Gemini returned HTTP 429/);
+      assert.equal(failure.tasks.find(task=>task.state==='failed')?.name,'Gemini storyboard');
+      assert.equal(calls,1);
+    }finally{await browser.close();}
+  }finally{
+    await app.close();await db.end();
+    if(created)await admin.query('DROP SCHEMA '+schema+' CASCADE');
+    await admin.end();await rm(dir,{recursive:true,force:true,maxRetries:4});
+  }
+});
 
 test('Oracle pilot requires explicit activation, rejects mixed billing and keeps storage URLs private',async()=>{
   const par='https://objectstorage.ap-mumbai-1.oraclecloud.com/p/'+randomUUID()+'/n/pilot/b/veox/o/';
@@ -286,7 +375,11 @@ test('private chat, provider contracts, cancelled leases, explicit export, real 
       const page=await browser.newPage({viewport:{width:1440,height:900}});
       await page.context().addCookies([{name:'veox_session',value:headers.cookie.split('=')[1],url:config.origin}]);
       await page.goto(config.origin);
+      const loading=page.waitForResponse(r=>r.url().endsWith('/director/chats/'+id));
       await page.getByRole('button',{name:'The new dawn'}).click();
+      const loaded=await loading;
+      assert.equal(loaded.status(),200);
+      assert.equal((await loaded.json()).video,finished.video);
       await page.locator('video').waitFor();
       await page.waitForFunction(()=>document.querySelector('video')!.readyState>=2);
       assert.equal(await page.locator('video').evaluate((v:HTMLVideoElement)=>v.duration),2);

@@ -3,7 +3,8 @@ export type Style = typeof styles[number];
 export const services = ['planning','visuals','speech','music','transcription','rendering'] as const;
 export type Service = typeof services[number];
 export type Connection = {service:Service; provider:string; connected:boolean; acceptsKey:boolean};
-export type Setup = {available:boolean; pilot?:boolean; message?:string; connections:Connection[]};
+export type PreviewMode = 'local'|'gemini';
+export type Setup = {available:boolean; pilot?:boolean; preview?:PreviewMode; message?:string; connections:Connection[]};
 export type Status = 'planning'|'illustrating'|'rendering'|'mixing'|'draft'|'complete'|'failed'|'cancelled';
 export type Summary = {id:string; title:string; status:Status; revision:number; editable?:boolean};
 export type Appearance = {
@@ -15,6 +16,7 @@ export type Shot = {
 };
 export type Conversation = Summary & {
   style:Style;
+  preview?:PreviewMode;
   messages:{role:'user'|'assistant'; text:string; sceneId?:string}[];
   scenes:Shot[];
   tasks:{name:string; state:'waiting'|'running'|'done'|'failed'}[];

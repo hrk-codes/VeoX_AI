@@ -88,6 +88,13 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
   }
   function ready(voice=false){
     if(!account){modal('Sign in');return false;}
+    if(setup?.preview){
+      if(voice&&setup.preview!=='gemini'){
+        report('Type a prompt, or connect Gemini to use the microphone.');
+        return false;
+      }
+      return true;
+    }
     if(!connected||setup.message||setup.connections.some(c=>!c.connected&&(voice?c.service==='transcription':c.service!=='transcription'))){
       modal('API connections');return false;
     }
@@ -218,7 +225,9 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
           <div className="vx-symbol"><img src={mark} alt="VeoX"/></div>
           <h1>What should we <em>animate?</em></h1>
           {composer}
-          <small className="vx-format">1080p · 30 fps · Landscape · 15–30s by default</small>
+          <small className="vx-format">{setup?.preview
+            ?(setup.preview==='gemini'?'Gemini planning + local render':'Local preview · No keys needed')+' · 1080p · 4s'
+            :'1080p · 30 fps · Landscape · 15–30s by default'}</small>
           <div className="vx-ideas">{ideas.map(([icon,label,value])=><button key={label} disabled={busy}
             onClick={()=>{write(value);choose(icon==='cube'?'3D':icon==='spark'?'2D':'Auto');input.current?.focus();}}>
             <Icon name={icon} size={16}/>{label}</button>)}</div>
@@ -230,7 +239,8 @@ export function Director({account,signIn,signOut,initialPrompt,initialStyle,reme
           {chat.messages.map((m,i)=><div key={i} className={'vx-message vx-'+m.role}>
             {m.role==='assistant'&&<img src={mark} alt="VeoX"/>}<span>{m.text}</span>
           </div>)}
-          <div className="vx-status" role="status">{working&&<i/>}{chat.status==='rendering'?chat.tasks[2].name:titles[chat.status]}</div>
+          <div className="vx-status" role="status">{working&&<i/>}{chat.status==='rendering'?chat.tasks[2].name:
+            (working&&chat.preview?chat.tasks.find(t=>t.state==='running')?.name:undefined)??titles[chat.status]}</div>
           {chat.error&&<p role="alert">{chat.error}</p>}
           {cards}
           {chat.video&&<>

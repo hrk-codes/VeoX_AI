@@ -1,4 +1,12 @@
-# Progress · 18 December 2026
+# Progress · 26 December 2026
+
+**Stage 14 · Local prompt preview**
+
+The local server accepts a simple prompt after sign-in. The visible stages cover the storyboard, artwork, animation and export. A browser test completed a four-second 1080p preview with captions, checked access to its video and verified a simulated Gemini quota failure at the storyboard step. Real Gemini planning requires a user-supplied key and free-tier opt-in. No host or paid provider was enabled.
+
+An operator test with the supplied Gemini configuration initially returned HTTP 400 because the structured-output constraints were too complex. The revised request sends a simpler structure to Gemini and keeps strict validation in VeoX. The live retry returned HTTP 200. VeoX rendered one four-second H.264 scene at 1920 × 1080 and 30 fps, with a caption track. The test used an isolated workspace and exercised local rendering. The hosted pilot still awaits verification.
+
+## 18 December 2026
 
 **Stage 14 · Ready for private account setup. Live verification pending.**
 

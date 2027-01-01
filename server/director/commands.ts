@@ -1,7 +1,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import type {Pool} from 'pg';
 import {inProgress,styles} from '../../shared/director.ts';
-import type {Submission,Conversation} from '../../shared/director.ts';
+import type {Submission,Conversation,PreviewMode} from '../../shared/director.ts';
 import {transaction} from '../db/pool.ts';
 import {ProductionError} from '../jobs/production.ts';
 import {uuidPattern} from '../storage/local.ts';
@@ -16,9 +16,13 @@ export function stage(chat:Conversation,status:Conversation['status']){
   const current=['planning','illustrating','rendering','mixing','complete'].indexOf(status);
   if(current<0){
     for(const t of chat.tasks)if(t.state==='running')t.state=status==='failed'?'failed':'waiting';
-  }else chat.tasks=tasks.map((name,i)=>({name,state:i<current?'done':i===current?'running':'waiting'}));
+  }else{
+    const labels=chat.preview?[chat.preview==='gemini'?'Gemini storyboard':'Local storyboard',
+      'Preview artwork','Render animation','Package video and captions']:tasks;
+    chat.tasks=labels.map((name,i)=>({name,state:i<current?'done':i===current?'running':'waiting'}));
+  }
 }
-function apply(input:Submission,old?:State){
+function apply(input:Submission,old?:State,preview?:PreviewMode){
   const cmd=input.command;
   if(!cmd||!['create','direct','adjust','cancel','export'].includes(cmd.kind))throw bad();
   if(cmd.kind==='create'||cmd.kind==='direct'){
@@ -26,7 +30,7 @@ function apply(input:Submission,old?:State){
   }
   if(cmd.kind==='create'){
     if(old||input.id!==undefined||input.revision!==undefined||!styles.includes(cmd.style))throw bad();
-    const chat:Conversation={id:randomUUID(),title:cmd.text.trim().slice(0,70),revision:1,status:'planning',style:cmd.style,
+    const chat:Conversation={id:randomUUID(),title:cmd.text.trim().slice(0,70),revision:1,status:'planning',style:cmd.style,preview,
       messages:[{role:'user',text:cmd.text}],scenes:[],tasks:[]};
     stage(chat,'planning');
     return {chat,render:true,music:'',designs:[],pending:[{text:cmd.text}],voices:{}} satisfies State;
@@ -71,7 +75,7 @@ function apply(input:Submission,old?:State){
   chat.revision++;
   return old;
 }
-export async function submit(pool:Pool,workspace:string,input:Submission){
+export async function submit(pool:Pool,workspace:string,input:Submission,preview?:PreviewMode){
   if(!input||input.workspace!==workspace||typeof input.requestId!=='string'||!uuid.test(input.requestId)||
     input.id!==undefined&&(typeof input.id!=='string'||!uuid.test(input.id)))throw bad();
   const hash=createHash('sha256').update(JSON.stringify(input)).digest('hex');
@@ -83,9 +87,12 @@ export async function submit(pool:Pool,workspace:string,input:Submission){
     const id=prior?.chat_id??input.id;
     const old:State|undefined=id?(await c.query('SELECT payload FROM director_chats WHERE workspace_id=$1 AND id=$2 FOR UPDATE',
       [workspace,id])).rows[0]?.payload:undefined;
+    if(old&&!!old.chat.preview!==!!preview)throw new ProductionError(409,'Open a new chat for this preview mode.');
+    if(old?.chat.preview==='gemini'&&preview==='local'&&['direct','export'].includes(input.command?.kind))
+      throw new ProductionError(409,'Reconnect Gemini for this chat, or start a local preview in a new chat.');
     if(prior&&old)return old.chat;
     const previous=old?JSON.stringify(old):null;
-    const state=apply(input,old);
+    const state=apply(input,old,preview);
     const queued=inProgress(state.chat.status);
     await c.query(old?
       'UPDATE director_chats SET payload=$3,queued=$4,lease=NULL,expires=NULL,updated=now() WHERE id=$1 AND workspace_id=$2':

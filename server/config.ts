@@ -61,12 +61,18 @@ export async function checkRole(pool:Pool,worker:boolean){
   if(!rows.length||rows[0].privileged||(worker&&rows[0].credentials))throw new Error('Use a restricted service role.');
 }
 
+export function previewGeminiKey(){
+  return process.env.NODE_ENV!=='production'&&process.env.VEOX_PREVIEW_GEMINI_FREE==='1'
+    ?process.env.GEMINI_API_KEY?.trim()??'':'';
+}
+
 export function workerConfig(){
   loadLocalEnv();
   const connection=databaseUrl('DATABASE_URL');
+  const geminiKey=previewGeminiKey();
   for(const key of ['CLOUDFLARE_ACCOUNT_ID','CLOUDFLARE_API_TOKEN','GEMINI_API_KEY','SESSION_SECRET','TEST_DATABASE_URL','DATABASE_URL'])
     delete process.env[key];
-  return {databaseUrl:connection,assetRoot:assetDirectory(),logLevel:process.env.LOG_LEVEL??'info'};
+  return {databaseUrl:connection,assetRoot:assetDirectory(),logLevel:process.env.LOG_LEVEL??'info',geminiKey};
 }
 
 export function readConfig(options: {test?: boolean} = {}) {

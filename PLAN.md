@@ -17,7 +17,7 @@ Phase A covers Stages 01–03. Phase B covers Stages 04–07. The owner authoriz
 | 11 · Optimization, cost intelligence and evaluations | Delivered for review | Verify one-scene regeneration, cost limits, cache integrity, dashboard and evaluation evidence |
 | 12 · Production-grade SaaS | Local build delivered for final review | Verify registration, isolated libraries, simulated billing, quotas, exports and release gates |
 | 13 · Chat-directed animation | Implementation ready for review | [Inspect the blank workspace, progressive scenes, voice and text direction, revision behavior and hosted configuration](docs/STAGE_13.md) |
-| 14 · Private hosted pilot | Implemented and tested in isolation, awaiting accounts | [Oracle Always Free + Neon Free, one-click Full HD](docs/STAGE_14.md) |
+| 14 · Private hosted pilot | Local prompt preview available. Hosted accounts pending. | [Local preview and hosted setup](docs/STAGE_14.md) |
 
 ## Stage 14 execution plan · 18 December
 

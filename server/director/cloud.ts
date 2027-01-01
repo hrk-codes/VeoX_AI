@@ -1,17 +1,19 @@
 import {createCipheriv,createDecipheriv,randomBytes} from 'node:crypto';
 import type {Pool} from 'pg';
 import {services} from '../../shared/director.ts';
-import type {Setup} from '../../shared/director.ts';
+import type {PreviewMode,Setup} from '../../shared/director.ts';
 import {ProductionError} from '../jobs/production.ts';
 
 export type Credentials={planning:string;visuals:string;music:string};
 export type Cloud={
   master:Buffer; billing:boolean; oracle?:boolean; freeOnly?:boolean;
+  preview?:{mode:PreviewMode; planningKey:string};
   put:(name:string,data:Buffer,signal:AbortSignal)=>Promise<void>;
   get:(name:string,signal:AbortSignal)=>Promise<Buffer>;
   send:typeof fetch;
 };
 export function canGenerate(cloud:Cloud){
+  if(cloud.preview)return !cloud.billing;
   return cloud.oracle ? !!cloud.freeOnly&&!cloud.billing : cloud.billing&&!cloud.freeOnly;
 }
 export function cloudConfig(env=process.env,send:typeof fetch=fetch):Cloud|undefined{
@@ -52,6 +54,7 @@ export function cloudConfig(env=process.env,send:typeof fetch=fetch):Cloud|undef
     },get:object};
 }
 export async function setup(pool:Pool,workspace:string,cloud?:Cloud):Promise<Setup>{
+  if(cloud?.preview)return {available:true,preview:cloud.preview.mode,connections:[]};
   const keys=cloud?(await pool.query('SELECT service FROM director_keys WHERE workspace_id=$1',[workspace])).rows.map(r=>r.service):[];
   const names={planning:'Gemini',speech:'Gemini TTS',visuals:'Cloudflare FLUX',transcription:'Gemini',music:cloud?.oracle?'Freesound CC0':'Lyria',rendering:cloud?.oracle?'VeoX + Oracle':'VeoX + R2'};
   return {available:!!cloud,pilot:!!cloud?.oracle,message:!cloud?'Cloud generation is offline for this account. The host must enable the API, worker and private storage first.':
@@ -75,6 +78,10 @@ export async function saveKey(pool:Pool,cloud:Cloud,workspace:string,service:key
     [workspace,service,sealed]);
 }
 export async function credentials(pool:Pool,cloud:Cloud,workspace:string,voiceOnly=false){
+  if(cloud.preview){
+    if(voiceOnly&&!cloud.preview.planningKey)throw new ProductionError(409,'Use a typed prompt or connect Gemini for voice input.');
+    return {planning:cloud.preview.planningKey,visuals:'',music:''};
+  }
   const result:Credentials={planning:'',visuals:'',music:''};
   const {rows}=await pool.query<{service:keyof Credentials;sealed:Buffer}>(
     'SELECT service,sealed FROM director_keys WHERE workspace_id=$1 AND ($2::boolean=false OR service=\'planning\')',[workspace,voiceOnly]);

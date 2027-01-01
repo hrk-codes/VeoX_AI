@@ -23,6 +23,12 @@ export function Connections({setup,workspace,update}:{setup?:Setup;workspace:str
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const [confirmed,confirmFree]=useState(false);
+  if(setup?.preview)return <>
+    <p>{setup.preview==='gemini'?'Gemini is configured for storyboards and voice input.':
+      'Send a prompt to try a four-second animation with captions. The local template needs no API keys.'}</p>
+    <p>For Gemini storyboards, add <code>GEMINI_API_KEY</code> and <code>VEOX_PREVIEW_GEMINI_FREE=1</code> in the local <code>.env</code> file and restart VeoX.</p>
+    <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get a Gemini API key</a>
+  </>;
   return <>
     <p>{setup?.available?'Connect the services for this workspace. Enter keys only in the secure fields below.':'This workspace needs cloud access to create a video.'}</p>
     {setup?.pilot&&<>

@@ -45,6 +45,7 @@ export function composition(d:Design,three:boolean,frames:number):Film{
 
 export async function produce(state:State,cloud:Cloud,keys:Credentials,signal:AbortSignal,save:()=>Promise<void>){
   const {chat}=state;
+  const preview=chat.preview;
   const [account,token]=keys.visuals.split(':');
   const api=providers({GEMINI_API_KEY:keys.planning,CLOUDFLARE_ACCOUNT_ID:account,CLOUDFLARE_API_TOKEN:token},cloud.send,{width:1920,height:1080});
   const url='/api/director/chats/'+chat.id+'/media/';
@@ -67,8 +68,15 @@ export async function produce(state:State,cloud:Cloud,keys:Credentials,signal:Ab
         if(state.render)pictures.push(await cloud.get(scene.preview.slice(url.length),signal));
         continue;
       }
-      const art=await api.art.generate(chat.style+' animated film frame, 16:9, no text. '+state.designs[i].art,signal);
-      const image=await normalizeImage(dir,convert,art.bytes,'plate.png');
+      let image:Buffer;
+      if(preview){
+        await convert(['-f','lavfi','-i','color=c=0x142438:s=1920x1080',
+          '-vf','drawgrid=w=120:h=120:t=1:c=white@0.07','-frames:v','1','-threads','1','-update','1','plate.png']);
+        image=await readFile(path('plate.png'));
+      }else{
+        const art=await api.art.generate(chat.style+' animated film frame, 16:9, no text. '+state.designs[i].art,signal);
+        image=await normalizeImage(dir,convert,art.bytes,'plate.png');
+      }
       scene.preview=url+await store('png',image);
       pictures.push(image);
       await save();
@@ -94,22 +102,28 @@ export async function produce(state:State,cloud:Cloud,keys:Credentials,signal:Ab
     let total=0;
     for(const [i,scene] of chat.scenes.entries()){
       signal.throwIfAborted();
-      chat.tasks[2].name='Narrating scene '+(i+1)+' of '+chat.scenes.length;
-      await save();
-      const voice=state.voices[scene.id];
-      const bytes=voice?await cloud.get(voice,signal):(await api.gemini.speak(scene.transcript,dir,signal)).bytes;
-      if(bytes.toString('ascii',0,4)!=='RIFF')throw new MediaError('The voice API did not return a WAV file.');
-      await writeFile(path('voice.wav'),bytes);
-      await convert(['-f','wav','-i','voice.wav','-t','61','-ac','1','-ar','48000','-f','s16le','voice.pcm']);
-      const pcm=await readFile(path('voice.pcm'));
-      const frames=Math.max(state.designs[i].seconds*30,Math.ceil(pcm.length/3200)+12);
-      if(total+frames>1800)throw new MediaError('Narration exceeds one minute. Shorten the scene transcript and export again.');
-      const take=makeTake(scene.transcript,i+1,(total+6)*1600,frames*1600,pcm.length/2,1,pcm);
-      if(!voice)state.voices[scene.id]=await store('wav',bytes);
-      cues.push(take.cue);
-      const padded=Buffer.alloc(frames*3200);
-      pcm.copy(padded,6*3200);
-      audio.push(padded);
+      let frames=state.designs[i].seconds*30;
+      if(preview){
+        cues.push({line:scene.transcript,shot:i+1,startMs:Math.round(total/30*1000),
+          endMs:Math.round((total+frames)/30*1000),originalMs:0,tempo:1});
+      }else{
+        chat.tasks[2].name='Narrating scene '+(i+1)+' of '+chat.scenes.length;
+        await save();
+        const voice=state.voices[scene.id];
+        const bytes=voice?await cloud.get(voice,signal):(await api.gemini.speak(scene.transcript,dir,signal)).bytes;
+        if(bytes.toString('ascii',0,4)!=='RIFF')throw new MediaError('The voice API did not return a WAV file.');
+        await writeFile(path('voice.wav'),bytes);
+        await convert(['-f','wav','-i','voice.wav','-t','61','-ac','1','-ar','48000','-f','s16le','voice.pcm']);
+        const pcm=await readFile(path('voice.pcm'));
+        frames=Math.max(frames,Math.ceil(pcm.length/3200)+12);
+        if(total+frames>1800)throw new MediaError('Narration exceeds one minute. Shorten the scene transcript and export again.');
+        const take=makeTake(scene.transcript,i+1,(total+6)*1600,frames*1600,pcm.length/2,1,pcm);
+        if(!voice)state.voices[scene.id]=await store('wav',bytes);
+        cues.push(take.cue);
+        const padded=Buffer.alloc(frames*3200);
+        pcm.copy(padded,6*3200);
+        audio.push(padded);
+      }
       scene.seconds=+(frames/30).toFixed(2);
       const animating='Animating scene '+(i+1)+' of '+chat.scenes.length;
       chat.tasks[2].name=animating;
@@ -124,29 +138,36 @@ export async function produce(state:State,cloud:Cloud,keys:Credentials,signal:Ab
     }
     stage(chat,'mixing');
     await save();
-    score??=state.score&&!state.scoreCredit?await cloud.get(state.score,signal):await music(cloud,keys.planning,state.music,signal);
     const vtt=Buffer.from(subtitles(cues));
     await writeFile(path('scenes.txt'),lines.join('\n')+'\n');
-    await writeFile(path('speech.pcm'),Buffer.concat(audio));
-    await writeFile(path('music.mp3'),score);
     await writeFile(path('captions.vtt'),vtt);
-    await convert(['-f','concat','-safe','1','-i','scenes.txt','-f','s16le','-ar','48000','-ac','1','-i','speech.pcm',
-      '-stream_loop','-1','-protocol_whitelist','file','-f','mp3','-i','music.mp3','-f','webvtt','-i','captions.vtt',
-      '-filter_complex','[2:a]volume=0.13,afade=t=out:st='+(total/30-.7)+':d=0.7[bg];[1:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.96[a]',
-      '-map','0:v','-map','[a]','-map','3:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-movflags','+faststart',
-      '-t',String(total/30),'film.mp4']);
-    await convert(['-i','film.mp4','-map','0:v','-map','0:a','-f','null','-']);
-    if(!cloud.freeOnly){
-      if(!state.score||state.scoreCredit)state.score=await store('mp3',score);
-      delete state.scoreCredit;
+    if(preview){
+      await convert(['-f','concat','-safe','1','-i','scenes.txt','-f','webvtt','-i','captions.vtt',
+        '-map','0:v','-map','1:s','-c:v','copy','-c:s','mov_text','-movflags','+faststart','film.mp4']);
+      await convert(['-i','film.mp4','-map','0:v','-f','null','-']);
+    }else{
+      score??=state.score&&!state.scoreCredit?await cloud.get(state.score,signal):await music(cloud,keys.planning,state.music,signal);
+      await writeFile(path('speech.pcm'),Buffer.concat(audio));
+      await writeFile(path('music.mp3'),score);
+      await convert(['-f','concat','-safe','1','-i','scenes.txt','-f','s16le','-ar','48000','-ac','1','-i','speech.pcm',
+        '-stream_loop','-1','-protocol_whitelist','file','-f','mp3','-i','music.mp3','-f','webvtt','-i','captions.vtt',
+        '-filter_complex','[2:a]volume=0.13,afade=t=out:st='+(total/30-.7)+':d=0.7[bg];[1:a][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.96[a]',
+        '-map','0:v','-map','[a]','-map','3:s','-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-movflags','+faststart',
+        '-t',String(total/30),'film.mp4']);
+      await convert(['-i','film.mp4','-map','0:v','-map','0:a','-f','null','-']);
+      if(!cloud.freeOnly){
+        if(!state.score||state.scoreCredit)state.score=await store('mp3',score);
+        delete state.scoreCredit;
+      }
+      chat.musicCredit=state.scoreCredit;
     }
-    chat.musicCredit=state.scoreCredit;
     const captions=await store('vtt',vtt);
     const video=await store('mp4',await readFile(path('film.mp4')));
     chat.captions=url+captions;
     chat.video=url+video;
     chat.editable=true;
-    chat.messages.push({role:'assistant',text:'Your film is ready. Play it below or open Edit on a scene to fine-tune it.'});
+    chat.messages.push({role:'assistant',text:preview?'Your silent preview is ready. Play it below, or open Edit on the scene.':
+      'Your film is ready. Play it below or open Edit on a scene to fine-tune it.'});
     stage(chat,'complete');
   }finally{await rm(dir,{recursive:true,force:true,maxRetries:4});}
 }
