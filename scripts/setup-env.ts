@@ -13,10 +13,14 @@ const config = [
   'WEB_PORT=5173',
   'LOG_LEVEL=info',
   '',
-  '# Optional Stage 10 cloud providers. Use free accounts with billing off.',
+  '# Free services for the cartoon studio. Use free accounts with billing off.',
   'CLOUDFLARE_ACCOUNT_ID=',
   'CLOUDFLARE_API_TOKEN=',
   'GEMINI_API_KEY=',
+  '# Optional. A free Hugging Face token gives more video clips a day.',
+  'HF_TOKEN=',
+  '# Optional. Your own LTX-2.5 server, or VEOX_VIDEO=off to keep every shot on this computer.',
+  'VEOX_VIDEO_URL=',
   '',
 ].join('\n');
 
