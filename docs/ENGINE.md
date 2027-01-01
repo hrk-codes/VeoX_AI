@@ -25,6 +25,7 @@ One sentence goes in, a film of up to 15 seconds comes out. This page follows th
 - **Cutting.** The magenta background is measured and removed, and its pink shine is taken out of fur, glass and water.
 - **Frames in between.** [RIFE](https://github.com/TNTwise/rife-ncnn-vulkan) draws the frames between two poses on the laptop's own graphics chip. A frame that comes out torn is replaced by its neighbour.
 - **Paths.** `stay`, `walk`, `run`, `fly`, `swim`, `slide`, `roll`, `hop`, `arc`, `bounce`, `tug` and `held` cover how things travel. A ball thrown in an arc leaves from where it was held and lands where the next step begins.
+- **Strings.** A fishing line, a kite string or a leash is drawn from the hand or rod of one figure to the nearest edge of another, and follows both.
 - **Camera and weather.** The camera pans or zooms. Rain, snow, smoke, splashes, dust, sparkles and more are drawn by code.
 
 Gemini chooses words and numbers from these lists. It never writes code, and VeoX never runs text from a model.
